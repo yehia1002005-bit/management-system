@@ -1,0 +1,1287 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo noupdate="1">
+  <record id="audit_finding_origin" model="mgmtsystem.nonconformity.origin">
+    <field name="name">التدقيق الداخلي</field>
+  </record>
+  <record id="audit_process_gov" model="dmc.audit.process">
+    <field name="code">GOV</field>
+    <field name="name">الحوكمة والإدارة الاستراتيجية</field>
+    <field name="objective">توافق الأهداف والمساءلة والرقابة</field>
+    <field name="source">محاضر الإدارة، الهيكل، السياسات، المخاطر</field>
+    <field name="risk_summary">تعارض المصالح وتجاوز الصلاحيات</field>
+  </record>
+  <record id="audit_control_gov_01" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_gov" />
+    <field name="code">GOV-01</field>
+    <field name="sequence">10</field>
+    <field name="name">اعتماد الاستراتيجية والخطط والمؤشرات</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ اعتماد الاستراتيجية والخطط والمؤشرات وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">راجع محاضر الإدارة والخطة والأهداف المعتمدة</field>
+    <field name="reference">IIA 2024 / COSO</field>
+  </record>
+  <record id="audit_control_gov_02" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_gov" />
+    <field name="code">GOV-02</field>
+    <field name="sequence">20</field>
+    <field name="name">وضوح الصلاحيات وفصل القرار والتنفيذ</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ وضوح الصلاحيات وفصل القرار والتنفيذ وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">قارن الهيكل ومصفوفة الصلاحيات بعينة قرارات</field>
+    <field name="reference">IIA 2024 / COSO</field>
+  </record>
+  <record id="audit_control_gov_03" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_gov" />
+    <field name="code">GOV-03</field>
+    <field name="sequence">30</field>
+    <field name="name">إدارة المخاطر والتصعيد</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ إدارة المخاطر والتصعيد وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">طابق سجل المخاطر مع الإجراءات ومواعيدها</field>
+    <field name="reference">IIA 2024 / COSO</field>
+  </record>
+  <record id="audit_control_gov_04" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_gov" />
+    <field name="code">GOV-04</field>
+    <field name="sequence">40</field>
+    <field name="name">تعارض المصالح والأطراف ذات العلاقة</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ تعارض المصالح والأطراف ذات العلاقة وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">افحص الإفصاحات والتعاقدات وعينات الموافقات</field>
+    <field name="reference">IIA 2024 / COSO</field>
+  </record>
+  <record id="audit_control_gov_05" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_gov" />
+    <field name="code">GOV-05</field>
+    <field name="sequence">50</field>
+    <field name="name">متابعة القرارات ومخرجات المراجعة</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ متابعة القرارات ومخرجات المراجعة وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">قارن قرارات الإدارة بالإغلاق والأدلة</field>
+    <field name="reference">IIA 2024 / COSO</field>
+  </record>
+  <record id="audit_control_gov_06" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_gov" />
+    <field name="code">GOV-06</field>
+    <field name="sequence">60</field>
+    <field name="name">استمرارية الأعمال وتفويضات الطوارئ</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ استمرارية الأعمال وتفويضات الطوارئ وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">راجع خطة الاستمرارية وتجربة الاستعادة</field>
+    <field name="reference">IIA 2024 / COSO</field>
+  </record>
+  <record id="audit_process_pur" model="dmc.audit.process">
+    <field name="code">PUR</field>
+    <field name="name">المشتريات وإدارة الموردين</field>
+    <field name="objective">شراء تنافسي ومصرح ومطابق للمواصفات</field>
+    <field name="source">طلبات عروض، أوامر شراء، الموردون، الفواتير</field>
+    <field name="risk_summary">شراء غير مصرح أو تضارب اسعار</field>
+  </record>
+  <record id="audit_control_pur_01" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_pur" />
+    <field name="code">PUR-01</field>
+    <field name="sequence">10</field>
+    <field name="name">تخطيط الاحتياج وربطه بالطلب والمخزون</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ تخطيط الاحتياج وربطه بالطلب والمخزون وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">طابق طلبات الشراء مع خطة الطلب ورصيد المخزون</field>
+    <field name="reference">SCOR DS / ISO 9001 / COSO</field>
+  </record>
+  <record id="audit_control_pur_02" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_pur" />
+    <field name="code">PUR-02</field>
+    <field name="sequence">20</field>
+    <field name="name">اعتماد المورد والتحقق من هويته ومواصفاته</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ اعتماد المورد والتحقق من هويته ومواصفاته وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">راجع ملف المورد والشهادات وتقييم الأداء</field>
+    <field name="reference">SCOR DS / ISO 9001 / COSO</field>
+  </record>
+  <record id="audit_control_pur_03" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_pur" />
+    <field name="code">PUR-03</field>
+    <field name="sequence">30</field>
+    <field name="name">مقارنة العروض وتوثيق قرار الاختيار</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ مقارنة العروض وتوثيق قرار الاختيار وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">اختبر العقود وعروض الأسعار وقرار الترسية</field>
+    <field name="reference">SCOR DS / ISO 9001 / COSO</field>
+  </record>
+  <record id="audit_control_pur_04" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_pur" />
+    <field name="code">PUR-04</field>
+    <field name="sequence">40</field>
+    <field name="name">مطابقة أمر الشراء للشروط والمواصفات</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ مطابقة أمر الشراء للشروط والمواصفات وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">اختبر الدرجة والمقاس ووحدة الوزن أو الحجم والسعر والعملة</field>
+    <field name="reference">SCOR DS / ISO 9001 / COSO</field>
+  </record>
+  <record id="audit_control_pur_05" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_pur" />
+    <field name="code">PUR-05</field>
+    <field name="sequence">50</field>
+    <field name="name">إدارة تعديلات أمر الشراء والموافقات</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ إدارة تعديلات أمر الشراء والموافقات وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">راجع تاريخ التعديلات بعد التأكيد والفصل بين الصلاحيات</field>
+    <field name="reference">SCOR DS / ISO 9001 / COSO</field>
+  </record>
+  <record id="audit_control_pur_06" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_pur" />
+    <field name="code">PUR-06</field>
+    <field name="sequence">60</field>
+    <field name="name">المطابقة الثلاثية والتسويات</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ المطابقة الثلاثية والتسويات وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">طابق عينة أوامر الشراء والاستلام وفواتير الموردين</field>
+    <field name="reference">SCOR DS / ISO 9001 / COSO</field>
+  </record>
+  <record id="audit_process_imp" model="dmc.audit.process">
+    <field name="code">IMP</field>
+    <field name="name">الاستيراد والتجارة الدولية</field>
+    <field name="objective">تتبع الشحنة والالتزامات والتكلفة والملكية</field>
+    <field name="source">العقود، الفواتير، مصاريف الاستيراد، وثائق الشحن</field>
+    <field name="risk_summary">تأخر الوثائق ورسملة غير صحيحة</field>
+  </record>
+  <record id="audit_control_imp_01" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_imp" />
+    <field name="code">IMP-01</field>
+    <field name="sequence">10</field>
+    <field name="name">تحديد شروط التجارة والملكية والتأمين</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ تحديد شروط التجارة والملكية والتأمين وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">طابق Incoterms وشروط العقد ووثائق التأمين</field>
+    <field name="reference">SCOR DS / IAS 2 / سياسات الشركة</field>
+  </record>
+  <record id="audit_control_imp_02" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_imp" />
+    <field name="code">IMP-02</field>
+    <field name="sequence">20</field>
+    <field name="name">سلامة الوثائق التجارية والمنشأ</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ سلامة الوثائق التجارية والمنشأ وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">تحقق من الفاتورة وشهادة المنشأ وقائمة التعبئة وبوليصة الشحن</field>
+    <field name="reference">SCOR DS / IAS 2 / سياسات الشركة</field>
+  </record>
+  <record id="audit_control_imp_03" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_imp" />
+    <field name="code">IMP-03</field>
+    <field name="sequence">30</field>
+    <field name="name">تخطيط الشحنات الجزئية وربط أوامر الشراء</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ تخطيط الشحنات الجزئية وربط أوامر الشراء وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">طابق كميات الأوامر والشحنات وإجمالي العبوات</field>
+    <field name="reference">SCOR DS / IAS 2 / سياسات الشركة</field>
+  </record>
+  <record id="audit_control_imp_04" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_imp" />
+    <field name="code">IMP-04</field>
+    <field name="sequence">40</field>
+    <field name="name">مراقبة رسوم خدمات الاستيراد</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ مراقبة رسوم خدمات الاستيراد وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">طابق العقود والفواتير وطريقة تخصيص التكلفة</field>
+    <field name="reference">SCOR DS / IAS 2 / سياسات الشركة</field>
+  </record>
+  <record id="audit_control_imp_05" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_imp" />
+    <field name="code">IMP-05</field>
+    <field name="sequence">50</field>
+    <field name="name">ضبط ملكية البضاعة في الطريق</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ ضبط ملكية البضاعة في الطريق وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">قارن انتقال الملكية مع مواقع المخزون والقيود</field>
+    <field name="reference">SCOR DS / IAS 2 / سياسات الشركة</field>
+  </record>
+  <record id="audit_control_imp_06" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_imp" />
+    <field name="code">IMP-06</field>
+    <field name="sequence">60</field>
+    <field name="name">إدارة الفروقات والمطالبات للمورد والشاحن</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ إدارة الفروقات والمطالبات للمورد والشاحن وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">اختبر ملفات النقص والتلف والمطالبات وإغلاقها</field>
+    <field name="reference">SCOR DS / IAS 2 / سياسات الشركة</field>
+  </record>
+  <record id="audit_process_pkg" model="dmc.audit.process">
+    <field name="code">PKG</field>
+    <field name="name">التعبئة والتتبع</field>
+    <field name="objective">ضمان هوية وحدات المناولة وسلامة المقاييس</field>
+    <field name="source">المنتجات، قائمة التعبئة، رقم البندل، القياسات</field>
+    <field name="risk_summary">تكرار الهوية أو تحويل قياس غير صحيح</field>
+  </record>
+  <record id="audit_control_pkg_01" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_pkg" />
+    <field name="code">PKG-01</field>
+    <field name="sequence">10</field>
+    <field name="name">تعريف مواصفات المنتجات ووحدات القياس</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ تعريف مواصفات المنتجات ووحدات القياس وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">اختبر أنواع المواد والدرجة والأبعاد وتوافق وحدات البيع والشراء</field>
+    <field name="reference">ISO 9001 / GS1 / SCOR DS</field>
+  </record>
+  <record id="audit_control_pkg_02" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_pkg" />
+    <field name="code">PKG-02</field>
+    <field name="sequence">20</field>
+    <field name="name">تمييز التعبئة القياسية عن البندل الفعلي</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ تمييز التعبئة القياسية عن البندل الفعلي وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">قارن مواصفات العبوة بالقطع والوزن والحجم الفعلي</field>
+    <field name="reference">ISO 9001 / GS1 / SCOR DS</field>
+  </record>
+  <record id="audit_control_pkg_03" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_pkg" />
+    <field name="code">PKG-03</field>
+    <field name="sequence">30</field>
+    <field name="name">تفرّد أرقام العبوات وتتبع الباركود</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ تفرّد أرقام العبوات وتتبع الباركود وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">اختبر تكرار المعرفات وربط الأرقام بأمر الشراء</field>
+    <field name="reference">ISO 9001 / GS1 / SCOR DS</field>
+  </record>
+  <record id="audit_control_pkg_04" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_pkg" />
+    <field name="code">PKG-04</field>
+    <field name="sequence">40</field>
+    <field name="name">مطابقة التعبئة مع الشحن والكميات المتبقية</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ مطابقة التعبئة مع الشحن والكميات المتبقية وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">راجع الكميات المطلوبة والمعبأة والمشحونة والمستلمة</field>
+    <field name="reference">ISO 9001 / GS1 / SCOR DS</field>
+  </record>
+  <record id="audit_control_pkg_05" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_pkg" />
+    <field name="code">PKG-05</field>
+    <field name="sequence">50</field>
+    <field name="name">ضبط تعديلات قوائم التعبئة بعد الاعتماد</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ ضبط تعديلات قوائم التعبئة بعد الاعتماد وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">اختبر اعتماد التصحيح وأثره على السجل التاريخي</field>
+    <field name="reference">ISO 9001 / GS1 / SCOR DS</field>
+  </record>
+  <record id="audit_control_pkg_06" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_pkg" />
+    <field name="code">PKG-06</field>
+    <field name="sequence">60</field>
+    <field name="name">عدم الاعتراف بمخزون وهمي عند التعبئة</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ عدم الاعتراف بمخزون وهمي عند التعبئة وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">قارن قوائم التعبئة وحركات المخزون والقيود</field>
+    <field name="reference">ISO 9001 / GS1 / SCOR DS</field>
+  </record>
+  <record id="audit_process_sea" model="dmc.audit.process">
+    <field name="code">SEA</field>
+    <field name="name">الشحن البحري وإدارة الشحنات</field>
+    <field name="objective">توثيق انتقال البضائع ومراحل الرحلة</field>
+    <field name="source">الحجوزات، السفن، الرحلات، الشحنات، الوثائق</field>
+    <field name="risk_summary">فقد الشحنة وتأخير غير موثق</field>
+  </record>
+  <record id="audit_control_sea_01" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_sea" />
+    <field name="code">SEA-01</field>
+    <field name="sequence">10</field>
+    <field name="name">تأكيد حجز الشحنة وتعيين الناقل</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ تأكيد حجز الشحنة وتعيين الناقل وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">طابق حجز الشحن مع العقد وبوليصة الشحن</field>
+    <field name="reference">SCOR DS / ISO 9001</field>
+  </record>
+  <record id="audit_control_sea_02" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_sea" />
+    <field name="code">SEA-02</field>
+    <field name="sequence">20</field>
+    <field name="name">التحميل الفعلي ومطابقة قائمة الشحن</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ التحميل الفعلي ومطابقة قائمة الشحن وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">قارن أرقام العبوات وقائمة السفينة والمستندات</field>
+    <field name="reference">SCOR DS / ISO 9001</field>
+  </record>
+  <record id="audit_control_sea_03" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_sea" />
+    <field name="code">SEA-03</field>
+    <field name="sequence">30</field>
+    <field name="name">تسجيل المغادرة والوصول الفعليين</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ تسجيل المغادرة والوصول الفعليين وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">اختبر تسلسل الأحداث ومصادر التوقيت</field>
+    <field name="reference">SCOR DS / ISO 9001</field>
+  </record>
+  <record id="audit_control_sea_04" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_sea" />
+    <field name="code">SEA-04</field>
+    <field name="sequence">40</field>
+    <field name="name">الرقابة على الشحنات الجزئية والتحويلات</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ الرقابة على الشحنات الجزئية والتحويلات وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">اختبر عدم ازدواج العبوات أو حركة المخزون</field>
+    <field name="reference">SCOR DS / ISO 9001</field>
+  </record>
+  <record id="audit_control_sea_05" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_sea" />
+    <field name="code">SEA-05</field>
+    <field name="sequence">50</field>
+    <field name="name">مطابقة تكاليف الشحن والخدمات</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ مطابقة تكاليف الشحن والخدمات وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">اختبر فواتير الناقل والتخصيص وأساس التحميل</field>
+    <field name="reference">SCOR DS / ISO 9001</field>
+  </record>
+  <record id="audit_control_sea_06" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_sea" />
+    <field name="code">SEA-06</field>
+    <field name="sequence">60</field>
+    <field name="name">إدارة المخاطر والتأخر والمطالبات</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ إدارة المخاطر والتأخر والمطالبات وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">راجع التأمين والنقص والتلف وأسباب التأخير</field>
+    <field name="reference">SCOR DS / ISO 9001</field>
+  </record>
+  <record id="audit_process_prt" model="dmc.audit.process">
+    <field name="code">PRT</field>
+    <field name="name">عمليات الميناء والتخليص</field>
+    <field name="objective">استلام ومطابقة الشحنة ومصاريف الميناء</field>
+    <field name="source">سجلات التفريغ، قوائم الاستلام، وثائق التخليص</field>
+    <field name="risk_summary">نقص أو تلف أو رسوم تأخير</field>
+  </record>
+  <record id="audit_control_prt_01" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_prt" />
+    <field name="code">PRT-01</field>
+    <field name="sequence">10</field>
+    <field name="name">تسجيل الوصول وأوامر التفريغ</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ تسجيل الوصول وأوامر التفريغ وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">قارن سجل الوصول وبوليصة الشحن وخطة التفريغ</field>
+    <field name="reference">SCOR DS / ISO 9001 / سياسات التخليص</field>
+  </record>
+  <record id="audit_control_prt_02" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_prt" />
+    <field name="code">PRT-02</field>
+    <field name="sequence">20</field>
+    <field name="name">مطابقة تفريغ العبوات الفعلية</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ مطابقة تفريغ العبوات الفعلية وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">اختبر مسح العبوات والمتوقع والمستلم والمفقود والتالف</field>
+    <field name="reference">SCOR DS / ISO 9001 / سياسات التخليص</field>
+  </record>
+  <record id="audit_control_prt_03" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_prt" />
+    <field name="code">PRT-03</field>
+    <field name="sequence">30</field>
+    <field name="name">التحكم في المستندات والتخليص</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ التحكم في المستندات والتخليص وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">افحص المستندات وموافقة الإفراج وفق السياسة المحلية</field>
+    <field name="reference">SCOR DS / ISO 9001 / سياسات التخليص</field>
+  </record>
+  <record id="audit_control_prt_04" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_prt" />
+    <field name="code">PRT-04</field>
+    <field name="sequence">40</field>
+    <field name="name">التحقق من رسوم التخزين والمناولة</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ التحقق من رسوم التخزين والمناولة وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">طابق التوقيت والمستندات وفواتير الخدمة</field>
+    <field name="reference">SCOR DS / ISO 9001 / سياسات التخليص</field>
+  </record>
+  <record id="audit_control_prt_05" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_prt" />
+    <field name="code">PRT-05</field>
+    <field name="sequence">50</field>
+    <field name="name">مطابقة المخزون بالموقع المينائي</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ مطابقة المخزون بالموقع المينائي وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">اختبر عدم وجود البضاعة في موقعين في نفس الوقت</field>
+    <field name="reference">SCOR DS / ISO 9001 / سياسات التخليص</field>
+  </record>
+  <record id="audit_control_prt_06" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_prt" />
+    <field name="code">PRT-06</field>
+    <field name="sequence">60</field>
+    <field name="name">توثيق التحويل للنقل البري</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ توثيق التحويل للنقل البري وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">راجع قوائم تحميل المركبات وربط الشحنة</field>
+    <field name="reference">SCOR DS / ISO 9001 / سياسات التخليص</field>
+  </record>
+  <record id="audit_process_trn" model="dmc.audit.process">
+    <field name="code">TRN</field>
+    <field name="name">النقل البري وإدارة الرحلات</field>
+    <field name="objective">نقل آمن موثق بالتكلفة والكمية</field>
+    <field name="source">أوامر النقل، بيانات المركبة، السائق، الرحلات</field>
+    <field name="risk_summary">تحميل مكرر أو تجاوز الحمولة أو فقد</field>
+  </record>
+  <record id="audit_control_trn_01" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_trn" />
+    <field name="code">TRN-01</field>
+    <field name="sequence">10</field>
+    <field name="name">جدولة الرحلات وتعيين المركبة والسائق</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ جدولة الرحلات وتعيين المركبة والسائق وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">راجع أوامر النقل وملاءمة التراخيص والسعة</field>
+    <field name="reference">SCOR DS / ISO 45001</field>
+  </record>
+  <record id="audit_control_trn_02" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_trn" />
+    <field name="code">TRN-02</field>
+    <field name="sequence">20</field>
+    <field name="name">سلامة التحميل وتفرّد تخصيص العبوة</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ سلامة التحميل وتفرّد تخصيص العبوة وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">اختبر الوزن والحجم ومنع تخصيص البندل لمركبتين</field>
+    <field name="reference">SCOR DS / ISO 45001</field>
+  </record>
+  <record id="audit_control_trn_03" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_trn" />
+    <field name="code">TRN-03</field>
+    <field name="sequence">30</field>
+    <field name="name">توثيق الانطلاق والوصول والمسار</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ توثيق الانطلاق والوصول والمسار وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">راجع سجل الأحداث وبلاغات الانحراف والتأخير</field>
+    <field name="reference">SCOR DS / ISO 45001</field>
+  </record>
+  <record id="audit_control_trn_04" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_trn" />
+    <field name="code">TRN-04</field>
+    <field name="sequence">40</field>
+    <field name="name">مطابقة الوقود والمصروفات والأجور</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ مطابقة الوقود والمصروفات والأجور وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">طابق الرحلة بالمستندات والفواتير والسلف وتسويتها</field>
+    <field name="reference">SCOR DS / ISO 45001</field>
+  </record>
+  <record id="audit_control_trn_05" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_trn" />
+    <field name="code">TRN-05</field>
+    <field name="sequence">50</field>
+    <field name="name">إثبات التسليم والنقص والتلف</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ إثبات التسليم والنقص والتلف وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">قارن قوائم التحميل والاستلام وإثبات التسليم</field>
+    <field name="reference">SCOR DS / ISO 45001</field>
+  </record>
+  <record id="audit_control_trn_06" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_trn" />
+    <field name="code">TRN-06</field>
+    <field name="sequence">60</field>
+    <field name="name">مراقبة تكلفة الرحلة والاستغلال</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ مراقبة تكلفة الرحلة والاستغلال وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">اختبر التقارير وفصل التكلفة بالطن والمتر المكعب</field>
+    <field name="reference">SCOR DS / ISO 45001</field>
+  </record>
+  <record id="audit_process_gat" model="dmc.audit.process">
+    <field name="code">GAT</field>
+    <field name="name">البوابات والفحص والمناولة</field>
+    <field name="objective">فصل التحقق عن الاستلام النهائي وحماية الحركة</field>
+    <field name="source">البوابة، ساحات الفحص، التفويض، قوائم التحميل</field>
+    <field name="risk_summary">خروج غير مصرح وتعديل غير معتمد</field>
+  </record>
+  <record id="audit_control_gat_01" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_gat" />
+    <field name="code">GAT-01</field>
+    <field name="sequence">10</field>
+    <field name="name">التعرف على المركبة والسائق والتصريح</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ التعرف على المركبة والسائق والتصريح وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">طابق اللوحة والهوية والتفويض وقائمة الحمولة</field>
+    <field name="reference">ISO 9001 / ISO 45001 / COSO</field>
+  </record>
+  <record id="audit_control_gat_02" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_gat" />
+    <field name="code">GAT-02</field>
+    <field name="sequence">20</field>
+    <field name="name">الفحص الوارد ومطابقة العبوات</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ الفحص الوارد ومطابقة العبوات وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">اختبر مسح العبوات والنقص والزيادة والتلف</field>
+    <field name="reference">ISO 9001 / ISO 45001 / COSO</field>
+  </record>
+  <record id="audit_control_gat_03" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_gat" />
+    <field name="code">GAT-03</field>
+    <field name="sequence">30</field>
+    <field name="name">فصل فحص البوابة عن ترحيل المخزون</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ فصل فحص البوابة عن ترحيل المخزون وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">تحقق من عدم تكرار الاعتراف بالمخزون قبل الاستلام</field>
+    <field name="reference">ISO 9001 / ISO 45001 / COSO</field>
+  </record>
+  <record id="audit_control_gat_04" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_gat" />
+    <field name="code">GAT-04</field>
+    <field name="sequence">40</field>
+    <field name="name">إدارة التصحيح والعزل والموافقات</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ إدارة التصحيح والعزل والموافقات وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">راجع القيمة الأصلية والمعدلة والسبب والدليل والمعتمِد</field>
+    <field name="reference">ISO 9001 / ISO 45001 / COSO</field>
+  </record>
+  <record id="audit_control_gat_05" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_gat" />
+    <field name="code">GAT-05</field>
+    <field name="sequence">50</field>
+    <field name="name">ضبط خروج البضائع وتحرير المركبة</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ ضبط خروج البضائع وتحرير المركبة وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">اختبر أمر الصرف والتحميل وتفويض الخروج</field>
+    <field name="reference">ISO 9001 / ISO 45001 / COSO</field>
+  </record>
+  <record id="audit_control_gat_06" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_gat" />
+    <field name="code">GAT-06</field>
+    <field name="sequence">60</field>
+    <field name="name">مراقبة السلامة والرافعات والتنسيق</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ مراقبة السلامة والرافعات والتنسيق وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">راجع فحوص المعدات ومناطق المناولة وسجل الحوادث</field>
+    <field name="reference">ISO 9001 / ISO 45001 / COSO</field>
+  </record>
+  <record id="audit_process_inv" model="dmc.audit.process">
+    <field name="code">INV</field>
+    <field name="name">المخزون وإدارة المستودعات</field>
+    <field name="objective">صحة الرصيد والحيازة والتوافر والتقييم</field>
+    <field name="source">الحركات، العبوات، المواقع، الجرد، التقييم</field>
+    <field name="risk_summary">نقص، مخزون سالب، ازدواجية الترحيل</field>
+  </record>
+  <record id="audit_control_inv_01" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_inv" />
+    <field name="code">INV-01</field>
+    <field name="sequence">10</field>
+    <field name="name">مطابقة الاستلام النهائي مع الشحنة والفحص</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ مطابقة الاستلام النهائي مع الشحنة والفحص وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">اختبر رحلة العبوة من الميناء إلى المخزن والكمية الفعلية</field>
+    <field name="reference">ISO 9001 / IAS 2 / SCOR DS</field>
+  </record>
+  <record id="audit_control_inv_02" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_inv" />
+    <field name="code">INV-02</field>
+    <field name="sequence">20</field>
+    <field name="name">تخصيص المواقع والعزل والحجر</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ تخصيص المواقع والعزل والحجر وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">راجع المواقع والصنف والعبوات الممنوعة من البيع</field>
+    <field name="reference">ISO 9001 / IAS 2 / SCOR DS</field>
+  </record>
+  <record id="audit_control_inv_03" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_inv" />
+    <field name="code">INV-03</field>
+    <field name="sequence">30</field>
+    <field name="name">الحجز والصرف الكامل للعبوات</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ الحجز والصرف الكامل للعبوات وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">اختبر التوفر والحجز ومنع التجزئة أو التخصيص المكرر</field>
+    <field name="reference">ISO 9001 / IAS 2 / SCOR DS</field>
+  </record>
+  <record id="audit_control_inv_04" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_inv" />
+    <field name="code">INV-04</field>
+    <field name="sequence">40</field>
+    <field name="name">التحويلات بين المخازن والفروع</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ التحويلات بين المخازن والفروع وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">طابق الصرف والاستلام والبضاعة في الطريق</field>
+    <field name="reference">ISO 9001 / IAS 2 / SCOR DS</field>
+  </record>
+  <record id="audit_control_inv_05" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_inv" />
+    <field name="code">INV-05</field>
+    <field name="sequence">50</field>
+    <field name="name">الجرد الدوري وتسوية الفروقات</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ الجرد الدوري وتسوية الفروقات وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">افحص نتائج العد والتفاوت والموافقة وقيود التسوية</field>
+    <field name="reference">ISO 9001 / IAS 2 / SCOR DS</field>
+  </record>
+  <record id="audit_control_inv_06" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_inv" />
+    <field name="code">INV-06</field>
+    <field name="sequence">60</field>
+    <field name="name">العمر والتالف والقيمة القابلة للتحقق</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ العمر والتالف والقيمة القابلة للتحقق وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">راجع المخزون الراكد والتالف ومطابقة التقييم مع المالية</field>
+    <field name="reference">ISO 9001 / IAS 2 / SCOR DS</field>
+  </record>
+  <record id="audit_process_sls" model="dmc.audit.process">
+    <field name="code">SLS</field>
+    <field name="name">المبيعات والتسعير وخدمة العملاء</field>
+    <field name="objective">مبيعات معتمدة وتسعير صحيح وتسليم كامل</field>
+    <field name="source">العروض، المبيعات، التسعير، التسليم، المرتجعات</field>
+    <field name="risk_summary">هامش غير صحيح أو تسليم ناقص</field>
+  </record>
+  <record id="audit_control_sls_01" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_sls" />
+    <field name="code">SLS-01</field>
+    <field name="sequence">10</field>
+    <field name="name">اعتماد العميل وشروط البيع والائتمان</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ اعتماد العميل وشروط البيع والائتمان وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">افحص ملف العميل والسقف والشرط الائتماني</field>
+    <field name="reference">ISO 9001 / SCOR DS / IFRS 15</field>
+  </record>
+  <record id="audit_control_sls_02" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_sls" />
+    <field name="code">SLS-02</field>
+    <field name="sequence">20</field>
+    <field name="name">سلامة التسعير والخصومات</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ سلامة التسعير والخصومات وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">اختبر أسعار العبوة والطن والمتر المكعب بالقياس الفعلي</field>
+    <field name="reference">ISO 9001 / SCOR DS / IFRS 15</field>
+  </record>
+  <record id="audit_control_sls_03" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_sls" />
+    <field name="code">SLS-03</field>
+    <field name="sequence">30</field>
+    <field name="name">تأكيد الأمر وحجز العبوات</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ تأكيد الأمر وحجز العبوات وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">تحقق من توافق الأمر والحجز والتوفر وعدم التكرار</field>
+    <field name="reference">ISO 9001 / SCOR DS / IFRS 15</field>
+  </record>
+  <record id="audit_control_sls_04" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_sls" />
+    <field name="code">SLS-04</field>
+    <field name="sequence">40</field>
+    <field name="name">مطابقة الصرف والتحميل وإثبات التسليم</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ مطابقة الصرف والتحميل وإثبات التسليم وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">اختبر الطلب وقائمة التحميل والتسليم الفعلي</field>
+    <field name="reference">ISO 9001 / SCOR DS / IFRS 15</field>
+  </record>
+  <record id="audit_control_sls_05" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_sls" />
+    <field name="code">SLS-05</field>
+    <field name="sequence">50</field>
+    <field name="name">مطابقة الفاتورة مع الكمية المعترف بها</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ مطابقة الفاتورة مع الكمية المعترف بها وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">افحص الفواتير والأوامر والتسليم والضرائب والعملة</field>
+    <field name="reference">ISO 9001 / SCOR DS / IFRS 15</field>
+  </record>
+  <record id="audit_control_sls_06" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_sls" />
+    <field name="code">SLS-06</field>
+    <field name="sequence">60</field>
+    <field name="name">المرتجعات والشكاوى ورضا العميل</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ المرتجعات والشكاوى ورضا العميل وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">اختبر الموافقة والإرجاع ومطالبات العميل وإغلاق الشكاوى</field>
+    <field name="reference">ISO 9001 / SCOR DS / IFRS 15</field>
+  </record>
+  <record id="audit_process_crd" model="dmc.audit.process">
+    <field name="code">CRD</field>
+    <field name="name">الائتمان والتحصيل والمتابعة</field>
+    <field name="objective">ضبط المخاطر الائتمانية وفعالية التحصيل</field>
+    <field name="source">الذمم، الدفعات، المصادقات، سجل التحصيل</field>
+    <field name="risk_summary">ديون متأخرة أو تحصيل غير مسوى</field>
+  </record>
+  <record id="audit_control_crd_01" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_crd" />
+    <field name="code">CRD-01</field>
+    <field name="sequence">10</field>
+    <field name="name">اعتماد حدود الائتمان والتصنيف</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ اعتماد حدود الائتمان والتصنيف وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">اختبر الموافقات والسقوف والاستثناءات والمراجعة</field>
+    <field name="reference">COSO / IFRS 9 / سياسات الائتمان</field>
+  </record>
+  <record id="audit_control_crd_02" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_crd" />
+    <field name="code">CRD-02</field>
+    <field name="sequence">20</field>
+    <field name="name">متابعة أعمار الذمم والاستحقاق</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ متابعة أعمار الذمم والاستحقاق وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">طابق أعمار الذمم بالفواتير والأستاذ العام</field>
+    <field name="reference">COSO / IFRS 9 / سياسات الائتمان</field>
+  </record>
+  <record id="audit_control_crd_03" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_crd" />
+    <field name="code">CRD-03</field>
+    <field name="sequence">30</field>
+    <field name="name">التحصيل والتسوية من خلال البنك والصندوق</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ التحصيل والتسوية من خلال البنك والصندوق وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">اختبر الإيصالات والمطابقة البنكية ومنع التكرار</field>
+    <field name="reference">COSO / IFRS 9 / سياسات الائتمان</field>
+  </record>
+  <record id="audit_control_crd_04" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_crd" />
+    <field name="code">CRD-04</field>
+    <field name="sequence">40</field>
+    <field name="name">إدارة خطط السداد والوعود</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ إدارة خطط السداد والوعود وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">راجع الالتزامات المتفق عليها والمتابعة والتصعيد</field>
+    <field name="reference">COSO / IFRS 9 / سياسات الائتمان</field>
+  </record>
+  <record id="audit_control_crd_05" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_crd" />
+    <field name="code">CRD-05</field>
+    <field name="sequence">50</field>
+    <field name="name">معالجة الديون المشكوك فيها والمخصصات</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ معالجة الديون المشكوك فيها والمخصصات وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">راجع السياسة والتقييم والموافقات دون افتراض المعيار المحلي</field>
+    <field name="reference">COSO / IFRS 9 / سياسات الائتمان</field>
+  </record>
+  <record id="audit_control_crd_06" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_crd" />
+    <field name="code">CRD-06</field>
+    <field name="sequence">60</field>
+    <field name="name">الخصومات والإعفاءات والمصادقات</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ الخصومات والإعفاءات والمصادقات وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">اختبر الأذون والإشعارات الدائنة ومصادقات العملاء</field>
+    <field name="reference">COSO / IFRS 9 / سياسات الائتمان</field>
+  </record>
+  <record id="audit_process_fin" model="dmc.audit.process">
+    <field name="code">FIN</field>
+    <field name="name">المحاسبة والتقارير المالية</field>
+    <field name="objective">دقة القيود والإقفال والتقارير والمطابقة</field>
+    <field name="source">الأستاذ، القيود، ميزان المراجعة، التقارير</field>
+    <field name="risk_summary">أخطاء مالية أو ازدواج أو إقفال غير مكتمل</field>
+  </record>
+  <record id="audit_control_fin_01" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_fin" />
+    <field name="code">FIN-01</field>
+    <field name="sequence">10</field>
+    <field name="name">سلامة دليل الحسابات ومراكز التكلفة</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ سلامة دليل الحسابات ومراكز التكلفة وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">راجع التصنيف والشركات والفروع والحسابات التحليلية</field>
+    <field name="reference">COSO / IAS 2 / IFRS بحسب السياسة</field>
+  </record>
+  <record id="audit_control_fin_02" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_fin" />
+    <field name="code">FIN-02</field>
+    <field name="sequence">20</field>
+    <field name="name">فصل إعداد القيود واعتمادها</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ فصل إعداد القيود واعتمادها وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">اختبر الصلاحيات والقيود اليدوية والقيود المعدلة</field>
+    <field name="reference">COSO / IAS 2 / IFRS بحسب السياسة</field>
+  </record>
+  <record id="audit_control_fin_03" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_fin" />
+    <field name="code">FIN-03</field>
+    <field name="sequence">30</field>
+    <field name="name">مطابقة المخزون وتكلفة المبيعات</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ مطابقة المخزون وتكلفة المبيعات وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">قارن تقييم أودو والأستاذ والإقفال والتكاليف الإضافية</field>
+    <field name="reference">COSO / IAS 2 / IFRS بحسب السياسة</field>
+  </record>
+  <record id="audit_control_fin_04" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_fin" />
+    <field name="code">FIN-04</field>
+    <field name="sequence">40</field>
+    <field name="name">مطابقة الذمم والبنوك والصندوق</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ مطابقة الذمم والبنوك والصندوق وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">افحص تسويات الدفاتر المساعدة مع الأستاذ</field>
+    <field name="reference">COSO / IAS 2 / IFRS بحسب السياسة</field>
+  </record>
+  <record id="audit_control_fin_05" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_fin" />
+    <field name="code">FIN-05</field>
+    <field name="sequence">50</field>
+    <field name="name">سلامة العملات وأسعار الصرف</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ سلامة العملات وأسعار الصرف وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">اختبر أسعار التاريخ والمعاملة وفروق التسوية</field>
+    <field name="reference">COSO / IAS 2 / IFRS بحسب السياسة</field>
+  </record>
+  <record id="audit_control_fin_06" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_fin" />
+    <field name="code">FIN-06</field>
+    <field name="sequence">60</field>
+    <field name="name">إقفال الفترات والتقارير والضرائب</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ إقفال الفترات والتقارير والضرائب وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">راجع مصفوفة الإقفال وقيود التسوية والتقارير والموافقات</field>
+    <field name="reference">COSO / IAS 2 / IFRS بحسب السياسة</field>
+  </record>
+  <record id="audit_process_trs" model="dmc.audit.process">
+    <field name="code">TRS</field>
+    <field name="name">الخزينة والسيولة والمدفوعات</field>
+    <field name="objective">حماية النقد وضمان السداد المعتمد</field>
+    <field name="source">البنك، الصندوق، المدفوعات، التوقعات</field>
+    <field name="risk_summary">اختلاس أو ازدواج دفع أو نقص سيولة</field>
+  </record>
+  <record id="audit_control_trs_01" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_trs" />
+    <field name="code">TRS-01</field>
+    <field name="sequence">10</field>
+    <field name="name">اعتماد حسابات البنوك والمفوّضين</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ اعتماد حسابات البنوك والمفوّضين وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">راجع سجلات الحسابات وعينة التفويضات</field>
+    <field name="reference">COSO / IAS 7</field>
+  </record>
+  <record id="audit_control_trs_02" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_trs" />
+    <field name="code">TRS-02</field>
+    <field name="sequence">20</field>
+    <field name="name">توقع السيولة والالتزامات</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ توقع السيولة والالتزامات وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">طابق خطة التدفقات بالأرصدة والاستحقاقات</field>
+    <field name="reference">COSO / IAS 7</field>
+  </record>
+  <record id="audit_control_trs_03" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_trs" />
+    <field name="code">TRS-03</field>
+    <field name="sequence">30</field>
+    <field name="name">الموافقة الثنائية على المدفوعات</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ الموافقة الثنائية على المدفوعات وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">اختبر طلبات الصرف وتفويض الصرف والاعتماد</field>
+    <field name="reference">COSO / IAS 7</field>
+  </record>
+  <record id="audit_control_trs_04" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_trs" />
+    <field name="code">TRS-04</field>
+    <field name="sequence">40</field>
+    <field name="name">التحقق من حسابات الموردين والتغييرات</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ التحقق من حسابات الموردين والتغييرات وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">راجع ضبط بيانات البنك والموافقة المستقلة</field>
+    <field name="reference">COSO / IAS 7</field>
+  </record>
+  <record id="audit_control_trs_05" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_trs" />
+    <field name="code">TRS-05</field>
+    <field name="sequence">50</field>
+    <field name="name">التسويات اليومية للصناديق والبنوك</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ التسويات اليومية للصناديق والبنوك وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">قارن الإيصالات والمطابقة والجرد النقدي</field>
+    <field name="reference">COSO / IAS 7</field>
+  </record>
+  <record id="audit_control_trs_06" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_trs" />
+    <field name="code">TRS-06</field>
+    <field name="sequence">60</field>
+    <field name="name">التحويلات بين العملات والحسابات</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ التحويلات بين العملات والحسابات وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">اختبر سعر الصرف والمستندات والقيود</field>
+    <field name="reference">COSO / IAS 7</field>
+  </record>
+  <record id="audit_process_hrm" model="dmc.audit.process">
+    <field name="code">HRM</field>
+    <field name="name">الموارد البشرية والرواتب</field>
+    <field name="objective">صحة بيانات العاملين والحضور والاستحقاقات</field>
+    <field name="source">الموظفون، العقود، الإجازات، الرواتب</field>
+    <field name="risk_summary">موظف وهمي أو راتب خاطئ أو انتهاك الخصوصية</field>
+  </record>
+  <record id="audit_control_hrm_01" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_hrm" />
+    <field name="code">HRM-01</field>
+    <field name="sequence">10</field>
+    <field name="name">التوظيف واعتماد العقود والملفات</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ التوظيف واعتماد العقود والملفات وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">راجع التعيينات والمستندات والموافقات</field>
+    <field name="reference">ISO 9001 / COSO / سياسة العمل</field>
+  </record>
+  <record id="audit_control_hrm_02" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_hrm" />
+    <field name="code">HRM-02</field>
+    <field name="sequence">20</field>
+    <field name="name">إدارة الحضور والوردية والإجازات</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ إدارة الحضور والوردية والإجازات وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">طابق السجلات والجداول والإجازات والموافقات</field>
+    <field name="reference">ISO 9001 / COSO / سياسة العمل</field>
+  </record>
+  <record id="audit_control_hrm_03" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_hrm" />
+    <field name="code">HRM-03</field>
+    <field name="sequence">30</field>
+    <field name="name">مطابقة الرواتب والاستقطاعات والسلف</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ مطابقة الرواتب والاستقطاعات والسلف وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">راجع عينة كشوف الرواتب وموافقات الاستحقاق</field>
+    <field name="reference">ISO 9001 / COSO / سياسة العمل</field>
+  </record>
+  <record id="audit_control_hrm_04" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_hrm" />
+    <field name="code">HRM-04</field>
+    <field name="sequence">40</field>
+    <field name="name">التدريب والكفاءة وتقييم الأداء</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ التدريب والكفاءة وتقييم الأداء وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">افحص مصفوفة المهارات وخطط التطوير والنتائج</field>
+    <field name="reference">ISO 9001 / COSO / سياسة العمل</field>
+  </record>
+  <record id="audit_control_hrm_05" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_hrm" />
+    <field name="code">HRM-05</field>
+    <field name="sequence">50</field>
+    <field name="name">إنهاء الخدمة وإلغاء الصلاحيات</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ إنهاء الخدمة وإلغاء الصلاحيات وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">اختبر التسويات النهائية وتسليم العهد وإلغاء الحسابات</field>
+    <field name="reference">ISO 9001 / COSO / سياسة العمل</field>
+  </record>
+  <record id="audit_control_hrm_06" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_hrm" />
+    <field name="code">HRM-06</field>
+    <field name="sequence">60</field>
+    <field name="name">الخصوصية ومراقبة ملفات الموظفين</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ الخصوصية ومراقبة ملفات الموظفين وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">راجع الصلاحيات والوصول وسجل التغييرات</field>
+    <field name="reference">ISO 9001 / COSO / سياسة العمل</field>
+  </record>
+  <record id="audit_process_ast" model="dmc.audit.process">
+    <field name="code">AST</field>
+    <field name="name">الأصول الثابتة والمعدات والصيانة</field>
+    <field name="objective">حماية الأصول وفعالية الصيانة والرقابة</field>
+    <field name="source">الأصول، المعدات، أوامر العمل، عدادات الصيانة</field>
+    <field name="risk_summary">أصل مفقود أو صيانة غير منفذة</field>
+  </record>
+  <record id="audit_control_ast_01" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_ast" />
+    <field name="code">AST-01</field>
+    <field name="sequence">10</field>
+    <field name="name">تسجيل وترميز الأصول ومطابقة الحيازة</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ تسجيل وترميز الأصول ومطابقة الحيازة وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">قارن سجل الأصول والمواقع والأرقام التسلسلية</field>
+    <field name="reference">IAS 16 / ISO 55001 / ISO 45001</field>
+  </record>
+  <record id="audit_control_ast_02" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_ast" />
+    <field name="code">AST-02</field>
+    <field name="sequence">20</field>
+    <field name="name">الشراء والتسلم والرسملة والاستهلاك</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ الشراء والتسلم والرسملة والاستهلاك وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">اختبر الفواتير والاستلام وسياسة الرسملة</field>
+    <field name="reference">IAS 16 / ISO 55001 / ISO 45001</field>
+  </record>
+  <record id="audit_control_ast_03" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_ast" />
+    <field name="code">AST-03</field>
+    <field name="sequence">30</field>
+    <field name="name">الصيانة الوقائية وأوامر العمل</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ الصيانة الوقائية وأوامر العمل وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">راجع الجداول والطلبات والأعمال المنجزة</field>
+    <field name="reference">IAS 16 / ISO 55001 / ISO 45001</field>
+  </record>
+  <record id="audit_control_ast_04" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_ast" />
+    <field name="code">AST-04</field>
+    <field name="sequence">40</field>
+    <field name="name">ضبط عدادات المعدات والوقود وقطع الغيار</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ ضبط عدادات المعدات والوقود وقطع الغيار وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">اختبر قراءة العداد وربطها بالأصل والمستندات</field>
+    <field name="reference">IAS 16 / ISO 55001 / ISO 45001</field>
+  </record>
+  <record id="audit_control_ast_05" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_ast" />
+    <field name="code">AST-05</field>
+    <field name="sequence">50</field>
+    <field name="name">النقل والتسليم والتخلص من الأصل</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ النقل والتسليم والتخلص من الأصل وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">تحقق من التفويض والحيازة والتصرف والسجلات</field>
+    <field name="reference">IAS 16 / ISO 55001 / ISO 45001</field>
+  </record>
+  <record id="audit_control_ast_06" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_ast" />
+    <field name="code">AST-06</field>
+    <field name="sequence">60</field>
+    <field name="name">مطابقة سجل الأصول مع الأستاذ</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ مطابقة سجل الأصول مع الأستاذ وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">راجع الجرد والإهلاك والفروقات والإقفال</field>
+    <field name="reference">IAS 16 / ISO 55001 / ISO 45001</field>
+  </record>
+  <record id="audit_process_qms" model="dmc.audit.process">
+    <field name="code">QMS</field>
+    <field name="name">إدارة الجودة والتحسين المستمر</field>
+    <field name="objective">ضبط المواصفات والقبول والتصحيح والتحسين</field>
+    <field name="source">فحوص الجودة، عدم المطابقة، الإجراءات، KPI</field>
+    <field name="risk_summary">قبول غير مطابق أو تصحيح بلا دليل</field>
+  </record>
+  <record id="audit_control_qms_01" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_qms" />
+    <field name="code">QMS-01</field>
+    <field name="sequence">10</field>
+    <field name="name">اعتماد مواصفات الفحص وخطة أخذ العينات</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ اعتماد مواصفات الفحص وخطة أخذ العينات وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">راجع القوالب والمواصفات ومراجع المورد</field>
+    <field name="reference">ISO 9001 / ISO 19011</field>
+  </record>
+  <record id="audit_control_qms_02" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_qms" />
+    <field name="code">QMS-02</field>
+    <field name="sequence">20</field>
+    <field name="name">تسجيل أدلة الفحص وفصل صلاحية الاعتماد</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ تسجيل أدلة الفحص وفصل صلاحية الاعتماد وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">اختبر نتائج الفاحص والمُعتمد وتوقيتها</field>
+    <field name="reference">ISO 9001 / ISO 19011</field>
+  </record>
+  <record id="audit_control_qms_03" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_qms" />
+    <field name="code">QMS-03</field>
+    <field name="sequence">30</field>
+    <field name="name">عزل البضاعة غير المطابقة</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ عزل البضاعة غير المطابقة وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">قارن تقارير الرفض والحجر وقيود التوفر</field>
+    <field name="reference">ISO 9001 / ISO 19011</field>
+  </record>
+  <record id="audit_control_qms_04" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_qms" />
+    <field name="code">QMS-04</field>
+    <field name="sequence">40</field>
+    <field name="name">تحليل الأسباب الجذرية والإجراءات التصحيحية</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ تحليل الأسباب الجذرية والإجراءات التصحيحية وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">افحص حالات عدم المطابقة وخطط الإجراءات</field>
+    <field name="reference">ISO 9001 / ISO 19011</field>
+  </record>
+  <record id="audit_control_qms_05" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_qms" />
+    <field name="code">QMS-05</field>
+    <field name="sequence">50</field>
+    <field name="name">التحقق من فعالية الإجراءات وإغلاقها</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ التحقق من فعالية الإجراءات وإغلاقها وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">راجع أدلة الاستدامة وإعادة الفحص</field>
+    <field name="reference">ISO 9001 / ISO 19011</field>
+  </record>
+  <record id="audit_control_qms_06" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_qms" />
+    <field name="code">QMS-06</field>
+    <field name="sequence">60</field>
+    <field name="name">مراجعة الجودة ومؤشرات التحسين</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ مراجعة الجودة ومؤشرات التحسين وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">راجع اتجاهات الجودة والشكاوى وقرارات الإدارة</field>
+    <field name="reference">ISO 9001 / ISO 19011</field>
+  </record>
+  <record id="audit_process_hse" model="dmc.audit.process">
+    <field name="code">HSE</field>
+    <field name="name">الصحة والسلامة المهنية</field>
+    <field name="objective">خفض المخاطر والإصابات في الموانئ والمخازن والنقل</field>
+    <field name="source">فحوص السلامة، تدريب، حوادث، معدات الوقاية</field>
+    <field name="risk_summary">إصابات وسقوط وحمولات غير آمنة</field>
+  </record>
+  <record id="audit_control_hse_01" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_hse" />
+    <field name="code">HSE-01</field>
+    <field name="sequence">10</field>
+    <field name="name">تحديد المخاطر وتقييمها في العمل</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ تحديد المخاطر وتقييمها في العمل وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">راجع تقييم مخاطر التحميل والرافعات والنقل</field>
+    <field name="reference">ISO 45001 / سياسات السلامة</field>
+  </record>
+  <record id="audit_control_hse_02" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_hse" />
+    <field name="code">HSE-02</field>
+    <field name="sequence">20</field>
+    <field name="name">معدات الوقاية والإذن بالمناولة</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ معدات الوقاية والإذن بالمناولة وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">اختبر الالتزام والتدريب والإذن والفحص الميداني</field>
+    <field name="reference">ISO 45001 / سياسات السلامة</field>
+  </record>
+  <record id="audit_control_hse_03" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_hse" />
+    <field name="code">HSE-03</field>
+    <field name="sequence">30</field>
+    <field name="name">تراخيص وتشغيل معدات الرفع</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ تراخيص وتشغيل معدات الرفع وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">راجع الفحص الدوري والتراخيص والسعة التشغيلية</field>
+    <field name="reference">ISO 45001 / سياسات السلامة</field>
+  </record>
+  <record id="audit_control_hse_04" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_hse" />
+    <field name="code">HSE-04</field>
+    <field name="sequence">40</field>
+    <field name="name">الإبلاغ والتحقيق في الحوادث وشبه الحوادث</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ الإبلاغ والتحقيق في الحوادث وشبه الحوادث وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">افحص السجل والأسباب والإجراءات</field>
+    <field name="reference">ISO 45001 / سياسات السلامة</field>
+  </record>
+  <record id="audit_control_hse_05" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_hse" />
+    <field name="code">HSE-05</field>
+    <field name="sequence">50</field>
+    <field name="name">الاستجابة للطوارئ والإخلاء والحريق</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ الاستجابة للطوارئ والإخلاء والحريق وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">راجع الخطة والتدريب والتمارين وسلامة المخارج</field>
+    <field name="reference">ISO 45001 / سياسات السلامة</field>
+  </record>
+  <record id="audit_control_hse_06" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_hse" />
+    <field name="code">HSE-06</field>
+    <field name="sequence">60</field>
+    <field name="name">مراقبة المقاولين والزوار</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ مراقبة المقاولين والزوار وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">اختبر التصاريح وتعريف المخاطر وسلامة الدخول</field>
+    <field name="reference">ISO 45001 / سياسات السلامة</field>
+  </record>
+  <record id="audit_process_env" model="dmc.audit.process">
+    <field name="code">ENV</field>
+    <field name="name">الإدارة البيئية والاستدامة</field>
+    <field name="objective">إدارة الآثار البيئية والموارد والمخلفات</field>
+    <field name="source">سجل الجوانب البيئية، النفايات، الوقود، الإجراءات</field>
+    <field name="risk_summary">تلوث وتسرب ومخلفات غير مضبوطة</field>
+  </record>
+  <record id="audit_control_env_01" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_env" />
+    <field name="code">ENV-01</field>
+    <field name="sequence">10</field>
+    <field name="name">تحديد الجوانب البيئية والالتزامات</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ تحديد الجوانب البيئية والالتزامات وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">راجع سجل الجوانب والسياسات والالتزامات المحلية</field>
+    <field name="reference">ISO 14001</field>
+  </record>
+  <record id="audit_control_env_02" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_env" />
+    <field name="code">ENV-02</field>
+    <field name="sequence">20</field>
+    <field name="name">إدارة المخلفات والتعبئة التالفة</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ إدارة المخلفات والتعبئة التالفة وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">اختبر الفرز والتخزين والتسليم الموثق</field>
+    <field name="reference">ISO 14001</field>
+  </record>
+  <record id="audit_control_env_03" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_env" />
+    <field name="code">ENV-03</field>
+    <field name="sequence">30</field>
+    <field name="name">الوقود والزيوت والتسرب</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ الوقود والزيوت والتسرب وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">افحص الوقاية والتخزين والاستجابة والتسجيل</field>
+    <field name="reference">ISO 14001</field>
+  </record>
+  <record id="audit_control_env_04" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_env" />
+    <field name="code">ENV-04</field>
+    <field name="sequence">40</field>
+    <field name="name">استهلاك الموارد والطاقة</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ استهلاك الموارد والطاقة وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">راجع بيانات الوقود والطاقة وفرص التخفيض</field>
+    <field name="reference">ISO 14001</field>
+  </record>
+  <record id="audit_control_env_05" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_env" />
+    <field name="code">ENV-05</field>
+    <field name="sequence">50</field>
+    <field name="name">رصد الانحرافات البيئية والطوارئ</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ رصد الانحرافات البيئية والطوارئ وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">اختبر البلاغات والتصعيد والإجراءات</field>
+    <field name="reference">ISO 14001</field>
+  </record>
+  <record id="audit_control_env_06" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_env" />
+    <field name="code">ENV-06</field>
+    <field name="sequence">60</field>
+    <field name="name">متابعة أهداف البيئة وتحسين الأداء</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ متابعة أهداف البيئة وتحسين الأداء وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">طابق التقارير بالأهداف وخطط التحسين</field>
+    <field name="reference">ISO 14001</field>
+  </record>
+  <record id="audit_process_it" model="dmc.audit.process">
+    <field name="code">IT</field>
+    <field name="name">تقنية المعلومات وأمن البيانات</field>
+    <field name="objective">حماية نظم الأعمال وتوافرها وسلامة المعلومات</field>
+    <field name="source">المستخدمون، الأدوار، السجل، النسخ الاحتياطي</field>
+    <field name="risk_summary">صلاحيات مفرطة أو فقد البيانات</field>
+  </record>
+  <record id="audit_control_it_01" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_it" />
+    <field name="code">IT-01</field>
+    <field name="sequence">10</field>
+    <field name="name">دورة حياة الحسابات وفصل الصلاحيات</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ دورة حياة الحسابات وفصل الصلاحيات وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">قارن المستخدمين والوظائف وتفعيل وإلغاء الصلاحيات</field>
+    <field name="reference">ISO 27001 / COSO</field>
+  </record>
+  <record id="audit_control_it_02" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_it" />
+    <field name="code">IT-02</field>
+    <field name="sequence">20</field>
+    <field name="name">حماية بيانات الأعمال وسجلات التغيير</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ حماية بيانات الأعمال وسجلات التغيير وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">اختبر الوصول للسجلات الحساسة وسجل التعديلات</field>
+    <field name="reference">ISO 27001 / COSO</field>
+  </record>
+  <record id="audit_control_it_03" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_it" />
+    <field name="code">IT-03</field>
+    <field name="sequence">30</field>
+    <field name="name">إدارة النسخ الاحتياطية والاستعادة</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ إدارة النسخ الاحتياطية والاستعادة وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">راجع اكتمال النسخ وتجارب الاستعادة المعزولة</field>
+    <field name="reference">ISO 27001 / COSO</field>
+  </record>
+  <record id="audit_control_it_04" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_it" />
+    <field name="code">IT-04</field>
+    <field name="sequence">40</field>
+    <field name="name">إدارة تغييرات الأنظمة والاختبارات</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ إدارة تغييرات الأنظمة والاختبارات وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">راجع طلبات التغيير والاختبارات والموافقات والنشر</field>
+    <field name="reference">ISO 27001 / COSO</field>
+  </record>
+  <record id="audit_control_it_05" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_it" />
+    <field name="code">IT-05</field>
+    <field name="sequence">50</field>
+    <field name="name">إدارة الحوادث والثغرات والاستمرارية</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ إدارة الحوادث والثغرات والاستمرارية وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">اختبر البلاغات والمعالجة والتصعيد</field>
+    <field name="reference">ISO 27001 / COSO</field>
+  </record>
+  <record id="audit_control_it_06" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_it" />
+    <field name="code">IT-06</field>
+    <field name="sequence">60</field>
+    <field name="name">تكاملات الأنظمة وجودة البيانات</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ تكاملات الأنظمة وجودة البيانات وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">راجع المطابقة وتفرد السجلات وإدارة الأخطاء</field>
+    <field name="reference">ISO 27001 / COSO</field>
+  </record>
+  <record id="audit_process_kpi" model="dmc.audit.process">
+    <field name="code">KPI</field>
+    <field name="name">إدارة الأداء والمراجعة الإدارية</field>
+    <field name="objective">مؤشرات واضحة ومثبتة ومتابعة الانحرافات</field>
+    <field name="source">قاموس المعادلات، لوحة الأداء، مصادر القياس</field>
+    <field name="risk_summary">نتائج مضللة أو أهداف غير واقعية</field>
+  </record>
+  <record id="audit_control_kpi_01" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_kpi" />
+    <field name="code">KPI-01</field>
+    <field name="sequence">10</field>
+    <field name="name">تحديد مسؤول ومرجع لكل مؤشر</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ تحديد مسؤول ومرجع لكل مؤشر وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">راجع القاموس والتعاريف والأدوار</field>
+    <field name="reference">IIA 2024 / ISO 9001 / SCOR DS</field>
+  </record>
+  <record id="audit_control_kpi_02" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_kpi" />
+    <field name="code">KPI-02</field>
+    <field name="sequence">20</field>
+    <field name="name">مطابقة المؤشرات مع السجلات الأصلية</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ مطابقة المؤشرات مع السجلات الأصلية وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">اختبر عينة معادلات ومصادر ERP والفترة والشركة</field>
+    <field name="reference">IIA 2024 / ISO 9001 / SCOR DS</field>
+  </record>
+  <record id="audit_control_kpi_03" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_kpi" />
+    <field name="code">KPI-03</field>
+    <field name="sequence">30</field>
+    <field name="name">اعتماد أهداف الأداء وسياسة القياس</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ اعتماد أهداف الأداء وسياسة القياس وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">راجع الأهداف ومبرراتها والموافقات</field>
+    <field name="reference">IIA 2024 / ISO 9001 / SCOR DS</field>
+  </record>
+  <record id="audit_control_kpi_04" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_kpi" />
+    <field name="code">KPI-04</field>
+    <field name="sequence">40</field>
+    <field name="name">التمييز بين البيانات الناقصة والصفر</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ التمييز بين البيانات الناقصة والصفر وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">اختبر المؤشرات غير القابلة للقياس والمقامات الصفرية</field>
+    <field name="reference">IIA 2024 / ISO 9001 / SCOR DS</field>
+  </record>
+  <record id="audit_control_kpi_05" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_kpi" />
+    <field name="code">KPI-05</field>
+    <field name="sequence">50</field>
+    <field name="name">تحليل الانحرافات والإجراءات</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ تحليل الانحرافات والإجراءات وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">راجع تقارير المراجعة الدورية والأسباب وخطط المعالجة</field>
+    <field name="reference">IIA 2024 / ISO 9001 / SCOR DS</field>
+  </record>
+  <record id="audit_control_kpi_06" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_kpi" />
+    <field name="code">KPI-06</field>
+    <field name="sequence">60</field>
+    <field name="name">مراجعة فعالية القرارات والتحسين</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ مراجعة فعالية القرارات والتحسين وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">قارن القرارات بنتائج الفترات التالية والأدلة</field>
+    <field name="reference">IIA 2024 / ISO 9001 / SCOR DS</field>
+  </record>
+  <record id="audit_process_cmp" model="dmc.audit.process">
+    <field name="code">CMP</field>
+    <field name="name">الامتثال والعقود والشؤون الإدارية</field>
+    <field name="objective">حماية الحقوق والالتزام والمسؤوليات</field>
+    <field name="source">العقود، السجل القانوني، التراخيص، الوثائق</field>
+    <field name="risk_summary">مخالفة تعاقدية أو التزام منتهي</field>
+  </record>
+  <record id="audit_control_cmp_01" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_cmp" />
+    <field name="code">CMP-01</field>
+    <field name="sequence">10</field>
+    <field name="name">حصر وتحديث الالتزامات النظامية والتعاقدية</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ حصر وتحديث الالتزامات النظامية والتعاقدية وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">راجع سجل الالتزامات والمسؤول وتاريخ التحديث</field>
+    <field name="reference">ISO 37301 / COSO / السياسات المحلية</field>
+  </record>
+  <record id="audit_control_cmp_02" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_cmp" />
+    <field name="code">CMP-02</field>
+    <field name="sequence">20</field>
+    <field name="name">اعتماد العقود والتعديلات والتفويض</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ اعتماد العقود والتعديلات والتفويض وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">اختبر عينة عقود المورد والنقل والبيع والموافقات</field>
+    <field name="reference">ISO 37301 / COSO / السياسات المحلية</field>
+  </record>
+  <record id="audit_control_cmp_03" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_cmp" />
+    <field name="code">CMP-03</field>
+    <field name="sequence">30</field>
+    <field name="name">تجديد التراخيص والتأمين</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ تجديد التراخيص والتأمين وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">راجع الإشعارات وتواريخ الصلاحية والتجديد</field>
+    <field name="reference">ISO 37301 / COSO / السياسات المحلية</field>
+  </record>
+  <record id="audit_control_cmp_04" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_cmp" />
+    <field name="code">CMP-04</field>
+    <field name="sequence">40</field>
+    <field name="name">إدارة الوثائق والسجلات والنسخ</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ إدارة الوثائق والسجلات والنسخ وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">افحص الإصدارات والحفظ والوصول وسحب القديم</field>
+    <field name="reference">ISO 37301 / COSO / السياسات المحلية</field>
+  </record>
+  <record id="audit_control_cmp_05" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_cmp" />
+    <field name="code">CMP-05</field>
+    <field name="sequence">50</field>
+    <field name="name">متابعة النزاعات والمطالبات</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ متابعة النزاعات والمطالبات وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">راجع سجل القضايا والمواعيد والتسويات والموافقات</field>
+    <field name="reference">ISO 37301 / COSO / السياسات المحلية</field>
+  </record>
+  <record id="audit_control_cmp_06" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_cmp" />
+    <field name="code">CMP-06</field>
+    <field name="sequence">60</field>
+    <field name="name">الإبلاغ عن التجاوزات وحماية السرية</field>
+    <field name="expectation">الرقابة مصممة ومطبقة بفعالية؛ الإبلاغ عن التجاوزات وحماية السرية وفق السياسة المعتمدة، مع توثيق الاستثناءات والموافقة المستقلة.</field>
+    <field name="evidence">راجع آلية البلاغ والتصعيد وضوابط حفظ الأدلة</field>
+    <field name="reference">ISO 37301 / COSO / السياسات المحلية</field>
+  </record>
+</odoo>

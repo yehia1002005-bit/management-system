@@ -1,0 +1,67 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+  <function model="dmc.trade.kpi.definition" name="write">
+    <value eval="[ref('dmc_trade_quality.kpi_inv04')]" />
+    <value eval="{'basis': 'verified', 'limitation': 'يتطلب تقرير جرد فعلي معتمد يحفظ المتوقع والفعلي للبندل والصنف.'}" />
+  </function>
+  <function model="dmc.trade.kpi.definition" name="write">
+    <value eval="[ref('dmc_trade_quality.kpi_inv05')]" />
+    <value eval="{'basis': 'verified', 'source': 'دفتر الأستاذ: حسابات المخزون المعتمدة وتكلفة المبيعات', 'limitation': 'يلزم إقفال الفترة ومطابقة تقييم Odoo 19 مع الأستاذ؛ يحسب بعد تقديم مصدر مالي معتمد.'}" />
+  </function>
+  <function model="dmc.trade.kpi.definition" name="write">
+    <value eval="[ref('dmc_trade_quality.kpi_inv06')]" />
+    <value eval="{'basis': 'verified', 'name': 'أيام المخزون وفق تكلفة المبيعات DIO', 'formula': 'متوسط المخزون الدفتري × أيام الفترة ÷ تكلفة المبيعات للفترة', 'source': 'دفتر الأستاذ: حسابات المخزون المعتمدة وتكلفة المبيعات', 'reference': 'IAS 2 / DIO', 'limitation': 'قياس تاريخي لا يمثل توقع الطلب أو تغطية المخزون المستقبلية.'}" />
+  </function>
+  <function model="dmc.trade.kpi.definition" name="write">
+    <value eval="[ref('dmc_trade_quality.kpi_hr04')]" />
+    <value eval="{'basis': 'verified', 'limitation': 'تقرير الحضور والجدول والإجازات المعتمدة؛ استبعاد الغياب المخطط وفق السياسة.'}" />
+  </function>
+  <function model="dmc.trade.kpi.definition" name="write">
+    <value eval="[ref('dmc_trade_quality.kpi_hr05')]" />
+    <value eval="{'basis': 'verified', 'limitation': 'تقرير حركة الموظفين وتعداد بداية ونهاية الفترة؛ قد تتجاوز النسبة 100%.'}" />
+  </function>
+  <function model="dmc.trade.kpi.definition" name="write">
+    <value eval="[ref('dmc_trade_quality.kpi_sal05')]" />
+    <value eval="{'basis': 'verified', 'reference': 'OTIF / SCOR reliability', 'limitation': 'تقرير أوامر مستحقة يوثّق الوعد الأصلي والكمية الفعلية المقبولة؛ لا يمثل وحده Perfect Order.'}" />
+  </function>
+  <function model="dmc.trade.kpi.definition" name="write">
+    <value eval="[ref('dmc_trade_quality.kpi_pur06')]" />
+    <value eval="{'basis': 'verified', 'limitation': 'تقرير مطابقة أوامر المورد المستحقة في الموعد والكمية والجودة والمستندات.'}" />
+  </function>
+  <function model="dmc.trade.kpi.definition" name="write">
+    <value eval="[ref('dmc_trade_quality.kpi_log04')]" />
+    <value eval="{'basis': 'verified', 'limitation': 'تقرير الرحلات البحرية الفعلية ومواعيد المغادرة والوصول، وليس التوقعات.'}" />
+  </function>
+  <function model="dmc.trade.kpi.definition" name="write">
+    <value eval="[ref('dmc_trade_quality.kpi_log05')]" />
+    <value eval="{'basis': 'verified', 'formula': 'إجمالي ساعات الوصول إلى خروج البضاعة من الميناء ÷ عمليات الخروج المكتملة', 'source': 'سجل أحداث وصول وخروج البضاعة من الميناء', 'limitation': 'يجب تحديد نقطة بدء القياس حسب السياسة؛ لا يخلط بين السفن أو البنادل.'}" />
+  </function>
+  <function model="dmc.trade.kpi.definition" name="write">
+    <value eval="[ref('dmc_trade_quality.kpi_tra04')]" />
+    <value eval="{'basis': 'verified', 'limitation': 'ساعات التشغيل من الرحلات الفعلية والإتاحة من جدول المركبات نفسه.'}" />
+  </function>
+  <function model="dmc.trade.kpi.definition" name="write">
+    <value eval="[ref('dmc_trade_quality.kpi_tra05')]" />
+    <value eval="{'basis': 'verified', 'name': 'تكلفة النقل لكل طن مسلم', 'unit': 'money_ton', 'formula': 'تكلفة النقل المعتمدة المخصصة للشحنات المقاسة بالوزن ÷ الأطنان المسلمة', 'limitation': 'تكاليف مخصصة بعملة الشركة؛ يمنع احتساب تكاليف شحنة مرتين أو دمج الأطنان والمتر المكعب.'}" />
+  </function>
+  <function model="dmc.trade.kpi.definition" name="write">
+    <value eval="[ref('dmc_trade_quality.kpi_col05')]" />
+    <value eval="{'basis': 'verified', 'formula': 'متوسط رصيد الذمم التجارية × أيام الفترة ÷ صافي قيمة الفواتير الآجلة شامل الضرائب', 'source': 'دفتر الأستاذ والفواتير المرحلة وشروط الائتمان المعتمدة', 'limitation': 'يلزم مطابقة الحسابات واختيار شروط الائتمان ومعالجة المرتجعات والإشعارات الدائنة؛ رصيد صاف لا رصيد تاريخي مستنتج من المتبقي الحالي.'}" />
+  </function>
+  <function model="dmc.trade.kpi.definition" name="write">
+    <value eval="[ref('dmc_trade_quality.kpi_fin07')]" />
+    <value eval="{'basis': 'verified', 'formula': 'مجموع أرصدة حسابات أصل المخزون المرحّلة حتى نهاية الفترة المعتمدة', 'source': 'دفتر الأستاذ / تقرير تقييم المخزون بعد التسوية والإقفال', 'limitation': 'القيمة الدفترية بعد الإقفال، ليست تقييمًا لحظيًا لحركات المخزون.'}" />
+  </function>
+  <record id="kpi_tra06" model="dmc.trade.kpi.definition">
+    <field name="code">TRA06</field>
+    <field name="area">transport</field>
+    <field name="name">تكلفة النقل لكل متر مكعب مسلم</field>
+    <field name="unit">money_m3</field>
+    <field name="basis">verified</field>
+    <field name="direction">low</field>
+    <field name="formula">تكلفة النقل المعتمدة المخصصة لشحنات الحجم ÷ الأمتار المكعبة المسلمة</field>
+    <field name="source">تكاليف الرحلات والمستندات والحجم الفعلي</field>
+    <field name="reference">SCOR DS / cost-to-serve</field>
+    <field name="limitation">تخصيص مستقل؛ لا تجمع تكاليف أطنان ومتر مكعب دون سياسة توزيع موثقة.</field>
+  </record>
+</odoo>

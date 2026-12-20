@@ -16,7 +16,7 @@ msgstr ""
 
 #. module: mgmtsystem_security_event
 msgid "After applying the planned controls"
-msgstr "بعد تطبيق الضوابط المخططة"
+msgstr "بعد تطبيق الضوابط المخطط لها"
 
 #. module: mgmtsystem_security_event
 msgid "Asset Categories"
@@ -32,7 +32,7 @@ msgstr "الأصول"
 
 #. module: mgmtsystem_security_event
 msgid "Before applying any control"
-msgstr "قبل تطبيق الضوابط"
+msgstr "قبل تطبيق أي ضابط"
 
 #. module: mgmtsystem_security_event
 msgid "Cancel"
@@ -40,11 +40,11 @@ msgstr "إلغاء"
 
 #. module: mgmtsystem_security_event
 msgid "Control Line"
-msgstr "سطر الضابط"
+msgstr "بند الضابط"
 
 #. module: mgmtsystem_security_event
 msgid "Control Lines"
-msgstr "أسطر الضوابط"
+msgstr "بنود الضوابط"
 
 #. module: mgmtsystem_security_event
 msgid "Controls"
@@ -60,15 +60,15 @@ msgstr "الأحداث"
 
 #. module: mgmtsystem_security_event
 msgid "Feared Event"
-msgstr "حدث خطير"
+msgstr "حدث محتمل ضار"
 
 #. module: mgmtsystem_security_event
 msgid "Feared Events"
-msgstr "الأحداث الخطيرة"
+msgstr "الأحداث المحتملة الضارة"
 
 #. module: mgmtsystem_security_event
 msgid "Feared Events - Control Lines"
-msgstr "الأحداث الخطيرة - ضوابط"
+msgstr "الأحداث المحتملة الضارة - بنود الضوابط"
 
 #. module: mgmtsystem_security_event
 msgid "Green"
@@ -76,11 +76,11 @@ msgstr "أخضر"
 
 #. module: mgmtsystem_security_event
 msgid "Management System Risk Matrix"
-msgstr "مصفوفة المخاطر"
+msgstr "مصفوفة مخاطر نظام الإدارة"
 
 #. module: mgmtsystem_security_event
 msgid "Management System Risk Matrix Level"
-msgstr "مستوى مصفوفة المخاطر"
+msgstr "مستوى مصفوفة مخاطر نظام الإدارة"
 
 #. module: mgmtsystem_security_event
 msgid "Orange"
@@ -92,7 +92,7 @@ msgstr "أساسي"
 
 #. module: mgmtsystem_security_event
 msgid "Primary Asset"
-msgstr "أصل أساسي"
+msgstr "الأصل الأساسي"
 
 #. module: mgmtsystem_security_event
 msgid "Primary Assets"
@@ -108,11 +108,11 @@ msgstr "الاحتمالية بعد المعالجة"
 
 #. module: mgmtsystem_security_event
 msgid "Probability with existing controls"
-msgstr "الاحتمالية مع الضوابط الحالية"
+msgstr "الاحتمالية في ظل الضوابط الحالية"
 
 #. module: mgmtsystem_security_event
 msgid "Probability without any control"
-msgstr "الاحتمالية بدون ضابط"
+msgstr "الاحتمالية دون أي ضوابط"
 
 #. module: mgmtsystem_security_event
 msgid "Red"
@@ -128,11 +128,11 @@ msgstr "مستويات مصفوفة المخاطر"
 
 #. module: mgmtsystem_security_event
 msgid "Scenario Line"
-msgstr "سطر السيناريو"
+msgstr "بند السيناريو"
 
 #. module: mgmtsystem_security_event
 msgid "Scenario Lines"
-msgstr "أسطر السيناريو"
+msgstr "بنود السيناريو"
 
 #. module: mgmtsystem_security_event
 msgid "Scenarios"
@@ -144,27 +144,27 @@ msgstr "الأمن"
 
 #. module: mgmtsystem_security_event
 msgid "Security Control"
-msgstr "ضابط أمني"
+msgstr "الضابط الأمني"
 
 #. module: mgmtsystem_security_event
 msgid "Security Controls"
-msgstr "الضوابط الأمنية"
+msgstr "ضوابط أمن المعلومات"
 
 #. module: mgmtsystem_security_event
 msgid "Security Event - Scenario Lines"
-msgstr "حدث أمني - سيناريوهات"
+msgstr "حدث أمني - بنود السيناريو"
 
 #. module: mgmtsystem_security_event
 msgid "Severity after remediation"
-msgstr "الخطورة بعد المعالجة"
+msgstr "الشدة بعد المعالجة"
 
 #. module: mgmtsystem_security_event
 msgid "Severity with existing controls"
-msgstr "الخطورة مع الضوابط الحالية"
+msgstr "الشدة في ظل الضوابط الحالية"
 
 #. module: mgmtsystem_security_event
 msgid "Severity without any control"
-msgstr "الخطورة بدون ضابط"
+msgstr "الشدة دون أي ضوابط"
 
 #. module: mgmtsystem_security_event
 msgid "Supporting"
@@ -172,7 +172,7 @@ msgstr "داعم"
 
 #. module: mgmtsystem_security_event
 msgid "Supporting Asset"
-msgstr "أصل داعم"
+msgstr "الأصل الداعم"
 
 #. module: mgmtsystem_security_event
 msgid "Supporting Assets"
@@ -188,7 +188,7 @@ msgstr "مصدر التهديد"
 
 #. module: mgmtsystem_security_event
 msgid "Threat Sources"
-msgstr "مصادر التهديد"
+msgstr "مصادر التهديدات"
 
 #. module: mgmtsystem_security_event
 msgid "Threats Sources"
@@ -196,11 +196,11 @@ msgstr "مصادر التهديدات"
 
 #. module: mgmtsystem_security_event
 msgid "Vector"
-msgstr "ناقل"
+msgstr "ناقل التهديد"
 
 #. module: mgmtsystem_security_event
 msgid "Vectors"
-msgstr "الناقلات"
+msgstr "نواقل التهديد"
 
 #. module: mgmtsystem_security_event
 msgid "With current controls"
@@ -208,5 +208,577 @@ msgstr "مع الضوابط الحالية"
 
 #. module: mgmtsystem_security_event
 msgid "You can not have overlapping risk matrix levels."
-msgstr "لا يمكن أن تتداخل مستويات مصفوفة المخاطر."
+msgstr "لا يجوز تداخل مستويات مصفوفة المخاطر."
 
+#. module: mgmtsystem_security_event
+#: model:ir.actions.report,print_report_name:mgmtsystem_security_event.action_report_risk_matrix
+msgid "'Risk Matrix - %s' % (object.system_id.name or '')"
+msgstr "'مصفوفة المخاطر - %s' % (object.system_id.name or '')"
+
+#. module: mgmtsystem_security_event
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_event__message_needaction
+msgid "Action Needed"
+msgstr "إجراء مطلوب"
+
+#. module: mgmtsystem_security_event
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_event__active
+msgid "Active"
+msgstr "نشط"
+
+#. module: mgmtsystem_security_event
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_event__activity_ids
+msgid "Activities"
+msgstr "الأنشطة"
+
+#. module: mgmtsystem_security_event
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_event__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "تمييز استثناء النشاط"
+
+#. module: mgmtsystem_security_event
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_event__activity_state
+msgid "Activity State"
+msgstr "حالة النشاط"
+
+#. module: mgmtsystem_security_event
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_event__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "أيقونة نوع النشاط"
+
+#. module: mgmtsystem_security_event
+#: model_terms:ir.ui.view,arch_db:mgmtsystem_security_event.view_mgmtsystem_security_event_control_form
+msgid "Applies As"
+msgstr "يُطبّق بصفة"
+
+#. module: mgmtsystem_security_event
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_event__message_attachment_count
+msgid "Attachment Count"
+msgstr "عدد المرفقات"
+
+#. module: mgmtsystem_security_event
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_event__availability
+#: model_terms:ir.ui.view,arch_db:mgmtsystem_security_event.view_mgmtsystem_security_event_search
+msgid "Availability"
+msgstr "التوافر"
+
+#. module: mgmtsystem_security_event
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_event__backend_url
+msgid "Backend URL"
+msgstr "رابط واجهة الإدارة"
+
+#. module: mgmtsystem_security_event
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_asset_supporting__category_id
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_event__parent_id
+msgid "Category"
+msgstr "الفئة"
+
+#. module: mgmtsystem_security_event
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_event__child_ids
+msgid "Children"
+msgstr "العناصر الفرعية"
+
+#. module: mgmtsystem_security_event
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_risk_matrix_level__color
+msgid "Color"
+msgstr "اللون"
+
+#. module: mgmtsystem_security_event
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_event__color
+msgid "Color Index"
+msgstr "مؤشر اللون"
+
+#. module: mgmtsystem_security_event
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_risk_matrix__company_id
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_asset_primary__company_id
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_asset_supporting__company_id
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_control__company_id
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_event__company_id
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_threat_source__company_id
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_vector__company_id
+msgid "Company"
+msgstr "الشركة"
+
+#. module: mgmtsystem_security_event
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_event__confidentiality
+#: model_terms:ir.ui.view,arch_db:mgmtsystem_security_event.view_mgmtsystem_security_event_search
+msgid "Confidentiality"
+msgstr "السرية"
+
+#. module: mgmtsystem_security_event
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_event__content
+msgid "Content"
+msgstr "المحتوى"
+
+#. module: mgmtsystem_security_event
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_event__control_ids
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_event_control__control_id
+msgid "Control"
+msgstr "الضابط"
+
+#. module: mgmtsystem_security_event
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_risk_matrix__create_uid
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_risk_matrix_level__create_uid
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_asset_category__create_uid
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_asset_primary__create_uid
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_asset_supporting__create_uid
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_control__create_uid
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_event__create_uid
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_event_control__create_uid
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_event_scenario__create_uid
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_threat_source__create_uid
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_vector__create_uid
+msgid "Created by"
+msgstr "أنشأه"
+
+#. module: mgmtsystem_security_event
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_risk_matrix__create_date
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_risk_matrix_level__create_date
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_asset_category__create_date
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_asset_primary__create_date
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_asset_supporting__create_date
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_control__create_date
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_event__create_date
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_event_control__create_date
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_event_scenario__create_date
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_threat_source__create_date
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_vector__create_date
+msgid "Created on"
+msgstr "تاريخ الإنشاء"
+
+#. module: mgmtsystem_security_event
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_event__current_probability_id
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_vector__current_probability_id
+msgid "Current Probability"
+msgstr "الاحتمالية الحالية"
+
+#. module: mgmtsystem_security_event
+#: model_terms:ir.ui.view,arch_db:mgmtsystem_security_event.view_mgmtsystem_vector_form
+msgid "Current Risk"
+msgstr "المخاطر الحالية"
+
+#. module: mgmtsystem_security_event
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_event__current_severity_id
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_vector__current_severity_id
+msgid "Current Severity"
+msgstr "الشدة الحالية"
+
+#. module: mgmtsystem_security_event
+#: model:ir.model.fields,help:mgmtsystem_security_event.field_mgmtsystem_security_event__draft_summary
+msgid "Describe the changes made"
+msgstr "صف التغييرات التي أجريت"
+
+#. module: mgmtsystem_security_event
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_risk_matrix__display_name
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_risk_matrix_level__display_name
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_asset_category__display_name
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_asset_primary__display_name
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_asset_supporting__display_name
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_control__display_name
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_event__display_name
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_event_control__display_name
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_event_scenario__display_name
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_threat_source__display_name
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_vector__display_name
+msgid "Display Name"
+msgstr "اسم العرض"
+
+#. module: mgmtsystem_security_event
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_event__document_page_id
+msgid "Document Page"
+msgstr "صفحة المستند"
+
+#. module: mgmtsystem_security_event
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_event__message_follower_ids
+msgid "Followers"
+msgstr "المتابعون"
+
+#. module: mgmtsystem_security_event
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_event__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "المتابعون (جهات الاتصال)"
+
+#. module: mgmtsystem_security_event
+#: model:ir.model.fields,help:mgmtsystem_security_event.field_mgmtsystem_security_event__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "أيقونة Font Awesome مثل fa-tasks"
+
+#. module: mgmtsystem_security_event
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_event__history_head
+msgid "HEAD"
+msgstr "HEAD"
+
+#. module: mgmtsystem_security_event
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_event__has_message
+msgid "Has Message"
+msgstr "توجد رسالة"
+
+#. module: mgmtsystem_security_event
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_event__history_ids
+msgid "History"
+msgstr "السجل التاريخي"
+
+#. module: mgmtsystem_security_event
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_risk_matrix__id
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_risk_matrix_level__id
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_asset_category__id
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_asset_primary__id
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_asset_supporting__id
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_control__id
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_event__id
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_event_control__id
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_event_scenario__id
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_threat_source__id
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_vector__id
+msgid "ID"
+msgstr "المعرّف"
+
+#. module: mgmtsystem_security_event
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_event__activity_exception_icon
+msgid "Icon"
+msgstr "أيقونة"
+
+#. module: mgmtsystem_security_event
+#: model:ir.model.fields,help:mgmtsystem_security_event.field_mgmtsystem_security_event__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "أيقونة تدل على استثناء في النشاط."
+
+#. module: mgmtsystem_security_event
+#: model:ir.model.fields,help:mgmtsystem_security_event.field_mgmtsystem_security_event__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "عند التحديد، تتطلب الرسائل الجديدة انتباهك."
+
+#. module: mgmtsystem_security_event
+#: model:ir.model.fields,help:mgmtsystem_security_event.field_mgmtsystem_security_event__message_has_error
+#: model:ir.model.fields,help:mgmtsystem_security_event.field_mgmtsystem_security_event__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "عند التحديد، يوجد خطأ في تسليم بعض الرسائل."
+
+#. module: mgmtsystem_security_event
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_event__image
+msgid "Image"
+msgstr "الصورة"
+
+#. module: mgmtsystem_security_event
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_event__integrity
+#: model_terms:ir.ui.view,arch_db:mgmtsystem_security_event.view_mgmtsystem_security_event_search
+msgid "Integrity"
+msgstr "السلامة والتكامل"
+
+#. module: mgmtsystem_security_event
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_event__message_is_follower
+msgid "Is Follower"
+msgstr "متابع"
+
+#. module: mgmtsystem_security_event
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_event__content_date
+msgid "Last Contribution Date"
+msgstr "تاريخ آخر مساهمة"
+
+#. module: mgmtsystem_security_event
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_event__content_uid
+msgid "Last Contributor"
+msgstr "آخر مساهم"
+
+#. module: mgmtsystem_security_event
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_risk_matrix__write_uid
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_risk_matrix_level__write_uid
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_asset_category__write_uid
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_asset_primary__write_uid
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_asset_supporting__write_uid
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_control__write_uid
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_event__write_uid
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_event_control__write_uid
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_event_scenario__write_uid
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_threat_source__write_uid
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_vector__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: mgmtsystem_security_event
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_risk_matrix__write_date
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_risk_matrix_level__write_date
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_asset_category__write_date
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_asset_primary__write_date
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_asset_supporting__write_date
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_control__write_date
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_event__write_date
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_event_control__write_date
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_event_scenario__write_date
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_threat_source__write_date
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_vector__write_date
+msgid "Last Updated on"
+msgstr "تاريخ آخر تحديث"
+
+#. module: mgmtsystem_security_event
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_event__menu_id
+msgid "Menu"
+msgstr "القائمة"
+
+#. module: mgmtsystem_security_event
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_event__message_has_error
+msgid "Message Delivery error"
+msgstr "خطأ تسليم الرسالة"
+
+#. module: mgmtsystem_security_event
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_event__message_ids
+msgid "Messages"
+msgstr "الرسائل"
+
+#. module: mgmtsystem_security_event
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_event__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "الموعد النهائي لنشاطي"
+
+#. module: mgmtsystem_security_event
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_asset_category__name
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_asset_primary__name
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_asset_supporting__name
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_control__name
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_event__draft_name
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_threat_source__name
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_vector__name
+msgid "Name"
+msgstr "الاسم"
+
+#. module: mgmtsystem_security_event
+#: model:ir.model.fields,help:mgmtsystem_security_event.field_mgmtsystem_security_event__draft_name
+msgid "Name for the changes made"
+msgstr "اسم التغييرات التي أجريت"
+
+#. module: mgmtsystem_security_event
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_event__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "الموعد النهائي للنشاط التالي"
+
+#. module: mgmtsystem_security_event
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_event__activity_summary
+msgid "Next Activity Summary"
+msgstr "ملخص النشاط التالي"
+
+#. module: mgmtsystem_security_event
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_event__activity_type_id
+msgid "Next Activity Type"
+msgstr "نوع النشاط التالي"
+
+#. module: mgmtsystem_security_event
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_event__message_needaction_counter
+msgid "Number of Actions"
+msgstr "عدد الإجراءات"
+
+#. module: mgmtsystem_security_event
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_event__message_has_error_counter
+msgid "Number of errors"
+msgstr "عدد الأخطاء"
+
+#. module: mgmtsystem_security_event
+#: model:ir.model.fields,help:mgmtsystem_security_event.field_mgmtsystem_security_event__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "عدد الرسائل التي تتطلب إجراءً"
+
+#. module: mgmtsystem_security_event
+#: model:ir.model.fields,help:mgmtsystem_security_event.field_mgmtsystem_security_event__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "عدد الرسائل التي تعذّر تسليمها"
+
+#. module: mgmtsystem_security_event
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_event__original_probability_id
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_vector__original_probability_id
+msgid "Original Probability"
+msgstr "الاحتمالية الأصلية"
+
+#. module: mgmtsystem_security_event
+#: model_terms:ir.ui.view,arch_db:mgmtsystem_security_event.view_mgmtsystem_vector_form
+msgid "Original Risk"
+msgstr "المخاطر الأصلية"
+
+#. module: mgmtsystem_security_event
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_event__original_severity_id
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_vector__original_severity_id
+msgid "Original Severity"
+msgstr "الشدة الأصلية"
+
+#. module: mgmtsystem_security_event
+#: model:ir.model.fields,help:mgmtsystem_security_event.field_mgmtsystem_security_event__type
+msgid "Page type"
+msgstr "نوع الصفحة"
+
+#. module: mgmtsystem_security_event
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_event_control__prevention
+msgid "Prevention"
+msgstr "الوقاية"
+
+#. module: mgmtsystem_security_event
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_event_scenario__probability_id
+#: model_terms:ir.ui.view,arch_db:mgmtsystem_security_event.report_risk_matrix
+msgid "Probability"
+msgstr "الاحتمالية"
+
+#. module: mgmtsystem_security_event
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_risk_matrix_level__probability_max
+msgid "Probability Max"
+msgstr "أقصى احتمالية"
+
+#. module: mgmtsystem_security_event
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_risk_matrix_level__probability_min
+msgid "Probability Min"
+msgstr "أدنى احتمالية"
+
+#. module: mgmtsystem_security_event
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_event_control__protection
+msgid "Protection"
+msgstr "الحماية"
+
+#. module: mgmtsystem_security_event
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_event_control__recovery
+msgid "Recovery"
+msgstr "التعافي"
+
+#. module: mgmtsystem_security_event
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_event__residual_probability_id
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_vector__residual_probability_id
+msgid "Residual Probability"
+msgstr "الاحتمالية المتبقية"
+
+#. module: mgmtsystem_security_event
+#: model_terms:ir.ui.view,arch_db:mgmtsystem_security_event.view_mgmtsystem_vector_form
+msgid "Residual Risk"
+msgstr "المخاطر المتبقية"
+
+#. module: mgmtsystem_security_event
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_event__residual_severity_id
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_vector__residual_severity_id
+msgid "Residual Severity"
+msgstr "الشدة المتبقية"
+
+#. module: mgmtsystem_security_event
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_asset_primary__responsible_id
+msgid "Responsible"
+msgstr "المسؤول"
+
+#. module: mgmtsystem_security_event
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_event__activity_user_id
+msgid "Responsible User"
+msgstr "المستخدم المسؤول"
+
+#. module: mgmtsystem_security_event
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_event__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "خطأ تسليم الرسائل النصية"
+
+#. module: mgmtsystem_security_event
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_event__scenario_ids
+msgid "Scenario"
+msgstr "السيناريو"
+
+#. module: mgmtsystem_security_event
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_event_control__security_event_id
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_event_scenario__security_event_id
+msgid "Security Event"
+msgstr "حدث أمني"
+
+#. module: mgmtsystem_security_event
+#: model_terms:ir.ui.view,arch_db:mgmtsystem_security_event.view_mgmtsystem_security_event_form
+msgid "Security Properties"
+msgstr "خصائص الأمن"
+
+#. module: mgmtsystem_security_event
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_event__severity_id
+#: model_terms:ir.ui.view,arch_db:mgmtsystem_security_event.report_risk_matrix
+#: model_terms:ir.ui.view,arch_db:mgmtsystem_security_event.view_mgmtsystem_security_event_search
+msgid "Severity"
+msgstr "الشدة"
+
+#. module: mgmtsystem_security_event
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_risk_matrix_level__severity_max
+msgid "Severity Max"
+msgstr "أقصى شدة"
+
+#. module: mgmtsystem_security_event
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_risk_matrix_level__severity_min
+msgid "Severity Min"
+msgstr "أدنى شدة"
+
+#. module: mgmtsystem_security_event
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_event_scenario__source_id
+msgid "Source"
+msgstr "المصدر"
+
+#. module: mgmtsystem_security_event
+#: model:ir.model.fields,help:mgmtsystem_security_event.field_mgmtsystem_security_event__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"الحالة بحسب الأنشطة\n"
+"متأخر: تجاوز تاريخ الاستحقاق\n"
+"اليوم: تاريخ النشاط اليوم\n"
+"مخطط: أنشطة مستقبلية."
+
+#. module: mgmtsystem_security_event
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_event__draft_summary
+msgid "Summary"
+msgstr "الملخص"
+
+#. module: mgmtsystem_security_event
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_risk_matrix__system_id
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_asset_primary__system_id
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_asset_supporting__system_id
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_control__system_id
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_event__system_id
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_event_control__system_id
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_event_scenario__system_id
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_threat_source__system_id
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_vector__system_id
+#: model_terms:ir.ui.view,arch_db:mgmtsystem_security_event.view_mgmtsystem_security_event_search
+msgid "System"
+msgstr "النظام"
+
+#. module: mgmtsystem_security_event
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_event__template
+msgid "Template"
+msgstr "القالب"
+
+#. module: mgmtsystem_security_event
+#: model:ir.model.fields,help:mgmtsystem_security_event.field_mgmtsystem_security_event__template
+msgid ""
+"Template that will be used as a content template for all new page of this "
+"category."
+msgstr "القالب المستخدم كمحتوى افتراضي لجميع الصفحات الجديدة في هذه الفئة."
+
+#. module: mgmtsystem_security_event
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_event__name
+msgid "Title"
+msgstr "العنوان"
+
+#. module: mgmtsystem_security_event
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_risk_matrix__type
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_event__type
+msgid "Type"
+msgstr "النوع"
+
+#. module: mgmtsystem_security_event
+#: model:ir.model.fields,help:mgmtsystem_security_event.field_mgmtsystem_security_event__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "نوع استثناء النشاط في السجل."
+
+#. module: mgmtsystem_security_event
+#: model:ir.model.fields,help:mgmtsystem_security_event.field_mgmtsystem_security_event__backend_url
+msgid "Use it to link resources univocally"
+msgstr "استخدمه لربط الموارد بطريقة فريدة."
+
+#. module: mgmtsystem_security_event
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_event__website_message_ids
+msgid "Website Messages"
+msgstr "رسائل الموقع الإلكتروني"
+
+#. module: mgmtsystem_security_event
+#: model:ir.model.fields,help:mgmtsystem_security_event.field_mgmtsystem_security_event__website_message_ids
+msgid "Website communication history"
+msgstr "سجل اتصالات الموقع الإلكتروني"
+
+#. module: mgmtsystem_security_event
+#: model:ir.model.fields,field_description:mgmtsystem_security_event.field_mgmtsystem_security_control__work_instruction_id
+msgid "Work Instruction"
+msgstr "تعليمات العمل"

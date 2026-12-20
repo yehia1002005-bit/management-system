@@ -1,0 +1,531 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo noupdate="1">
+  <record id="kpi_inv01" model="dmc.trade.kpi.definition">
+    <field name="code">INV01</field>
+    <field name="area">inventory</field>
+    <field name="name">عدد الأصناف ذات المخزون الموجب</field>
+    <field name="unit">count</field>
+    <field name="basis">snapshot</field>
+    <field name="direction">neutral</field>
+    <field name="formula">عدد الأصناف بصافي كمية موجبة في المواقع الداخلية (دون جمع وحدات مختلفة)</field>
+    <field name="source">stock.quant، تجميع حسب الصنف</field>
+    <field name="reference">Odoo Stock Report</field>
+    <field name="limitation">لقطة حالية، لا تمثل عدد البنادل.</field>
+  </record>
+  <record id="kpi_inv02" model="dmc.trade.kpi.definition">
+    <field name="code">INV02</field>
+    <field name="area">inventory</field>
+    <field name="name">التحويلات الداخلية المكتملة</field>
+    <field name="unit">count</field>
+    <field name="basis">period</field>
+    <field name="direction">neutral</field>
+    <field name="formula">عدد التحويلات الداخلية المكتملة بتاريخ التنفيذ في الفترة</field>
+    <field name="source">stock.picking</field>
+    <field name="reference">SCOR DS</field>
+    <field name="limitation">عدد الحركات وليس كمية البضائع.</field>
+  </record>
+  <record id="kpi_inv03" model="dmc.trade.kpi.definition">
+    <field name="code">INV03</field>
+    <field name="area">inventory</field>
+    <field name="name">التحويلات الداخلية المتأخرة المفتوحة</field>
+    <field name="unit">count</field>
+    <field name="basis">snapshot</field>
+    <field name="direction">low</field>
+    <field name="formula">عدد التحويلات غير المكتملة التي تجاوزت موعدها المجدول</field>
+    <field name="source">stock.picking</field>
+    <field name="reference">SCOR DS</field>
+    <field name="limitation">لقطة وقت الاحتساب.</field>
+  </record>
+  <record id="kpi_inv04" model="dmc.trade.kpi.definition">
+    <field name="code">INV04</field>
+    <field name="area">inventory</field>
+    <field name="name">دقة جرد المخزون</field>
+    <field name="unit">pct</field>
+    <field name="basis">blocked</field>
+    <field name="direction">high</field>
+    <field name="formula">عدد بنود الجرد المطابقة للرصيد الدفتري ضمن السماح ÷ عدد البنود المعدودة × 100</field>
+    <field name="source">سجل جرد معتمد يحتفظ بالمتوقع والفعلية</field>
+    <field name="reference">SCOR DS</field>
+    <field name="limitation">يتطلب تاريخ جرد موثوقًا على مستوى البندل والصنف.</field>
+  </record>
+  <record id="kpi_inv05" model="dmc.trade.kpi.definition">
+    <field name="code">INV05</field>
+    <field name="area">inventory</field>
+    <field name="name">دوران المخزون</field>
+    <field name="unit">ratio</field>
+    <field name="basis">blocked</field>
+    <field name="direction">high</field>
+    <field name="formula">تكلفة البضاعة المباعة للفترة ÷ متوسط قيمة المخزون لنفس الفترة</field>
+    <field name="source">Odoo valuation + approved COGS</field>
+    <field name="reference">IAS 2</field>
+    <field name="limitation">يلزم تقييم افتتاحي وختامي وإقفال محاسبي موثقان.</field>
+  </record>
+  <record id="kpi_inv06" model="dmc.trade.kpi.definition">
+    <field name="code">INV06</field>
+    <field name="area">inventory</field>
+    <field name="name">أيام تغطية المخزون</field>
+    <field name="unit">day</field>
+    <field name="basis">blocked</field>
+    <field name="direction">neutral</field>
+    <field name="formula">متوسط قيمة المخزون ÷ تكلفة المبيعات اليومية</field>
+    <field name="source">التقييم والتكلفة والفترة</field>
+    <field name="reference">SCOR DS</field>
+    <field name="limitation">لا يحسب قبل اعتماد بيانات التقييم والطلب.</field>
+  </record>
+  <record id="kpi_hr01" model="dmc.trade.kpi.definition">
+    <field name="code">HR01</field>
+    <field name="area">hr</field>
+    <field name="name">عدد الموظفين النشطين</field>
+    <field name="unit">count</field>
+    <field name="basis">snapshot</field>
+    <field name="direction">neutral</field>
+    <field name="formula">عدد سجلات الموظفين النشطين بالشركة</field>
+    <field name="source">hr.employee</field>
+    <field name="reference">Odoo Employees</field>
+    <field name="limitation">لقطة حالية وليست متوسط العاملين.</field>
+  </record>
+  <record id="kpi_hr02" model="dmc.trade.kpi.definition">
+    <field name="code">HR02</field>
+    <field name="area">hr</field>
+    <field name="name">ساعات الحضور المنجزة</field>
+    <field name="unit">hour</field>
+    <field name="basis">period</field>
+    <field name="direction">neutral</field>
+    <field name="formula">مجموع worked_hours لسجلات الحضور المكتملة بتاريخ الحضور داخل الفترة</field>
+    <field name="source">hr.attendance</field>
+    <field name="reference">Odoo Attendances</field>
+    <field name="limitation">لا تمثل ساعات العمل المخططة أو كفاءة الموظف.</field>
+  </record>
+  <record id="kpi_hr03" model="dmc.trade.kpi.definition">
+    <field name="code">HR03</field>
+    <field name="area">hr</field>
+    <field name="name">طلبات الإجازة المعتمدة التي تبدأ في الفترة</field>
+    <field name="unit">count</field>
+    <field name="basis">period</field>
+    <field name="direction">neutral</field>
+    <field name="formula">عدد طلبات الإجازة المعتمدة بتاريخ بداية في الفترة</field>
+    <field name="source">hr.leave</field>
+    <field name="reference">Odoo Time Off</field>
+    <field name="limitation">عدد الطلبات لا أيام الغياب.</field>
+  </record>
+  <record id="kpi_hr04" model="dmc.trade.kpi.definition">
+    <field name="code">HR04</field>
+    <field name="area">hr</field>
+    <field name="name">معدل الغياب غير المخطط</field>
+    <field name="unit">pct</field>
+    <field name="basis">blocked</field>
+    <field name="direction">low</field>
+    <field name="formula">ساعات الغياب غير المخططة ÷ ساعات العمل المخططة × 100</field>
+    <field name="source">جداول العمل والحضور والأجازات المعتمدة</field>
+    <field name="reference">ضبط أداء الموارد البشرية</field>
+    <field name="limitation">يلزم تقويم ورديات وسياسة استبعاد الإجازات.</field>
+  </record>
+  <record id="kpi_hr05" model="dmc.trade.kpi.definition">
+    <field name="code">HR05</field>
+    <field name="area">hr</field>
+    <field name="name">معدل دوران الموظفين</field>
+    <field name="unit">pct</field>
+    <field name="basis">blocked</field>
+    <field name="direction">low</field>
+    <field name="formula">عدد المغادرين في الفترة ÷ متوسط عدد الموظفين × 100</field>
+    <field name="source">سجل إنهاء الخدمة وتعداد افتتاحي وختامي</field>
+    <field name="reference">ضبط أداء الموارد البشرية</field>
+    <field name="limitation">يلزم سجل مغادرة موثوق ولقطات تعداد.</field>
+  </record>
+  <record id="kpi_sal01" model="dmc.trade.kpi.definition">
+    <field name="code">SAL01</field>
+    <field name="area">sales</field>
+    <field name="name">أوامر البيع المؤكدة</field>
+    <field name="unit">count</field>
+    <field name="basis">period</field>
+    <field name="direction">neutral</field>
+    <field name="formula">عدد أوامر البيع المؤكدة بتاريخ الطلب في الفترة</field>
+    <field name="source">sale.order</field>
+    <field name="reference">Odoo Sales</field>
+    <field name="limitation">لا يمثل الإيراد المحاسبي.</field>
+  </record>
+  <record id="kpi_sal02" model="dmc.trade.kpi.definition">
+    <field name="code">SAL02</field>
+    <field name="area">sales</field>
+    <field name="name">صافي الفواتير المبيعية دون الضرائب</field>
+    <field name="unit">money</field>
+    <field name="basis">period</field>
+    <field name="direction">high</field>
+    <field name="formula">مجموع قيمة فواتير العملاء والإشعارات الدائنة المرحلة بإشارة عملة الشركة دون الضريبة</field>
+    <field name="source">account.move.amount_untaxed_signed</field>
+    <field name="reference">Odoo Accounting</field>
+    <field name="limitation">لا يساوي دائمًا الإيراد المعترف به في الأستاذ العام.</field>
+  </record>
+  <record id="kpi_sal03" model="dmc.trade.kpi.definition">
+    <field name="code">SAL03</field>
+    <field name="area">sales</field>
+    <field name="name">التسليم في الموعد المجدول</field>
+    <field name="unit">pct</field>
+    <field name="basis">period</field>
+    <field name="direction">high</field>
+    <field name="formula">التسليمات المكتملة في أو قبل الموعد المجدول ÷ التسليمات ذات الموعد × 100</field>
+    <field name="source">stock.picking.date_done / scheduled_date</field>
+    <field name="reference">SCOR DS</field>
+    <field name="limitation">موعد أودو الحالي وليس دائمًا الوعد التعاقدي الأصلي؛ لا يمثل OTIF.</field>
+  </record>
+  <record id="kpi_sal04" model="dmc.trade.kpi.definition">
+    <field name="code">SAL04</field>
+    <field name="area">sales</field>
+    <field name="name">التسليمات المتأخرة المفتوحة</field>
+    <field name="unit">count</field>
+    <field name="basis">snapshot</field>
+    <field name="direction">low</field>
+    <field name="formula">عدد حركات التسليم غير المكتملة والمتجاوزة للموعد المجدول</field>
+    <field name="source">stock.picking</field>
+    <field name="reference">SCOR DS</field>
+    <field name="limitation">لقطة حالية.</field>
+  </record>
+  <record id="kpi_sal05" model="dmc.trade.kpi.definition">
+    <field name="code">SAL05</field>
+    <field name="area">sales</field>
+    <field name="name">نسبة الطلبات المسلمة كاملة وفي الموعد OTIF</field>
+    <field name="unit">pct</field>
+    <field name="basis">blocked</field>
+    <field name="direction">high</field>
+    <field name="formula">الطلبات المسلمة بكامل الكمية والمواصفة في الموعد الأصلي ÷ الطلبات المستحقة × 100</field>
+    <field name="source">أوامر البيع وسجل الوعد والقبول الفعلي</field>
+    <field name="reference">SCOR DS RL.1.1</field>
+    <field name="limitation">يحتاج إلى حفظ الوعد الأصلي وكمية قبول العميل؛ لا يستعاض عنه بموعد النقل.</field>
+  </record>
+  <record id="kpi_pur01" model="dmc.trade.kpi.definition">
+    <field name="code">PUR01</field>
+    <field name="area">purchase</field>
+    <field name="name">أوامر الشراء المؤكدة</field>
+    <field name="unit">count</field>
+    <field name="basis">period</field>
+    <field name="direction">neutral</field>
+    <field name="formula">عدد أوامر الشراء المؤكدة بتاريخ الاعتماد في الفترة</field>
+    <field name="source">purchase.order.date_approve</field>
+    <field name="reference">Odoo Purchase</field>
+    <field name="limitation">لا يمثل قيمة الاستيراد.</field>
+  </record>
+  <record id="kpi_pur02" model="dmc.trade.kpi.definition">
+    <field name="code">PUR02</field>
+    <field name="area">purchase</field>
+    <field name="name">صافي فواتير الموردين دون الضرائب</field>
+    <field name="unit">money</field>
+    <field name="basis">period</field>
+    <field name="direction">neutral</field>
+    <field name="formula">سالب مجموع فواتير الموردين والإشعارات الدائنة المرحلة دون الضريبة بعملة الشركة</field>
+    <field name="source">account.move.amount_untaxed_signed</field>
+    <field name="reference">Odoo Accounting</field>
+    <field name="limitation">قيمة مفوترة وليست تكلفة مخزون نهائية.</field>
+  </record>
+  <record id="kpi_pur03" model="dmc.trade.kpi.definition">
+    <field name="code">PUR03</field>
+    <field name="area">purchase</field>
+    <field name="name">الاستلام في الموعد المجدول</field>
+    <field name="unit">pct</field>
+    <field name="basis">period</field>
+    <field name="direction">high</field>
+    <field name="formula">حركات الاستلام المكتملة قبل أو في الموعد ÷ حركات الاستلام ذات الموعد × 100</field>
+    <field name="source">stock.picking</field>
+    <field name="reference">SCOR DS RL.1.2</field>
+    <field name="limitation">موعد الحركة المجدول؛ ليس مؤشر أمر المورد المثالي.</field>
+  </record>
+  <record id="kpi_pur04" model="dmc.trade.kpi.definition">
+    <field name="code">PUR04</field>
+    <field name="area">purchase</field>
+    <field name="name">الاستلامات المتأخرة المفتوحة</field>
+    <field name="unit">count</field>
+    <field name="basis">snapshot</field>
+    <field name="direction">low</field>
+    <field name="formula">عدد حركات الاستلام غير المكتملة بعد موعدها</field>
+    <field name="source">stock.picking</field>
+    <field name="reference">SCOR DS</field>
+    <field name="limitation">لقطة حالية.</field>
+  </record>
+  <record id="kpi_pur05" model="dmc.trade.kpi.definition">
+    <field name="code">PUR05</field>
+    <field name="area">purchase</field>
+    <field name="name">نسبة قبول فحوصات استلام الموردين</field>
+    <field name="unit">pct</field>
+    <field name="basis">period</field>
+    <field name="direction">high</field>
+    <field name="formula">الفحوصات المرتبطة بأمر شراء والمقبولة ÷ القرارات المقبولة والمرفوضة × 100</field>
+    <field name="source">dmc.trade.quality.inspection</field>
+    <field name="reference">ISO 9001</field>
+    <field name="limitation">كل قرار فحص وحدة قياس؛ إعادة الفحص لا تعني شحنة إضافية.</field>
+  </record>
+  <record id="kpi_pur06" model="dmc.trade.kpi.definition">
+    <field name="code">PUR06</field>
+    <field name="area">purchase</field>
+    <field name="name">نسبة أوامر المورد المثالية</field>
+    <field name="unit">pct</field>
+    <field name="basis">blocked</field>
+    <field name="direction">high</field>
+    <field name="formula">أوامر المورد المطابقة للكمية والجودة والموعد والوثائق ÷ الأوامر المستحقة × 100</field>
+    <field name="source">سجل الالتزام الأصلي وقبول الشحنات</field>
+    <field name="reference">SCOR DS RL.1.2</field>
+    <field name="limitation">يلزم تكامل قوائم التعبئة والمواعيد التعاقدية والقبول.</field>
+  </record>
+  <record id="kpi_log01" model="dmc.trade.kpi.definition">
+    <field name="code">LOG01</field>
+    <field name="area">logistics</field>
+    <field name="name">عدد الاستلامات المنجزة</field>
+    <field name="unit">count</field>
+    <field name="basis">period</field>
+    <field name="direction">neutral</field>
+    <field name="formula">عدد حركات الاستلام المكتملة في الفترة</field>
+    <field name="source">stock.picking</field>
+    <field name="reference">Odoo Inventory</field>
+    <field name="limitation">لا تمثل عدد السفن أو الشحنات.</field>
+  </record>
+  <record id="kpi_log02" model="dmc.trade.kpi.definition">
+    <field name="code">LOG02</field>
+    <field name="area">logistics</field>
+    <field name="name">متوسط دورة أمر الاستلام</field>
+    <field name="unit">hour</field>
+    <field name="basis">period</field>
+    <field name="direction">low</field>
+    <field name="formula">متوسط الفارق بين إنشاء حركة الاستلام وتنفيذها بالساعات</field>
+    <field name="source">stock.picking</field>
+    <field name="reference">SCOR DS RS.1.1</field>
+    <field name="limitation">ليس زمن الرحلة الدولية.</field>
+  </record>
+  <record id="kpi_log03" model="dmc.trade.kpi.definition">
+    <field name="code">LOG03</field>
+    <field name="area">logistics</field>
+    <field name="name">نسبة حركات الطلبات المتبقية</field>
+    <field name="unit">pct</field>
+    <field name="basis">period</field>
+    <field name="direction">low</field>
+    <field name="formula">الحركات المكتملة ذات مرجع backorder ÷ إجمالي حركات الاستلام والتسليم المكتملة × 100</field>
+    <field name="source">stock.picking.backorder_id</field>
+    <field name="reference">SCOR DS</field>
+    <field name="limitation">مؤشر للحركات التابعة وليس نسبة الأوامر غير المكتملة.</field>
+  </record>
+  <record id="kpi_log04" model="dmc.trade.kpi.definition">
+    <field name="code">LOG04</field>
+    <field name="area">logistics</field>
+    <field name="name">متوسط زمن الشحن البحري</field>
+    <field name="unit">day</field>
+    <field name="basis">blocked</field>
+    <field name="direction">low</field>
+    <field name="formula">متوسط أيام المغادرة الفعلية إلى الوصول الفعلي</field>
+    <field name="source">نظام الرحلات البحرية ومراجع الشحن</field>
+    <field name="reference">SCOR DS</field>
+    <field name="limitation">يلزم تكامل نظام الشحن البحري الفعلي.</field>
+  </record>
+  <record id="kpi_log05" model="dmc.trade.kpi.definition">
+    <field name="code">LOG05</field>
+    <field name="area">logistics</field>
+    <field name="name">متوسط زمن مكوث البضاعة في الميناء</field>
+    <field name="unit">hour</field>
+    <field name="basis">blocked</field>
+    <field name="direction">low</field>
+    <field name="formula">متوسط ساعات التفريغ إلى مغادرة الميناء</field>
+    <field name="source">سجل تفريغ ومغادرة فعلي</field>
+    <field name="reference">SCOR DS</field>
+    <field name="limitation">يلزم سجل أحداث موثوق للميناء والبنادل.</field>
+  </record>
+  <record id="kpi_tra01" model="dmc.trade.kpi.definition">
+    <field name="code">TRA01</field>
+    <field name="area">transport</field>
+    <field name="name">عدد مركبات الأسطول النشطة</field>
+    <field name="unit">count</field>
+    <field name="basis">snapshot</field>
+    <field name="direction">neutral</field>
+    <field name="formula">عدد المركبات غير المؤرشفة للشركة</field>
+    <field name="source">fleet.vehicle</field>
+    <field name="reference">Odoo Fleet</field>
+    <field name="limitation">لا يمثل عدد المركبات المتاحة للعمل.</field>
+  </record>
+  <record id="kpi_tra02" model="dmc.trade.kpi.definition">
+    <field name="code">TRA02</field>
+    <field name="area">transport</field>
+    <field name="name">تكلفة خدمات الأسطول المسجلة والمنجزة</field>
+    <field name="unit">money</field>
+    <field name="basis">period</field>
+    <field name="direction">low</field>
+    <field name="formula">مجموع تكاليف سجلات خدمة الأسطول المنجزة بتاريخ الخدمة</field>
+    <field name="source">fleet.vehicle.log.services</field>
+    <field name="reference">Odoo Fleet</field>
+    <field name="limitation">ليست كل تكاليف الرحلات ولا قيودًا محاسبية.</field>
+  </record>
+  <record id="kpi_tra03" model="dmc.trade.kpi.definition">
+    <field name="code">TRA03</field>
+    <field name="area">transport</field>
+    <field name="name">عدد خدمات وصيانة الأسطول المنجزة</field>
+    <field name="unit">count</field>
+    <field name="basis">period</field>
+    <field name="direction">neutral</field>
+    <field name="formula">عدد سجلات خدمات الأسطول بحالة منجز في الفترة</field>
+    <field name="source">fleet.vehicle.log.services</field>
+    <field name="reference">Odoo Fleet</field>
+    <field name="limitation">عدد سجلات الخدمة.</field>
+  </record>
+  <record id="kpi_tra04" model="dmc.trade.kpi.definition">
+    <field name="code">TRA04</field>
+    <field name="area">transport</field>
+    <field name="name">معدل استغلال المركبات</field>
+    <field name="unit">pct</field>
+    <field name="basis">blocked</field>
+    <field name="direction">high</field>
+    <field name="formula">ساعات التشغيل المنتج ÷ ساعات الإتاحة المخططة × 100</field>
+    <field name="source">رحلات الأسطول وجداول الإتاحة والعدادات</field>
+    <field name="reference">SCOR DS</field>
+    <field name="limitation">يلزم نظام نقل ورحلات وتوقفات معتمد.</field>
+  </record>
+  <record id="kpi_tra05" model="dmc.trade.kpi.definition">
+    <field name="code">TRA05</field>
+    <field name="area">transport</field>
+    <field name="name">تكلفة النقل لكل طن ولكل م³</field>
+    <field name="unit">money</field>
+    <field name="basis">blocked</field>
+    <field name="direction">low</field>
+    <field name="formula">تكلفة الرحلات المؤهلة ÷ الكمية الفعلية بوحدة كل قطاع على حدة</field>
+    <field name="source">تكاليف الرحلات والمستندات ووحدات القياس</field>
+    <field name="reference">SCOR DS CO.1.1</field>
+    <field name="limitation">لا تجمع الأطنان والمتر المكعب؛ الربط مع النقل غير مكتمل.</field>
+  </record>
+  <record id="kpi_col01" model="dmc.trade.kpi.definition">
+    <field name="code">COL01</field>
+    <field name="area">collections</field>
+    <field name="name">إجمالي الذمم المدينة الإيجابية المفتوحة</field>
+    <field name="unit">money</field>
+    <field name="basis">snapshot</field>
+    <field name="direction">low</field>
+    <field name="formula">مجموع الأرصدة المتبقية الموجبة لسطور الذمم المرحلة بعملة الشركة</field>
+    <field name="source">account.move.line.amount_residual</field>
+    <field name="reference">Odoo Aged Receivable</field>
+    <field name="limitation">لقطة حالية إجمالية لا تصافي الأرصدة الدائنة ولا تمثل رصيدًا تاريخيًا.</field>
+  </record>
+  <record id="kpi_col02" model="dmc.trade.kpi.definition">
+    <field name="code">COL02</field>
+    <field name="area">collections</field>
+    <field name="name">الذمم المدينة المتأخرة</field>
+    <field name="unit">money</field>
+    <field name="basis">snapshot</field>
+    <field name="direction">low</field>
+    <field name="formula">مجموع المتبقي الموجب على السطور المرحلة المستحقة قبل اليوم</field>
+    <field name="source">account.move.line.date_maturity</field>
+    <field name="reference">Odoo Aged Receivable</field>
+    <field name="limitation">يستثني الرصيد الدائن غير المسوّى.</field>
+  </record>
+  <record id="kpi_col03" model="dmc.trade.kpi.definition">
+    <field name="code">COL03</field>
+    <field name="area">collections</field>
+    <field name="name">نسبة المتأخر من الذمم</field>
+    <field name="unit">pct</field>
+    <field name="basis">snapshot</field>
+    <field name="direction">low</field>
+    <field name="formula">إجمالي المتأخر الموجب ÷ إجمالي الذمم الموجبة المفتوحة × 100</field>
+    <field name="source">account.move.line</field>
+    <field name="reference">Odoo Aged Receivable</field>
+    <field name="limitation">لا قيمة إذا كان المقام صفرًا.</field>
+  </record>
+  <record id="kpi_col04" model="dmc.trade.kpi.definition">
+    <field name="code">COL04</field>
+    <field name="area">collections</field>
+    <field name="name">دفعات العملاء بحالة مدفوعة</field>
+    <field name="unit">money</field>
+    <field name="basis">period</field>
+    <field name="direction">high</field>
+    <field name="formula">مجموع الدفعات الواردة للعملاء بحالة مدفوعة بعملة الشركة</field>
+    <field name="source">account.payment.amount_company_currency_signed</field>
+    <field name="reference">Odoo Accounting</field>
+    <field name="limitation">لا يثبت المطابقة البنكية الكاملة أو التحصيل مقابل فاتورة بعينها.</field>
+  </record>
+  <record id="kpi_col05" model="dmc.trade.kpi.definition">
+    <field name="code">COL05</field>
+    <field name="area">collections</field>
+    <field name="name">متوسط أيام التحصيل DSO</field>
+    <field name="unit">day</field>
+    <field name="basis">blocked</field>
+    <field name="direction">low</field>
+    <field name="formula">متوسط الذمم التجارية ÷ صافي المبيعات الآجلة اليومية</field>
+    <field name="source">أرصدة الذمم التاريخية والمبيعات الآجلة</field>
+    <field name="reference">SCOR DS</field>
+    <field name="limitation">يلزم رصيد بداية ونهاية ومبيعات آجلة مميزة.</field>
+  </record>
+  <record id="kpi_fin01" model="dmc.trade.kpi.definition">
+    <field name="code">FIN01</field>
+    <field name="area">finance</field>
+    <field name="name">إيرادات المبيعات الدفترية</field>
+    <field name="unit">money</field>
+    <field name="basis">period</field>
+    <field name="direction">high</field>
+    <field name="formula">سالب مجموع أرصدة قيود الدخل المرحلة في الفترة</field>
+    <field name="source">account.move.line.balance / income</field>
+    <field name="reference">Odoo Accounting</field>
+    <field name="limitation">يعتمد على تصنيف الحسابات.</field>
+  </record>
+  <record id="kpi_fin02" model="dmc.trade.kpi.definition">
+    <field name="code">FIN02</field>
+    <field name="area">finance</field>
+    <field name="name">تكلفة المبيعات الدفترية</field>
+    <field name="unit">money</field>
+    <field name="basis">period</field>
+    <field name="direction">neutral</field>
+    <field name="formula">مجموع قيود تكلفة المبيعات المرحلة في حسابات expense_direct_cost</field>
+    <field name="source">account.move.line.balance</field>
+    <field name="reference">IAS 2</field>
+    <field name="limitation">لا تعتمد قبل إقفال تقييم المخزون وسياسة التكلفة في Odoo 19.</field>
+  </record>
+  <record id="kpi_fin03" model="dmc.trade.kpi.definition">
+    <field name="code">FIN03</field>
+    <field name="area">finance</field>
+    <field name="name">هامش مجمل الربح الدفتري</field>
+    <field name="unit">pct</field>
+    <field name="basis">period</field>
+    <field name="direction">high</field>
+    <field name="formula">(الإيراد الدفتري - التكلفة المباشرة الدفترية) ÷ الإيراد × 100</field>
+    <field name="source">account.move.line</field>
+    <field name="reference">IAS 2</field>
+    <field name="limitation">ملحوظة: لا يحسب دون قيود تكلفة وإيراد موجب؛ يلزم اعتماد إقفال الفترة.</field>
+  </record>
+  <record id="kpi_fin04" model="dmc.trade.kpi.definition">
+    <field name="code">FIN04</field>
+    <field name="area">finance</field>
+    <field name="name">صافي نتيجة الدخل الدفترية</field>
+    <field name="unit">money</field>
+    <field name="basis">period</field>
+    <field name="direction">high</field>
+    <field name="formula">سالب صافي أرصدة حسابات الدخل والمصروفات المباشرة والتشغيلية والاستهلاك والدخل الآخر</field>
+    <field name="source">account.move.line.balance</field>
+    <field name="reference">Odoo Accounting</field>
+    <field name="limitation">نتيجة دفترية حسب تصنيف الحسابات، وليست قوائم مالية مدققة.</field>
+  </record>
+  <record id="kpi_fin05" model="dmc.trade.kpi.definition">
+    <field name="code">FIN05</field>
+    <field name="area">finance</field>
+    <field name="name">نسبة التداول الدفترية</field>
+    <field name="unit">ratio</field>
+    <field name="basis">snapshot</field>
+    <field name="direction">neutral</field>
+    <field name="formula">أرصدة الأصول المتداولة ÷ الالتزامات المتداولة الدائنة</field>
+    <field name="source">account.move.line.balance</field>
+    <field name="reference">Odoo Accounting</field>
+    <field name="limitation">وفق تصنيف الحسابات، لا يحسب عند انعدام الالتزامات.</field>
+  </record>
+  <record id="kpi_fin06" model="dmc.trade.kpi.definition">
+    <field name="code">FIN06</field>
+    <field name="area">finance</field>
+    <field name="name">رأس المال العامل الدفتري</field>
+    <field name="unit">money</field>
+    <field name="basis">snapshot</field>
+    <field name="direction">neutral</field>
+    <field name="formula">الأصول المتداولة ناقص الالتزامات المتداولة</field>
+    <field name="source">account.move.line.balance</field>
+    <field name="reference">Odoo Accounting</field>
+    <field name="limitation">لقطة اليوم، لا تاريخية.</field>
+  </record>
+  <record id="kpi_fin07" model="dmc.trade.kpi.definition">
+    <field name="code">FIN07</field>
+    <field name="area">finance</field>
+    <field name="name">القيمة الدفترية للمخزون المعتمد</field>
+    <field name="unit">money</field>
+    <field name="basis">blocked</field>
+    <field name="direction">neutral</field>
+    <field name="formula">قيمة المخزون حسب تقرير التقييم القياسي بعد التسوية والإقفال</field>
+    <field name="source">Odoo 19 Inventory Valuation</field>
+    <field name="reference">IAS 2</field>
+    <field name="limitation">يلزم تحديد حسابات التقييم المعتمدة وربط نتيجة التقرير قبل اعتماد القيمة.</field>
+  </record>
+</odoo>

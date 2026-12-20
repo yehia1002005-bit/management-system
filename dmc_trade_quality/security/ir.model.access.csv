@@ -1,0 +1,25 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_trade_template_viewer,trade template viewer,model_dmc_trade_quality_template,mgmtsystem.group_mgmtsystem_viewer,1,0,0,0
+access_trade_template_manager,trade template manager,model_dmc_trade_quality_template,mgmtsystem.group_mgmtsystem_manager,1,1,1,1
+access_trade_template_line_viewer,trade template line viewer,model_dmc_trade_quality_template_line,mgmtsystem.group_mgmtsystem_viewer,1,0,0,0
+access_trade_template_line_manager,trade template line manager,model_dmc_trade_quality_template_line,mgmtsystem.group_mgmtsystem_manager,1,1,1,1
+access_trade_inspection_viewer,trade inspection viewer,model_dmc_trade_quality_inspection,mgmtsystem.group_mgmtsystem_viewer,1,0,0,0
+access_trade_inspection_user,trade inspection user,model_dmc_trade_quality_inspection,mgmtsystem.group_mgmtsystem_user,1,1,1,0
+access_trade_inspection_manager,trade inspection manager,model_dmc_trade_quality_inspection,mgmtsystem.group_mgmtsystem_manager,1,1,1,1
+access_trade_line_viewer,trade line viewer,model_dmc_trade_quality_line,mgmtsystem.group_mgmtsystem_viewer,1,0,0,0
+access_trade_line_user,trade line user,model_dmc_trade_quality_line,mgmtsystem.group_mgmtsystem_user,1,1,1,1
+access_trade_kpi_definition_viewer,trade KPI definition viewer,model_dmc_trade_kpi_definition,mgmtsystem.group_mgmtsystem_viewer,1,0,0,0
+access_trade_kpi_target_viewer,trade KPI target viewer,model_dmc_trade_kpi_target,mgmtsystem.group_mgmtsystem_viewer,1,0,0,0
+access_trade_kpi_target_manager,trade KPI target manager,model_dmc_trade_kpi_target,mgmtsystem.group_mgmtsystem_manager,1,1,1,1
+access_trade_kpi_review,trade KPI review,model_dmc_trade_kpi_review,mgmtsystem.group_mgmtsystem_viewer,1,1,1,1
+access_trade_kpi_result,trade KPI result,model_dmc_trade_kpi_result,mgmtsystem.group_mgmtsystem_viewer,1,1,1,1
+access_trade_kpi_evidence_viewer,trade KPI evidence viewer,model_dmc_trade_kpi_evidence,mgmtsystem.group_mgmtsystem_viewer,1,0,0,0
+access_trade_kpi_evidence_user,trade KPI evidence preparer,model_dmc_trade_kpi_evidence,mgmtsystem.group_mgmtsystem_user,1,1,1,0
+access_trade_kpi_evidence_manager,trade KPI evidence manager,model_dmc_trade_kpi_evidence,mgmtsystem.group_mgmtsystem_manager,1,1,1,1
+access_dmc_audit_process_read,audit process read,model_dmc_audit_process,mgmtsystem.group_mgmtsystem_viewer,1,0,0,0
+access_dmc_audit_process_config,audit process config,model_dmc_audit_process,mgmtsystem.group_mgmtsystem_manager,1,1,1,0
+access_dmc_audit_control_read,audit control read,model_dmc_audit_control,mgmtsystem.group_mgmtsystem_viewer,1,0,0,0
+access_dmc_audit_control_config,audit control config,model_dmc_audit_control,mgmtsystem.group_mgmtsystem_manager,1,1,1,0
+access_dmc_audit_program_read,audit programme read,model_dmc_audit_program,mgmtsystem.group_mgmtsystem_auditor,1,0,0,0
+access_dmc_audit_program_approve,audit programme approve,model_dmc_audit_program,mgmtsystem.group_mgmtsystem_user_manager,1,1,1,0
+access_dmc_audit_program_config,audit programme manager,model_dmc_audit_program,mgmtsystem.group_mgmtsystem_manager,1,1,1,1

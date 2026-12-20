@@ -1,0 +1,66 @@
+<odoo>
+  <record id="action_report_corporate_audit" model="ir.actions.report">
+    <field name="name">تقرير التدقيق الداخلي</field>
+    <field name="model">mgmtsystem.audit</field>
+    <field name="report_type">qweb-pdf</field>
+    <field name="report_name">dmc_trade_quality.report_corporate_audit</field>
+    <field name="report_file">dmc_trade_quality.report_corporate_audit</field>
+    <field name="binding_model_id" ref="mgmtsystem_audit.model_mgmtsystem_audit"/>
+    <field name="binding_type">report</field>
+    <field name="print_report_name">'تقرير التدقيق - %s' % (object.reference)</field>
+  </record>
+  <template id="report_corporate_audit">
+    <t t-call="web.html_container">
+      <t t-foreach="docs" t-as="o">
+        <t t-set="o" t-value="o.with_context(lang='ar_001')"/>
+        <t t-set="company" t-value="o.company_id"/>
+        <t t-call="web.external_layout">
+          <div class="page" dir="rtl" style="direction:rtl;text-align:right;font-size:12px;color:#162d38;font-family:Arial,sans-serif">
+            <h2 style="color:#163f52;border-bottom:2px solid #1d786e;padding-bottom:8px">تقرير التدقيق الداخلي</h2>
+            <div t-if="o.dmc_stage != 'issued'" style="padding:8px;border:1px solid #a66a00;font-weight:bold;margin-bottom:10px">مسودة / ليس تقريرًا معتمدًا وفق منهجية التدقيق المؤسسي</div>
+            <table class="table table-sm table-bordered" style="width:100%">
+              <tbody>
+                <tr><th>رقم المهمة</th><td><span t-field="o.reference" dir="ltr"/></td><th>الحالة</th><td><span t-field="o.dmc_stage"/></td></tr>
+                <tr><th>الشركة</th><td><span t-field="o.company_id"/></td><th>برنامج التدقيق</th><td><span t-field="o.dmc_program_id"/></td></tr>
+                <tr><th>اسم المهمة</th><td colspan="3"><span t-field="o.name"/></td></tr>
+                <tr><th>العملية</th><td><span t-field="o.dmc_process_id"/></td><th>درجة الخطر</th><td><span t-field="o.dmc_risk_score"/> / 25، <span t-field="o.dmc_risk_level"/></td></tr>
+                <tr><th>بداية العمل</th><td><span t-field="o.date"/></td><th>النهاية المخططة</th><td><span t-field="o.dmc_planned_end"/></td></tr>
+                <tr><th>مسؤول المهمة</th><td><span t-field="o.user_id"/></td><th>المراجع المستقل</th><td><span t-field="o.dmc_reviewer_id"/></td></tr>
+                <tr><th>فريق التدقيق</th><td><t t-foreach="o.auditor_user_ids" t-as="u"><span t-field="u.name"/>؛ </t></td><th>الجهة محل التدقيق</th><td><t t-foreach="o.auditee_user_ids" t-as="u"><span t-field="u.name"/>؛ </t></td></tr>
+                <tr><th>اعتماد التقرير</th><td><span t-field="o.dmc_issued_by"/></td><th>تاريخ الإصدار</th><td><span t-field="o.closing_date"/></td></tr>
+              </tbody>
+            </table>
+            <h4 style="color:#1d786e">أهداف ونطاق ومعايير التدقيق</h4>
+            <p><b>الأهداف:</b> <span t-field="o.dmc_objective"/></p>
+            <p><b>النطاق:</b> <span t-field="o.dmc_scope"/></p>
+            <p><b>المعايير:</b> <span t-field="o.dmc_criteria"/></p>
+            <h4 style="color:#1d786e">ملخص نتائج الاختبارات</h4>
+            <table class="table table-sm table-bordered" style="width:100%;font-size:11px">
+              <thead><tr style="background:#edf5f4"><th>إجمالي</th><th>مطابق</th><th>قصور جزئي</th><th>غير مطابق</th><th>غير منطبق</th><th>لم يختبر</th></tr></thead>
+              <tbody><tr>
+                <td><span t-out="len(o.line_ids)"/></td><td><span t-out="len(o.line_ids.filtered(lambda l:l.dmc_result=='pass'))"/></td><td><span t-out="len(o.line_ids.filtered(lambda l:l.dmc_result=='partial'))"/></td>
+                <td><span t-out="len(o.line_ids.filtered(lambda l:l.dmc_result=='fail'))"/></td><td><span t-out="len(o.line_ids.filtered(lambda l:l.dmc_result=='na'))"/></td><td><span t-out="len(o.line_ids.filtered(lambda l:l.dmc_result=='pending'))"/></td>
+              </tr></tbody>
+            </table>
+            <h4 style="color:#1d786e">الاستنتاج العام وحدود العمل</h4>
+            <p><span t-field="o.dmc_summary"/></p>
+            <h4 style="color:#1d786e">برنامج الاختبارات والأدلة</h4>
+            <table class="table table-sm table-bordered" style="width:100%;font-size:10px">
+              <thead style="display:table-header-group;background:#edf5f4"><tr><th>الرمز</th><th>الاختبار والمعيار</th><th>المجتمع / العينة</th><th>النتيجة</th><th>الأدلة والملاحظة</th></tr></thead>
+              <tbody><tr t-foreach="o.line_ids" t-as="l" style="page-break-inside:avoid"><td><span t-field="l.dmc_control_code" dir="ltr"/></td><td><b><span t-field="l.name"/></b><br/><span t-field="l.dmc_expectation"/></td><td><span t-field="l.dmc_population"/> / <span t-field="l.dmc_sample"/></td><td><span t-field="l.dmc_result"/></td><td><span t-field="l.dmc_evidence_ref"/><br/><span t-field="l.comments"/></td></tr></tbody>
+            </table>
+            <h4 style="color:#1d786e">ملاحظات التدقيق وخطة المعالجة</h4>
+            <div t-if="not o.line_ids.filtered('dmc_finding_id')">لا توجد حالات عدم مطابقة مرتبطة حتى وقت استخراج التقرير.</div>
+            <div t-foreach="o.line_ids.filtered('dmc_finding_id')" t-as="l" style="border:1px solid #b9c8ce;padding:8px;margin-bottom:7px;page-break-inside:avoid">
+              <b><span t-field="l.dmc_finding_id"/> | <span t-field="l.dmc_severity"/></b>
+              <p><b>الحالة والأثر:</b> <span t-field="l.comments"/>؛ <span t-field="l.dmc_effect"/></p>
+              <p><b>السبب والتوصية:</b> <span t-field="l.dmc_cause"/>؛ <span t-field="l.dmc_recommendation"/></p>
+              <p><b>المسؤول:</b> <span t-field="l.dmc_owner_id"/> | <b>الموعد:</b> <span t-field="l.dmc_due_date"/> | <b>حالة المعالجة الحالية:</b> <span t-field="l.dmc_finding_state"/></p>
+            </div>
+            <p style="font-size:10px;border-top:1px solid #aaa;padding-top:5px">يعكس التقرير النطاق والأدلة الموثقة، ولا يمثل شهادة مطابقة أو رأيًا محاسبيًا خارجيًا. حالة المعالجة قد تتغير بعد الإصدار وتُتابع من سجل عدم المطابقة.</p>
+          </div>
+        </t>
+      </t>
+    </t>
+  </template>
+</odoo>
