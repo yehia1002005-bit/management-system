@@ -165,6 +165,8 @@ class Audit(models.Model):
                 raise ValidationError('تاريخ نهاية المهمة يسبق بدايتها.')
     def _dmc_validate_plan(self):
         self.ensure_one(); self._dmc_constraints()
+        if self.dmc_process_id.dmc_sector not in self.company_id.dmc_active_sectors():
+            raise ValidationError('فعّل قطاع النشاط في إعدادات الشركة قبل اعتماد المهمة.')
         if not all([self.dmc_program_id,self.dmc_process_id,self.dmc_objective,self.dmc_scope,self.dmc_criteria,self.date,self.dmc_planned_end,self.auditor_user_ids,self.auditee_user_ids,self.dmc_reviewer_id,self.user_id]):
             raise ValidationError('استكمل الخطة والمعايير والتواريخ والفريق والجهة والمسؤول.')
         if self.date.date()<self.dmc_program_id.date_from or self.dmc_planned_end>self.dmc_program_id.date_to:

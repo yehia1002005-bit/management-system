@@ -1,0 +1,823 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo noupdate="1">
+  <record id="audit_process_fcm" model="dmc.audit.process">
+    <field name="code">FCM</field>
+    <field name="name">الرقابة المالية والتحليل المستمر</field>
+    <field name="dmc_sector">common</field>
+    <field name="objective">سلامة القيود والأرصدة والتقييم والتفويض</field>
+    <field name="source">الأستاذ، الفواتير، الدفعات، كشوف البنك، المخزون</field>
+    <field name="risk_summary">أخطاء مالية جوهرية أو انحرافات رقابية</field>
+  </record>
+  <record id="audit_control_fcm_01" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_fcm" />
+    <field name="code">FCM-01</field>
+    <field name="sequence">10</field>
+    <field name="name">القيود العامة غير الموثقة</field>
+    <field name="expectation">القيد العام مدعوم بمستند وموافقة وفصل الصلاحيات</field>
+    <field name="evidence">اختبر كامل مجتمع القيود العامة المرحلة؛ راجع المستند لكل إشارة.</field>
+    <field name="reference">COSO / IIA 14.2</field>
+    <field name="dmc_assertion">authorization</field>
+    <field name="dmc_coso">activities</field>
+    <field name="dmc_risk_statement">ترحيل قيد لا يحتوي مرجعًا قابلاً للتحقق</field>
+    <field name="dmc_control_design">القيد العام مدعوم بمستند وموافقة وفصل الصلاحيات</field>
+    <field name="dmc_frequency">transaction</field>
+    <field name="dmc_control_type">detective</field>
+    <field name="dmc_analysis_rule">journal_reference</field>
+  </record>
+  <record id="audit_control_fcm_02" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_fcm" />
+    <field name="code">FCM-02</field>
+    <field name="sequence">20</field>
+    <field name="name">توازن القيود المرحلة</field>
+    <field name="expectation">إجمالي المدين يساوي الدائن لكل قيد</field>
+    <field name="evidence">أعد احتساب صافي أسطر القيد بعملة الشركة.</field>
+    <field name="reference">COSO / IIA 14.2</field>
+    <field name="dmc_assertion">accuracy</field>
+    <field name="dmc_coso">activities</field>
+    <field name="dmc_risk_statement">عدم توازن أو خلل في سلامة ترحيل القيد</field>
+    <field name="dmc_control_design">إجمالي المدين يساوي الدائن لكل قيد</field>
+    <field name="dmc_frequency">transaction</field>
+    <field name="dmc_control_type">detective</field>
+    <field name="dmc_analysis_rule">journal_balance</field>
+  </record>
+  <record id="audit_control_fcm_03" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_fcm" />
+    <field name="code">FCM-03</field>
+    <field name="sequence">30</field>
+    <field name="name">المرجع الخارجي لفاتورة المورد</field>
+    <field name="expectation">مرجع فاتورة مستقل وفريد ومطابقة ثلاثية</field>
+    <field name="evidence">افحص جميع فواتير الموردين المرحلة وراجع المستندات.</field>
+    <field name="reference">COSO / IIA 14.2</field>
+    <field name="dmc_assertion">occurrence</field>
+    <field name="dmc_coso">activities</field>
+    <field name="dmc_risk_statement">فاتورة غير مدعومة بمستند أصلي</field>
+    <field name="dmc_control_design">مرجع فاتورة مستقل وفريد ومطابقة ثلاثية</field>
+    <field name="dmc_frequency">transaction</field>
+    <field name="dmc_control_type">detective</field>
+    <field name="dmc_analysis_rule">bill_reference</field>
+  </record>
+  <record id="audit_control_fcm_04" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_fcm" />
+    <field name="code">FCM-04</field>
+    <field name="sequence">40</field>
+    <field name="name">اشتباه ازدواج فواتير المورد</field>
+    <field name="expectation">تحقق المورد والمرجع قبل الترحيل والدفع</field>
+    <field name="evidence">طابق الطرف التجاري ومرجع الفاتورة؛ راجع الفواتير المكررة.</field>
+    <field name="reference">COSO / IIA 14.2</field>
+    <field name="dmc_assertion">occurrence</field>
+    <field name="dmc_coso">activities</field>
+    <field name="dmc_risk_statement">تسجيل أو دفع الفاتورة ذاتها مرتين</field>
+    <field name="dmc_control_design">تحقق المورد والمرجع قبل الترحيل والدفع</field>
+    <field name="dmc_frequency">transaction</field>
+    <field name="dmc_control_type">detective</field>
+    <field name="dmc_analysis_rule">duplicate_bill</field>
+  </record>
+  <record id="audit_control_fcm_05" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_fcm" />
+    <field name="code">FCM-05</field>
+    <field name="sequence">50</field>
+    <field name="name">دفعات الموردين غير المرتبطة</field>
+    <field name="expectation">الدفعات بفاتورة مستحقة أو سلفة معتمدة وخطة تسوية</field>
+    <field name="evidence">راجع الدفعات المفتوحة والدفعات غير المرتبطة بالفواتير.</field>
+    <field name="reference">COSO / IIA 14.2</field>
+    <field name="dmc_assertion">authorization</field>
+    <field name="dmc_coso">activities</field>
+    <field name="dmc_risk_statement">صرف غير مؤيد أو عدم تسوية سلفة</field>
+    <field name="dmc_control_design">الدفعات بفاتورة مستحقة أو سلفة معتمدة وخطة تسوية</field>
+    <field name="dmc_frequency">transaction</field>
+    <field name="dmc_control_type">detective</field>
+    <field name="dmc_analysis_rule">vendor_payment_link</field>
+  </record>
+  <record id="audit_control_fcm_06" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_fcm" />
+    <field name="code">FCM-06</field>
+    <field name="sequence">60</field>
+    <field name="name">المطابقة البنكية</field>
+    <field name="expectation">مطابقة كشوف البنك مع الأستاذ وتسوية المعلقات</field>
+    <field name="evidence">استخرج حركات الكشف غير المسواة؛ تحقق من المدة والمبرر.</field>
+    <field name="reference">COSO / IAS 7</field>
+    <field name="dmc_assertion">completeness</field>
+    <field name="dmc_coso">activities</field>
+    <field name="dmc_risk_statement">حركات غير مطابقة قد تصبح أخطاء أو أرصدة معلقة</field>
+    <field name="dmc_control_design">مطابقة كشوف البنك مع الأستاذ وتسوية المعلقات</field>
+    <field name="dmc_frequency">transaction</field>
+    <field name="dmc_control_type">detective</field>
+    <field name="dmc_analysis_rule">unreconciled_bank</field>
+  </record>
+  <record id="audit_control_fcm_07" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_fcm" />
+    <field name="code">FCM-07</field>
+    <field name="sequence">70</field>
+    <field name="name">أعمار الذمم والمديونيات المتأخرة</field>
+    <field name="expectation">مطابقة الذمم بين الأستاذ والدفاتر ومراجعة مخاطر التحصيل</field>
+    <field name="evidence">حلل الذمم المفتوحة المستحقة وقت التنفيذ وأدلة خطط التحصيل.</field>
+    <field name="reference">IFRS 9 / COSO</field>
+    <field name="dmc_assertion">valuation</field>
+    <field name="dmc_coso">activities</field>
+    <field name="dmc_risk_statement">تأخر تحصيل الديون وتقييم غير ملائم</field>
+    <field name="dmc_control_design">مطابقة الذمم بين الأستاذ والدفاتر ومراجعة مخاطر التحصيل</field>
+    <field name="dmc_frequency">transaction</field>
+    <field name="dmc_control_type">detective</field>
+    <field name="dmc_analysis_rule">receivable_overdue</field>
+  </record>
+  <record id="audit_control_fcm_08" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_fcm" />
+    <field name="code">FCM-08</field>
+    <field name="sequence">80</field>
+    <field name="name">ربط فاتورة المبيعات بالأمر</field>
+    <field name="expectation">الفاتورة مرتبطة بأمر أو مستند مباشر مصرح به</field>
+    <field name="evidence">راجع الفواتير غير المرتبطة بأمر بيع والتحقق المستندي.</field>
+    <field name="reference">IFRS 15 / COSO</field>
+    <field name="dmc_assertion">occurrence</field>
+    <field name="dmc_coso">activities</field>
+    <field name="dmc_risk_statement">إيراد دون تسليم أو عقد معتمد</field>
+    <field name="dmc_control_design">الفاتورة مرتبطة بأمر أو مستند مباشر مصرح به</field>
+    <field name="dmc_frequency">transaction</field>
+    <field name="dmc_control_type">detective</field>
+    <field name="dmc_analysis_rule">sales_invoice_link</field>
+  </record>
+  <record id="audit_control_fcm_09" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_fcm" />
+    <field name="code">FCM-09</field>
+    <field name="sequence">90</field>
+    <field name="name">الاستلام فوق أمر الشراء</field>
+    <field name="expectation">السماحية والموافقة على الكمية الإضافية قبل الالتزام</field>
+    <field name="evidence">قارن الكميات المستلمة والمطلوبة بوحدة السطر؛ تحقق من الاستثناء.</field>
+    <field name="reference">IAS 2 / COSO</field>
+    <field name="dmc_assertion">authorization</field>
+    <field name="dmc_coso">activities</field>
+    <field name="dmc_risk_statement">التزامات ومخزون زائد غير مصرح</field>
+    <field name="dmc_control_design">السماحية والموافقة على الكمية الإضافية قبل الالتزام</field>
+    <field name="dmc_frequency">transaction</field>
+    <field name="dmc_control_type">detective</field>
+    <field name="dmc_analysis_rule">purchase_overreceipt</field>
+  </record>
+  <record id="audit_control_fcm_10" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_fcm" />
+    <field name="code">FCM-10</field>
+    <field name="sequence">100</field>
+    <field name="name">الصرف فوق أمر البيع</field>
+    <field name="expectation">الصرف ضمن الكمية والحجز والتفويض أو تعديل أمر مصرح</field>
+    <field name="evidence">اختبر الكمية المسلمة حاليًا مقابل الكمية المتعاقدة.</field>
+    <field name="reference">IFRS 15 / COSO</field>
+    <field name="dmc_assertion">accuracy</field>
+    <field name="dmc_coso">activities</field>
+    <field name="dmc_risk_statement">تسليم زائد دون إيراد أو موافقة</field>
+    <field name="dmc_control_design">الصرف ضمن الكمية والحجز والتفويض أو تعديل أمر مصرح</field>
+    <field name="dmc_frequency">transaction</field>
+    <field name="dmc_control_type">detective</field>
+    <field name="dmc_analysis_rule">sale_overdelivery</field>
+  </record>
+  <record id="audit_control_fcm_11" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_fcm" />
+    <field name="code">FCM-11</field>
+    <field name="sequence">110</field>
+    <field name="name">المخزون السالب</field>
+    <field name="expectation">مراقبة الرصيد ومطابقة الجرد والاستلام والصرف</field>
+    <field name="evidence">حلل لقطة الكميات السالبة بالمواقع الداخلية.</field>
+    <field name="reference">IAS 2 / COSO</field>
+    <field name="dmc_assertion">valuation</field>
+    <field name="dmc_coso">activities</field>
+    <field name="dmc_risk_statement">رصيد سلبي وتشويه للتقييم أو عدم اكتمال التسجيل</field>
+    <field name="dmc_control_design">مراقبة الرصيد ومطابقة الجرد والاستلام والصرف</field>
+    <field name="dmc_frequency">transaction</field>
+    <field name="dmc_control_type">detective</field>
+    <field name="dmc_analysis_rule">negative_stock</field>
+  </record>
+  <record id="audit_control_fcm_12" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_fcm" />
+    <field name="code">FCM-12</field>
+    <field name="sequence">120</field>
+    <field name="name">ربط الإشعارات الدائنة</field>
+    <field name="expectation">إشعار دائن مرتبط بمستند سابق أو مبرر معتمد</field>
+    <field name="evidence">راجع الإشعارات دون مرجع عكس؛ تحقق من السبب والاعتماد.</field>
+    <field name="reference">IFRS 15 / COSO</field>
+    <field name="dmc_assertion">occurrence</field>
+    <field name="dmc_coso">activities</field>
+    <field name="dmc_risk_statement">إلغاء الإيراد أو الالتزام دون مستند وموافقة</field>
+    <field name="dmc_control_design">إشعار دائن مرتبط بمستند سابق أو مبرر معتمد</field>
+    <field name="dmc_frequency">transaction</field>
+    <field name="dmc_control_type">detective</field>
+    <field name="dmc_analysis_rule">credit_note_origin</field>
+  </record>
+  <record id="audit_control_fcm_13" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_fcm" />
+    <field name="code">FCM-13</field>
+    <field name="sequence">130</field>
+    <field name="name">مطابقة ميزان المراجعة والدفاتر</field>
+    <field name="expectation">مطابقة AR/AP والبنوك والمخزون والأصول وإقفال الفروق</field>
+    <field name="evidence">أعد تنفيذ المصادقة مع عينات قيود التسوية ومرجع الإقفال.</field>
+    <field name="reference">COSO / IAS 2 / IAS 7</field>
+    <field name="dmc_assertion">completeness</field>
+    <field name="dmc_coso">activities</field>
+    <field name="dmc_risk_statement">فروق بين الدفاتر المساعدة والأستاذ العام</field>
+    <field name="dmc_control_design">مطابقة AR/AP والبنوك والمخزون والأصول وإقفال الفروق</field>
+    <field name="dmc_frequency">transaction</field>
+    <field name="dmc_control_type">detective</field>
+  </record>
+  <record id="audit_control_fcm_14" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_fcm" />
+    <field name="code">FCM-14</field>
+    <field name="sequence">140</field>
+    <field name="name">فصل الفترة المحاسبية</field>
+    <field name="expectation">إقفال دوري وضبط صلاحيات فتح الفترة ومراجعة القطع الزمني</field>
+    <field name="evidence">اختبر مستندات قبل وبعد نهاية الفترة مع انتقال الملكية ووقت التسليم.</field>
+    <field name="reference">IAS 2 / IFRS 15</field>
+    <field name="dmc_assertion">cutoff</field>
+    <field name="dmc_coso">activities</field>
+    <field name="dmc_risk_statement">ترحيل في فترة غير صحيحة أو تغيير فترة مغلقة</field>
+    <field name="dmc_control_design">إقفال دوري وضبط صلاحيات فتح الفترة ومراجعة القطع الزمني</field>
+    <field name="dmc_frequency">transaction</field>
+    <field name="dmc_control_type">detective</field>
+  </record>
+  <record id="audit_control_fcm_15" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_fcm" />
+    <field name="code">FCM-15</field>
+    <field name="sequence">150</field>
+    <field name="name">تخصيص التكاليف والإهلاك</field>
+    <field name="expectation">مراجعة سياسة الرسملة والتخصيص وأعمار الأصول</field>
+    <field name="evidence">اختبر فواتير النفقات الرأسمالية والتكاليف الإضافية وأدلة الاستحقاق.</field>
+    <field name="reference">IAS 2 / IAS 16</field>
+    <field name="dmc_assertion">valuation</field>
+    <field name="dmc_coso">activities</field>
+    <field name="dmc_risk_statement">رسملة غير مؤهلة أو إهلاك غير صحيح</field>
+    <field name="dmc_control_design">مراجعة سياسة الرسملة والتخصيص وأعمار الأصول</field>
+    <field name="dmc_frequency">transaction</field>
+    <field name="dmc_control_type">detective</field>
+  </record>
+  <record id="audit_control_fcm_16" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_fcm" />
+    <field name="code">FCM-16</field>
+    <field name="sequence">160</field>
+    <field name="name">مطابقة السيولة والتدفقات النقدية</field>
+    <field name="expectation">مصادقات الصناديق والبنوك والتدفقات والموافقات</field>
+    <field name="evidence">اختبر جرد النقد ومصادقات الحسابات والتدفقات والتسويات.</field>
+    <field name="reference">IAS 7 / COSO</field>
+    <field name="dmc_assertion">presentation</field>
+    <field name="dmc_coso">activities</field>
+    <field name="dmc_risk_statement">تصنيف غير سليم أو فقد سيولة</field>
+    <field name="dmc_control_design">مصادقات الصناديق والبنوك والتدفقات والموافقات</field>
+    <field name="dmc_frequency">transaction</field>
+    <field name="dmc_control_type">detective</field>
+  </record>
+  <record id="audit_control_fcm_17" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_fcm" />
+    <field name="code">FCM-17</field>
+    <field name="sequence">170</field>
+    <field name="name">مراجعة الصلاحيات المحاسبية</field>
+    <field name="expectation">فصل تسجيل المورد والشراء والفاتورة والدفع والتسوية</field>
+    <field name="evidence">قارن مصفوفة الأدوار بعينات المستخدمين والعمليات الفعلية.</field>
+    <field name="reference">COSO / IIA 13.2</field>
+    <field name="dmc_assertion">authorization</field>
+    <field name="dmc_coso">activities</field>
+    <field name="dmc_risk_statement">تعارض إعداد واعتماد القيد أو الدفع</field>
+    <field name="dmc_control_design">فصل تسجيل المورد والشراء والفاتورة والدفع والتسوية</field>
+    <field name="dmc_frequency">transaction</field>
+    <field name="dmc_control_type">detective</field>
+  </record>
+  <record id="audit_control_fcm_18" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_fcm" />
+    <field name="code">FCM-18</field>
+    <field name="sequence">180</field>
+    <field name="name">التقييم والإفصاح في الإقفال</field>
+    <field name="expectation">إقفال موثق ومراجعات المخصصات والعقود والالتزامات</field>
+    <field name="evidence">طابق سجل العقود والتقييمات والمخصصات والإفصاح مع الدفاتر.</field>
+    <field name="reference">IAS 37 / IFRS 9 / COSO</field>
+    <field name="dmc_assertion">presentation</field>
+    <field name="dmc_coso">activities</field>
+    <field name="dmc_risk_statement">عدم إثبات المخصصات أو الإفصاح عن الالتزامات</field>
+    <field name="dmc_control_design">إقفال موثق ومراجعات المخصصات والعقود والالتزامات</field>
+    <field name="dmc_frequency">transaction</field>
+    <field name="dmc_control_type">detective</field>
+  </record>
+  <record id="audit_process_con" model="dmc.audit.process">
+    <field name="code">CON</field>
+    <field name="name">رقابة العقود والمشاريع والمقاولات</field>
+    <field name="dmc_sector">construction</field>
+    <field name="objective">رقابة الربحية والالتزام والإيراد والتكلفة</field>
+    <field name="source">العقود والموازنات والمستخلصات والتكاليف والمطالبات</field>
+    <field name="risk_summary">انحراف تكلفة أو إيراد أو تغيير غير معتمد</field>
+  </record>
+  <record id="audit_control_con_01" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_con" />
+    <field name="code">CON-01</field>
+    <field name="sequence">10</field>
+    <field name="name">اعتماد عقد المقاولة وخط الأساس</field>
+    <field name="expectation">عقد وموازنة ومدة ونطاق معتمدة</field>
+    <field name="evidence">افحص العقد والعروض والموافقة وخط الأساس.</field>
+    <field name="reference">IFRS 15 / COSO</field>
+    <field name="dmc_assertion">rights</field>
+    <field name="dmc_coso">activities</field>
+    <field name="dmc_risk_statement">التزام تعاقدي غير مصرح</field>
+    <field name="dmc_control_design">عقد وموازنة ومدة ونطاق معتمدة</field>
+    <field name="dmc_frequency">transaction</field>
+    <field name="dmc_control_type">detective</field>
+  </record>
+  <record id="audit_control_con_02" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_con" />
+    <field name="code">CON-02</field>
+    <field name="sequence">20</field>
+    <field name="name">أوامر التغيير وتمديد الوقت</field>
+    <field name="expectation">تغيير معتمد وتقييم مالي وزمني قبل التنفيذ</field>
+    <field name="evidence">طابق سجل التغييرات مع العقد والموازنة والمستخلصات.</field>
+    <field name="reference">IFRS 15 / COSO</field>
+    <field name="dmc_assertion">authorization</field>
+    <field name="dmc_coso">activities</field>
+    <field name="dmc_risk_statement">تنفيذ أعمال إضافية بلا اعتماد</field>
+    <field name="dmc_control_design">تغيير معتمد وتقييم مالي وزمني قبل التنفيذ</field>
+    <field name="dmc_frequency">transaction</field>
+    <field name="dmc_control_type">detective</field>
+  </record>
+  <record id="audit_control_con_03" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_con" />
+    <field name="code">CON-03</field>
+    <field name="sequence">30</field>
+    <field name="name">قياس الإنجاز والمستخلصات</field>
+    <field name="expectation">قياس فعلي معتمد ومطابقة العقود وأوامر التغيير</field>
+    <field name="evidence">اختبر المستخلص وشهادة الإنجاز والكميات والاحتجاز.</field>
+    <field name="reference">IFRS 15</field>
+    <field name="dmc_assertion">occurrence</field>
+    <field name="dmc_coso">activities</field>
+    <field name="dmc_risk_statement">إيراد أو مستخلص غير مؤيد</field>
+    <field name="dmc_control_design">قياس فعلي معتمد ومطابقة العقود وأوامر التغيير</field>
+    <field name="dmc_frequency">transaction</field>
+    <field name="dmc_control_type">detective</field>
+  </record>
+  <record id="audit_control_con_04" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_con" />
+    <field name="code">CON-04</field>
+    <field name="sequence">40</field>
+    <field name="name">إيراد المقاولات والقطع الزمني</field>
+    <field name="expectation">سياسة معتمدة لالتزامات الأداء والإيراد بحسب العقد</field>
+    <field name="evidence">اختبر العقود وتقدم الإنجاز والفوترة والقيود.</field>
+    <field name="reference">IFRS 15</field>
+    <field name="dmc_assertion">cutoff</field>
+    <field name="dmc_coso">activities</field>
+    <field name="dmc_risk_statement">اعتراف مبكر بالإيراد</field>
+    <field name="dmc_control_design">سياسة معتمدة لالتزامات الأداء والإيراد بحسب العقد</field>
+    <field name="dmc_frequency">transaction</field>
+    <field name="dmc_control_type">detective</field>
+  </record>
+  <record id="audit_control_con_05" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_con" />
+    <field name="code">CON-05</field>
+    <field name="sequence">50</field>
+    <field name="name">تكلفة المشروع والأعمال تحت التنفيذ</field>
+    <field name="expectation">التكاليف المباشرة مرتبطة بالمشروع ومركز التكلفة</field>
+    <field name="evidence">طابق المشتريات والعمالة والمعدات والتكاليف والتحليلات.</field>
+    <field name="reference">IFRS 15 / IAS 2</field>
+    <field name="dmc_assertion">valuation</field>
+    <field name="dmc_coso">activities</field>
+    <field name="dmc_risk_statement">تسرب التكلفة وتوزيع خاطئ</field>
+    <field name="dmc_control_design">التكاليف المباشرة مرتبطة بالمشروع ومركز التكلفة</field>
+    <field name="dmc_frequency">transaction</field>
+    <field name="dmc_control_type">detective</field>
+  </record>
+  <record id="audit_control_con_06" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_con" />
+    <field name="code">CON-06</field>
+    <field name="sequence">60</field>
+    <field name="name">المقاولون من الباطن والاستقطاعات</field>
+    <field name="expectation">مستخلصات معتمدة واحتجازات وضمانات قابلة للتتبع</field>
+    <field name="evidence">راجع عقد المقاول والمستخلص والاستقطاعات والمدفوعات.</field>
+    <field name="reference">COSO / IFRS 15</field>
+    <field name="dmc_assertion">completeness</field>
+    <field name="dmc_coso">activities</field>
+    <field name="dmc_risk_statement">صرف زائد أو ضمانات ناقصة</field>
+    <field name="dmc_control_design">مستخلصات معتمدة واحتجازات وضمانات قابلة للتتبع</field>
+    <field name="dmc_frequency">transaction</field>
+    <field name="dmc_control_type">detective</field>
+  </record>
+  <record id="audit_control_con_07" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_con" />
+    <field name="code">CON-07</field>
+    <field name="sequence">70</field>
+    <field name="name">تقدير تكلفة الإكمال والهامش</field>
+    <field name="expectation">توقع تكلفة الإكمال ومراجعة الانحراف والمخصص</field>
+    <field name="evidence">اختبر تقديرات الإكمال ومقارنة المخطط والفعلي.</field>
+    <field name="reference">IAS 37 / IFRS 15</field>
+    <field name="dmc_assertion">valuation</field>
+    <field name="dmc_coso">activities</field>
+    <field name="dmc_risk_statement">خسارة عقد غير معترف بها</field>
+    <field name="dmc_control_design">توقع تكلفة الإكمال ومراجعة الانحراف والمخصص</field>
+    <field name="dmc_frequency">transaction</field>
+    <field name="dmc_control_type">detective</field>
+  </record>
+  <record id="audit_control_con_08" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_con" />
+    <field name="code">CON-08</field>
+    <field name="sequence">80</field>
+    <field name="name">التسليم والضمانات والمطالبات</field>
+    <field name="expectation">تسليم موثق وإدارة ضمانات ومطالبات وإقفال العقد</field>
+    <field name="evidence">راجع محاضر القبول والمطالبات والضمانات المحتجزة.</field>
+    <field name="reference">IAS 37 / IFRS 15</field>
+    <field name="dmc_assertion">presentation</field>
+    <field name="dmc_coso">activities</field>
+    <field name="dmc_risk_statement">التزامات ضمان أو مطالبات غير مسجلة</field>
+    <field name="dmc_control_design">تسليم موثق وإدارة ضمانات ومطالبات وإقفال العقد</field>
+    <field name="dmc_frequency">transaction</field>
+    <field name="dmc_control_type">detective</field>
+  </record>
+  <record id="audit_process_wlt" model="dmc.audit.process">
+    <field name="code">WLT</field>
+    <field name="name">رقابة الأصول والثروات والاستثمارات</field>
+    <field name="dmc_sector">assets</field>
+    <field name="objective">الحيازة والتقييم والعائد والامتثال والتفويض</field>
+    <field name="source">سجل الأصول والمحفظة والتقييمات والقيود والمصادقات</field>
+    <field name="risk_summary">فقد حيازة أو تشوه تقييم أو استثمار خارج التفويض</field>
+  </record>
+  <record id="audit_control_wlt_01" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_wlt" />
+    <field name="code">WLT-01</field>
+    <field name="sequence">10</field>
+    <field name="name">سياسة الاستثمار والأصول والتفويض</field>
+    <field name="expectation">سياسة معتمدة وأهداف وحدود مخاطر وتفويض</field>
+    <field name="evidence">راجع السياسة والقرارات وحدود المحفظة والتفويض.</field>
+    <field name="reference">ISO 55001 / COSO</field>
+    <field name="dmc_assertion">authorization</field>
+    <field name="dmc_coso">activities</field>
+    <field name="dmc_risk_statement">استثمار خارج السياسة أو تجاوز الحد</field>
+    <field name="dmc_control_design">سياسة معتمدة وأهداف وحدود مخاطر وتفويض</field>
+    <field name="dmc_frequency">transaction</field>
+    <field name="dmc_control_type">detective</field>
+  </record>
+  <record id="audit_control_wlt_02" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_wlt" />
+    <field name="code">WLT-02</field>
+    <field name="sequence">20</field>
+    <field name="name">وجود الأصل وحقوق الملكية والحيازة</field>
+    <field name="expectation">سجل مستقل يتطابق مع الحيازة والمستند القانوني</field>
+    <field name="evidence">طابق سجل الأصول والمستندات والمصادقات المستقلة.</field>
+    <field name="reference">IAS 16 / IFRS 9</field>
+    <field name="dmc_assertion">rights</field>
+    <field name="dmc_coso">activities</field>
+    <field name="dmc_risk_statement">فقد الأصل أو ملكية غير ثابتة</field>
+    <field name="dmc_control_design">سجل مستقل يتطابق مع الحيازة والمستند القانوني</field>
+    <field name="dmc_frequency">transaction</field>
+    <field name="dmc_control_type">detective</field>
+  </record>
+  <record id="audit_control_wlt_03" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_wlt" />
+    <field name="code">WLT-03</field>
+    <field name="sequence">30</field>
+    <field name="name">تقييم الأصول والثروات</field>
+    <field name="expectation">منهجية قياس معتمدة ومصدر أسعار مستقل</field>
+    <field name="evidence">راجع مصدر القيمة والتصنيف والمنهجية والموافقات.</field>
+    <field name="reference">IFRS 13 / IFRS 9</field>
+    <field name="dmc_assertion">valuation</field>
+    <field name="dmc_coso">activities</field>
+    <field name="dmc_risk_statement">قيمة غير عادلة أو تصنيف خاطئ</field>
+    <field name="dmc_control_design">منهجية قياس معتمدة ومصدر أسعار مستقل</field>
+    <field name="dmc_frequency">transaction</field>
+    <field name="dmc_control_type">detective</field>
+  </record>
+  <record id="audit_control_wlt_04" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_wlt" />
+    <field name="code">WLT-04</field>
+    <field name="sequence">40</field>
+    <field name="name">الرسملة والإهلاك والانخفاض</field>
+    <field name="expectation">ضوابط الرسملة والإهلاك والعمر والانخفاض</field>
+    <field name="evidence">اختبر الاقتناء والفاتورة والإهلاك ومؤشرات الانخفاض.</field>
+    <field name="reference">IAS 16 / IAS 36</field>
+    <field name="dmc_assertion">valuation</field>
+    <field name="dmc_coso">activities</field>
+    <field name="dmc_risk_statement">أصل غير مؤهل أو انخفاض غير مسجل</field>
+    <field name="dmc_control_design">ضوابط الرسملة والإهلاك والعمر والانخفاض</field>
+    <field name="dmc_frequency">transaction</field>
+    <field name="dmc_control_type">detective</field>
+  </record>
+  <record id="audit_control_wlt_05" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_wlt" />
+    <field name="code">WLT-05</field>
+    <field name="sequence">50</field>
+    <field name="name">العوائد والتحصيل والمصروفات</field>
+    <field name="expectation">مطابقة دخل الأصل والمصروفات وعوائد المحفظة</field>
+    <field name="evidence">راجع تدفقات الدخل وتكاليف الإدارة والقيود والتسويات.</field>
+    <field name="reference">IFRS 9 / IAS 7</field>
+    <field name="dmc_assertion">completeness</field>
+    <field name="dmc_coso">activities</field>
+    <field name="dmc_risk_statement">عوائد غير مكتملة أو مصروفات مكررة</field>
+    <field name="dmc_control_design">مطابقة دخل الأصل والمصروفات وعوائد المحفظة</field>
+    <field name="dmc_frequency">transaction</field>
+    <field name="dmc_control_type">detective</field>
+  </record>
+  <record id="audit_control_wlt_06" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_wlt" />
+    <field name="code">WLT-06</field>
+    <field name="sequence">60</field>
+    <field name="name">تخصيص الأموال والسيولة</field>
+    <field name="expectation">حدود تركّز وسيولة ومراجعة دورية للانحرافات</field>
+    <field name="evidence">افحص توزيع المحفظة والسيولة والعقود وأدلة التقييم.</field>
+    <field name="reference">ISO 55001 / COSO</field>
+    <field name="dmc_assertion">authorization</field>
+    <field name="dmc_coso">activities</field>
+    <field name="dmc_risk_statement">مخاطر تركّز أو نقص سيولة</field>
+    <field name="dmc_control_design">حدود تركّز وسيولة ومراجعة دورية للانحرافات</field>
+    <field name="dmc_frequency">transaction</field>
+    <field name="dmc_control_type">detective</field>
+  </record>
+  <record id="audit_control_wlt_07" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_wlt" />
+    <field name="code">WLT-07</field>
+    <field name="sequence">70</field>
+    <field name="name">التخلص أو البيع ونقل الحيازة</field>
+    <field name="expectation">تصرف مصرح وتوثيق الحيازة والتكلفة والعائد</field>
+    <field name="evidence">طابق قرار البيع ومستند التسليم وإلغاء الاعتراف والقيود.</field>
+    <field name="reference">IAS 16 / IFRS 9</field>
+    <field name="dmc_assertion">occurrence</field>
+    <field name="dmc_coso">activities</field>
+    <field name="dmc_risk_statement">بيع غير مصرح أو ربح غير صحيح</field>
+    <field name="dmc_control_design">تصرف مصرح وتوثيق الحيازة والتكلفة والعائد</field>
+    <field name="dmc_frequency">transaction</field>
+    <field name="dmc_control_type">detective</field>
+  </record>
+  <record id="audit_control_wlt_08" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_wlt" />
+    <field name="code">WLT-08</field>
+    <field name="sequence">80</field>
+    <field name="name">تكرار الرقم التسلسلي للمعدات</field>
+    <field name="expectation">المعدة ذات رقم أصل وتسلسل فريد قابل للتحقق</field>
+    <field name="evidence">حلل أرقام معدات الصيانة الحالية؛ راجع التشابه أو الازدواج.</field>
+    <field name="reference">ISO 55001 / IAS 16</field>
+    <field name="dmc_assertion">occurrence</field>
+    <field name="dmc_coso">activities</field>
+    <field name="dmc_risk_statement">هوية أصل مكررة أو خطأ في السجل</field>
+    <field name="dmc_control_design">المعدة ذات رقم أصل وتسلسل فريد قابل للتحقق</field>
+    <field name="dmc_frequency">transaction</field>
+    <field name="dmc_control_type">detective</field>
+    <field name="dmc_analysis_rule">asset_serial_duplicate</field>
+  </record>
+  <record id="audit_process_mfg" model="dmc.audit.process">
+    <field name="code">MFG</field>
+    <field name="name">رقابة التصنيع والإنتاج والتكلفة الصناعية</field>
+    <field name="dmc_sector">manufacturing</field>
+    <field name="objective">صحة الإنتاج والتكلفة والجودة والسلامة</field>
+    <field name="source">أوامر الإنتاج، BOM، الصرف، المخرجات، WIP</field>
+    <field name="risk_summary">هدر وتقييم خاطئ وإقفال غير مؤيد</field>
+  </record>
+  <record id="audit_control_mfg_01" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_mfg" />
+    <field name="code">MFG-01</field>
+    <field name="sequence">10</field>
+    <field name="name">اعتماد أوامر الإنتاج وقوائم المواد</field>
+    <field name="expectation">أمر إنتاج معتمد ونسخة قائمة مواد صحيحة</field>
+    <field name="evidence">طابق خطة الإنتاج والأوامر وBOM والإصدارات.</field>
+    <field name="reference">ISO 9001 / IAS 2</field>
+    <field name="dmc_assertion">authorization</field>
+    <field name="dmc_coso">activities</field>
+    <field name="dmc_risk_statement">إنتاج غير مصرح أو قائمة مواد خاطئة</field>
+    <field name="dmc_control_design">أمر إنتاج معتمد ونسخة قائمة مواد صحيحة</field>
+    <field name="dmc_frequency">transaction</field>
+    <field name="dmc_control_type">detective</field>
+  </record>
+  <record id="audit_control_mfg_02" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_mfg" />
+    <field name="code">MFG-02</field>
+    <field name="sequence">20</field>
+    <field name="name">مطابقة المواد المصروفة مع التكوين</field>
+    <field name="expectation">صرف المواد مرتبط بالأمر والكميات الفعلية والأصناف</field>
+    <field name="evidence">قارن الصرف الفعلي بالمعيار والانحراف وإرجاع المتبقي.</field>
+    <field name="reference">IAS 2 / COSO</field>
+    <field name="dmc_assertion">accuracy</field>
+    <field name="dmc_coso">activities</field>
+    <field name="dmc_risk_statement">استهلاك غير مصرح أو هدر غير موثق</field>
+    <field name="dmc_control_design">صرف المواد مرتبط بالأمر والكميات الفعلية والأصناف</field>
+    <field name="dmc_frequency">transaction</field>
+    <field name="dmc_control_type">detective</field>
+  </record>
+  <record id="audit_control_mfg_03" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_mfg" />
+    <field name="code">MFG-03</field>
+    <field name="sequence">30</field>
+    <field name="name">الإنتاج المكتمل بلا مخرجات</field>
+    <field name="expectation">لا يغلق الأمر دون مخرجات موثقة أو تسوية معتمدة</field>
+    <field name="evidence">حلل أوامر الإنتاج المكتملة والكمية المنتجة.</field>
+    <field name="reference">ISO 9001 / IAS 2</field>
+    <field name="dmc_assertion">occurrence</field>
+    <field name="dmc_coso">activities</field>
+    <field name="dmc_risk_statement">إقفال أمر إنتاج دون منتج أو كمية</field>
+    <field name="dmc_control_design">لا يغلق الأمر دون مخرجات موثقة أو تسوية معتمدة</field>
+    <field name="dmc_frequency">transaction</field>
+    <field name="dmc_control_type">detective</field>
+    <field name="dmc_analysis_rule">manufacturing_output</field>
+  </record>
+  <record id="audit_control_mfg_04" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_mfg" />
+    <field name="code">MFG-04</field>
+    <field name="sequence">40</field>
+    <field name="name">تكلفة الإنتاج والعمل تحت التنفيذ</field>
+    <field name="expectation">تخصيص تكاليف المواد والعمل والتكاليف الصناعية حسب السياسة</field>
+    <field name="evidence">طابق تكلفة أمر الإنتاج والعمل تحت التنفيذ ومستندات الإقفال.</field>
+    <field name="reference">IAS 2</field>
+    <field name="dmc_assertion">valuation</field>
+    <field name="dmc_coso">activities</field>
+    <field name="dmc_risk_statement">تقييم مخزون أو WIP خاطئ</field>
+    <field name="dmc_control_design">تخصيص تكاليف المواد والعمل والتكاليف الصناعية حسب السياسة</field>
+    <field name="dmc_frequency">transaction</field>
+    <field name="dmc_control_type">detective</field>
+  </record>
+  <record id="audit_control_mfg_05" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_mfg" />
+    <field name="code">MFG-05</field>
+    <field name="sequence">50</field>
+    <field name="name">الهدر والتالف والمنتجات الثانوية</field>
+    <field name="expectation">إثبات الهدر وفصل الخسائر غير الطبيعية وقياس المنتجات الثانوية</field>
+    <field name="evidence">افحص قياسات الهدر والمردود والتسويات والتكلفة.</field>
+    <field name="reference">IAS 2 / ISO 9001</field>
+    <field name="dmc_assertion">valuation</field>
+    <field name="dmc_coso">activities</field>
+    <field name="dmc_risk_statement">ضياع غير موثق أو رسملة خسائر غير طبيعية</field>
+    <field name="dmc_control_design">إثبات الهدر وفصل الخسائر غير الطبيعية وقياس المنتجات الثانوية</field>
+    <field name="dmc_frequency">transaction</field>
+    <field name="dmc_control_type">detective</field>
+  </record>
+  <record id="audit_control_mfg_06" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_mfg" />
+    <field name="code">MFG-06</field>
+    <field name="sequence">60</field>
+    <field name="name">الفحص والجودة والتوقف</field>
+    <field name="expectation">فحص الجودة قبل الإفراج وتوثيق التوقفات</field>
+    <field name="evidence">راجع الاختبارات والعزل والصيانة وقبول المنتج.</field>
+    <field name="reference">ISO 9001 / ISO 45001</field>
+    <field name="dmc_assertion">occurrence</field>
+    <field name="dmc_coso">activities</field>
+    <field name="dmc_risk_statement">تمرير إنتاج غير مطابق أو توقف بلا تحليل</field>
+    <field name="dmc_control_design">فحص الجودة قبل الإفراج وتوثيق التوقفات</field>
+    <field name="dmc_frequency">transaction</field>
+    <field name="dmc_control_type">detective</field>
+  </record>
+  <record id="audit_control_mfg_07" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_mfg" />
+    <field name="code">MFG-07</field>
+    <field name="sequence">70</field>
+    <field name="name">السلامة وتتبع التشغيلة</field>
+    <field name="expectation">تعريف التشغيلات وتتبع المواد والمنتج ومراقبة السلامة</field>
+    <field name="evidence">اختبر تتبع التشغيلات وفحوص المعدات وسجل الحوادث.</field>
+    <field name="reference">ISO 9001 / ISO 45001</field>
+    <field name="dmc_assertion">completeness</field>
+    <field name="dmc_coso">activities</field>
+    <field name="dmc_risk_statement">إصابة أو فقد التتبع</field>
+    <field name="dmc_control_design">تعريف التشغيلات وتتبع المواد والمنتج ومراقبة السلامة</field>
+    <field name="dmc_frequency">transaction</field>
+    <field name="dmc_control_type">detective</field>
+  </record>
+  <record id="audit_control_mfg_08" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_mfg" />
+    <field name="code">MFG-08</field>
+    <field name="sequence">80</field>
+    <field name="name">مطابقة المخزون النهائي مع التكلفة</field>
+    <field name="expectation">مطابقة الإنتاج والصرف والتقييم مع المحاسبة</field>
+    <field name="evidence">اختبر المخزون المنتج والتحويلات والتقييم وتكلفة المبيعات.</field>
+    <field name="reference">IAS 2 / COSO</field>
+    <field name="dmc_assertion">completeness</field>
+    <field name="dmc_coso">activities</field>
+    <field name="dmc_risk_statement">تكرار أو فقد في رصيد المنتج المكتمل</field>
+    <field name="dmc_control_design">مطابقة الإنتاج والصرف والتقييم مع المحاسبة</field>
+    <field name="dmc_frequency">transaction</field>
+    <field name="dmc_control_type">detective</field>
+  </record>
+  <record id="audit_process_tfc" model="dmc.audit.process">
+    <field name="code">TFC</field>
+    <field name="name">رقابة تجارة المواد والاستيراد والتوزيع</field>
+    <field name="dmc_sector">trading</field>
+    <field name="objective">سلامة ملكية البضائع وتقييمها وتسليمها وإيرادها</field>
+    <field name="source">العقود والتعبئة والبنادل والتكاليف والمخزون والفواتير</field>
+    <field name="risk_summary">أخطاء الاعتراف والتسعير والتكلفة والفروقات</field>
+  </record>
+  <record id="audit_control_tfc_01" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_tfc" />
+    <field name="code">TFC-01</field>
+    <field name="sequence">10</field>
+    <field name="name">الملكية وانتقال المخاطر الدولية</field>
+    <field name="expectation">تحديد نقطة انتقال الملكية وفق شروط العقد وإثبات المستند</field>
+    <field name="evidence">اختبر العقود وبوالص الشحن وتاريخ الاعتراف والقيود.</field>
+    <field name="reference">IAS 2 / COSO</field>
+    <field name="dmc_assertion">rights</field>
+    <field name="dmc_coso">activities</field>
+    <field name="dmc_risk_statement">تصنيف بضاعة ليست مملوكة ضمن المخزون</field>
+    <field name="dmc_control_design">تحديد نقطة انتقال الملكية وفق شروط العقد وإثبات المستند</field>
+    <field name="dmc_frequency">transaction</field>
+    <field name="dmc_control_type">detective</field>
+  </record>
+  <record id="audit_control_tfc_02" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_tfc" />
+    <field name="code">TFC-02</field>
+    <field name="sequence">20</field>
+    <field name="name">تقييم تكلفة البندل الفعلي</field>
+    <field name="expectation">مطابقة وزن أو حجم فعلي وقياس تكلفة معتمدة</field>
+    <field name="evidence">افحص العينات بين التعبئة والاستلام والتقييم ووحدة التسعير.</field>
+    <field name="reference">IAS 2 / ISO 9001</field>
+    <field name="dmc_assertion">valuation</field>
+    <field name="dmc_coso">activities</field>
+    <field name="dmc_risk_statement">تكلفة وحدة غير صحيحة أو تحويل قياس ثابت</field>
+    <field name="dmc_control_design">مطابقة وزن أو حجم فعلي وقياس تكلفة معتمدة</field>
+    <field name="dmc_frequency">transaction</field>
+    <field name="dmc_control_type">detective</field>
+  </record>
+  <record id="audit_control_tfc_03" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_tfc" />
+    <field name="code">TFC-03</field>
+    <field name="sequence">30</field>
+    <field name="name">تكاليف الاستيراد وتخصيصها</field>
+    <field name="expectation">التكلفة المؤهلة موزعة وفق أساس صحيح مرة واحدة</field>
+    <field name="evidence">طابق فواتير الشحن والتخليص والتخصيص والقيود.</field>
+    <field name="reference">IAS 2</field>
+    <field name="dmc_assertion">valuation</field>
+    <field name="dmc_coso">activities</field>
+    <field name="dmc_risk_statement">رسملة كل الخدمات أو ازدواج التكلفة</field>
+    <field name="dmc_control_design">التكلفة المؤهلة موزعة وفق أساس صحيح مرة واحدة</field>
+    <field name="dmc_frequency">transaction</field>
+    <field name="dmc_control_type">detective</field>
+  </record>
+  <record id="audit_control_tfc_04" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_tfc" />
+    <field name="code">TFC-04</field>
+    <field name="sequence">40</field>
+    <field name="name">القطع الزمني عند الميناء والمخزن</field>
+    <field name="expectation">الاعتراف وفق الملكية والوقت الفعلي لا الفحص وحده</field>
+    <field name="evidence">اختبر الشحنات قبل وبعد الإقفال ومواقعها وتواريخ الاعتراف.</field>
+    <field name="reference">IAS 2 / COSO</field>
+    <field name="dmc_assertion">cutoff</field>
+    <field name="dmc_coso">activities</field>
+    <field name="dmc_risk_statement">إثبات مبكر أو متأخر للبضاعة أو التزامها</field>
+    <field name="dmc_control_design">الاعتراف وفق الملكية والوقت الفعلي لا الفحص وحده</field>
+    <field name="dmc_frequency">transaction</field>
+    <field name="dmc_control_type">detective</field>
+  </record>
+  <record id="audit_control_tfc_05" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_tfc" />
+    <field name="code">TFC-05</field>
+    <field name="sequence">50</field>
+    <field name="name">تقييم المخزون والتالف والركود</field>
+    <field name="expectation">مراجعة صافي القيمة القابلة للتحقق والتالف والمطالبات</field>
+    <field name="evidence">اختبر أعمار المخزون والجرد والأسعار والتقييم والمخصصات.</field>
+    <field name="reference">IAS 2</field>
+    <field name="dmc_assertion">valuation</field>
+    <field name="dmc_coso">activities</field>
+    <field name="dmc_risk_statement">مخزون مبالغ في القيمة</field>
+    <field name="dmc_control_design">مراجعة صافي القيمة القابلة للتحقق والتالف والمطالبات</field>
+    <field name="dmc_frequency">transaction</field>
+    <field name="dmc_control_type">detective</field>
+  </record>
+  <record id="audit_control_tfc_06" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_tfc" />
+    <field name="code">TFC-06</field>
+    <field name="sequence">60</field>
+    <field name="name">أوامر البيع وتسليم البندل والفوترة</field>
+    <field name="expectation">بيع البندل الكامل وتسعيره بالوحدة التجارية الصحيحة</field>
+    <field name="evidence">اختبر البندل مع الحجز والتسليم والفاتورة والتكلفة.</field>
+    <field name="reference">IFRS 15 / IAS 2</field>
+    <field name="dmc_assertion">accuracy</field>
+    <field name="dmc_coso">activities</field>
+    <field name="dmc_risk_statement">تسليم جزء غير مصرح أو فاتورة لا تطابق القياس</field>
+    <field name="dmc_control_design">بيع البندل الكامل وتسعيره بالوحدة التجارية الصحيحة</field>
+    <field name="dmc_frequency">transaction</field>
+    <field name="dmc_control_type">detective</field>
+  </record>
+  <record id="audit_control_tfc_07" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_tfc" />
+    <field name="code">TFC-07</field>
+    <field name="sequence">70</field>
+    <field name="name">مخاطر العملات والالتزامات الدولية</field>
+    <field name="expectation">تطبيق أسعار معتمدة للفترة والتسوية والإقفال</field>
+    <field name="evidence">اختبر الأوامر والفواتير بالعملة الأجنبية وفروق الصرف.</field>
+    <field name="reference">IAS 21</field>
+    <field name="dmc_assertion">valuation</field>
+    <field name="dmc_coso">activities</field>
+    <field name="dmc_risk_statement">سعر صرف خاطئ أو التزام غير مقيم</field>
+    <field name="dmc_control_design">تطبيق أسعار معتمدة للفترة والتسوية والإقفال</field>
+    <field name="dmc_frequency">transaction</field>
+    <field name="dmc_control_type">detective</field>
+  </record>
+  <record id="audit_control_tfc_08" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_tfc" />
+    <field name="code">TFC-08</field>
+    <field name="sequence">80</field>
+    <field name="name">مخاطر النقل والمطالبات والتأمين</field>
+    <field name="expectation">توثيق الحادث والنقص وتأمين ومطالبة مستقلة وتقييم الأثر</field>
+    <field name="evidence">راجع المطالبات والتعويضات والمستندات والقيود.</field>
+    <field name="reference">IAS 2 / COSO</field>
+    <field name="dmc_assertion">occurrence</field>
+    <field name="dmc_coso">activities</field>
+    <field name="dmc_risk_statement">تحمل خسارة دون مطالبة أو تسجيل مزدوج</field>
+    <field name="dmc_control_design">توثيق الحادث والنقص وتأمين ومطالبة مستقلة وتقييم الأثر</field>
+    <field name="dmc_frequency">transaction</field>
+    <field name="dmc_control_type">detective</field>
+  </record>
+  <record id="audit_control_fcm_19" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_fcm" />
+    <field name="code">FCM-19</field>
+    <field name="sequence">190</field>
+    <field name="name">المطابقة الثلاثية: الفوترة فوق الاستلام</field>
+    <field name="expectation">تطابق كمية أمر الشراء والاستلام والفوترة، أو موافقة معللة على الدفعة المقدمة والفروقات.</field>
+    <field name="evidence">اختبر كميات الفواتير المرحلة والإشعارات الدائنة مقابل الاستلام الفعلي؛ تتبع الفرق إلى المستندات والقيود.</field>
+    <field name="reference">COSO / IAS 2 / IIA 14.2</field>
+    <field name="dmc_assertion">accuracy</field>
+    <field name="dmc_coso">activities</field>
+    <field name="dmc_risk_statement">دفع أو تسجيل التزام يفوق البضاعة المستلمة دون مبرر.</field>
+    <field name="dmc_control_design">مطابقة ثلاثية على مستوى سطر أمر الشراء ووحدة القياس؛ فصل صلاحية التسوية والاعتماد.</field>
+    <field name="dmc_frequency">transaction</field>
+    <field name="dmc_control_type">detective</field>
+    <field name="dmc_analysis_rule">bill_vs_receipt</field>
+  </record>
+</odoo>

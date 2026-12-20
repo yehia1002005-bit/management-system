@@ -95,11 +95,11 @@ class TestTradeQuality(TransactionCase):
 
     def test_07_kpi_catalog_and_no_fictitious_results(self):
         catalog=self.env["dmc.trade.kpi.definition"].search([])
-        self.assertEqual(len(catalog),45)
+        self.assertEqual(len(catalog),64)
         self.assertEqual(len(catalog.filtered(lambda x:x.basis=="verified")),14)
         review=self.env["dmc.trade.kpi.review"].with_user(self.inspector).create({})
         review.action_calculate()
-        self.assertEqual(len(review.line_ids),45)
+        self.assertEqual(len(review.line_ids),64)
         fin=review.line_ids.filtered(lambda l:l.area=="finance")
         self.assertTrue(fin and all(l.status=="restricted" for l in fin))
         self.assertTrue(all(l.value_display=="—" for l in fin))
@@ -236,3 +236,54 @@ class TestTradeQuality(TransactionCase):
         source.action_submit()
         source.with_user(reviewer).action_approve()
         self.assertAlmostEqual(source.result,600*((today-start).days+1)/200,places=5)
+
+
+    def test_14_targets_require_independent_approval(self):
+        maker=new_test_user(self.env,login="dmc_target_maker",groups="base.group_user,stock.group_stock_manager,mgmtsystem.group_mgmtsystem_manager",company_id=self.env.company.id)
+        reviewer=new_test_user(self.env,login="dmc_target_reviewer",groups="base.group_user,stock.group_stock_manager,mgmtsystem.group_mgmtsystem_manager,mgmtsystem.group_mgmtsystem_user_manager",company_id=self.env.company.id)
+        review=self.env["dmc.trade.kpi.review"].with_user(maker).create({})
+        target=self.env["dmc.trade.kpi.target"].with_user(maker).create(dict(company_id=self.env.company.id,definition_id=self.env.ref("dmc_trade_quality.kpi_inv02").id,date_from=review.date_from,date_to=review.date_to,value=3,reason="QA target decision",approval_ref="QA-BOARD-1"))
+        review.action_calculate()
+        self.assertFalse(review.line_ids.filtered(lambda l:l.code=="INV02").target_set)
+        target.action_submit()
+        with self.assertRaises(AccessError):target.action_approve()
+        with self.assertRaises(AccessError):target.write({"value":100})
+        target.with_user(reviewer).action_approve()
+        review.action_calculate()
+        self.assertTrue(review.line_ids.filtered(lambda l:l.code=="INV02").target_set)
+        self.assertEqual(review.line_ids.filtered(lambda l:l.code=="INV02").target,3)
+        with self.assertRaises(AccessError):target.unlink()
+        with self.assertRaises(AccessError):target.write({"state":"draft"})
+
+    def test_15_close_reconciliation_real_ledger_and_cutoff(self):
+        import base64
+        from datetime import timedelta
+        maker,reviewer=self._evidence_users()
+        company=self.env.company
+        today=fields.Date.context_today(self.env['dmc.audit.financial.close'])
+        cutoff=today-timedelta(days=1)
+        ac=self.env['account.account']
+        inventory=ac.create({'name':'QA inventory close','code':'998821','account_type':'asset_current','company_ids':[fields.Command.set(company.ids)]})
+        equity=ac.create({'name':'QA equity close','code':'998822','account_type':'equity','company_ids':[fields.Command.set(company.ids)]})
+        j=self.env['account.journal'].create({'name':'QA close journal','code':'QACL','type':'general','company_id':company.id})
+        def post(day,value):
+            m=self.env['account.move'].create({'journal_id':j.id,'date':day,'company_id':company.id,'line_ids':[fields.Command.create({'account_id':inventory.id,'name':'QA','debit':value}),fields.Command.create({'account_id':equity.id,'name':'QA','credit':value})]})
+            m.action_post()
+        post(cutoff,1000)
+        post(today,200)
+        close=self.env['dmc.audit.financial.close'].with_user(maker).create({'name':'QA reconciliation','company_id':company.id,'category':'inventory','cutoff':cutoff,'account_id':inventory.id,'source_ref':'QA subledger 1','source_file':base64.b64encode(b'QA only'), 'source_amount':980,'scope':'QA one account cutoff'})
+        close.action_compute()
+        self.assertEqual(close.ledger_amount,1000)
+        self.assertEqual(close.variance,20)
+        self.assertEqual(close.population,1)
+        self.assertEqual(close.match_state,'difference')
+        with self.assertRaises(ValidationError):close.action_submit()
+        close.write({'difference_reason':'QA mismatch','action_owner_id':maker.id,'action_due':today,'action_ref':'QA follow up'})
+        close.action_submit()
+        with self.assertRaises(AccessError):close.action_approve()
+        with self.assertRaises(AccessError):close.write({'source_amount':1000})
+        close.with_user(reviewer).action_approve()
+        self.assertEqual(close.state,'approved')
+        self.assertEqual(close.match_state,'difference')
+        self.assertEqual(close.approved_by,reviewer)
+        with self.assertRaises(AccessError):close.unlink()

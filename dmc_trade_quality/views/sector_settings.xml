@@ -1,0 +1,37 @@
+<odoo>
+  <record id="dmc_res_config_settings_sector" model="ir.ui.view">
+    <field name="name">res.config.settings.dmc.business.sectors</field>
+    <field name="model">res.config.settings</field>
+    <field name="inherit_id" ref="mgmtsystem.res_config_settings_view_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//block[@name='mgmtsystem_industries_setting']" position="replace">
+        <block title="قطاعات النشاط المؤسسي" name="dmc_business_sectors">
+          <setting string="استيراد وبيع الحديد والأخشاب" help="رقابة التوريد الدولي، التعبئة، النقل، المخزون، التوزيع والمبيعات.">
+            <field name="dmc_sector_trading"/>
+          </setting>
+          <setting string="المقاولات وإدارة المشاريع" help="رقابة العقود والتكاليف والمستخلصات والتغيير والتنفيذ؛ معالجة الإيراد وفق السياسة المحاسبية المعتمدة.">
+            <field name="dmc_sector_construction"/>
+          </setting>
+          <setting string="إدارة الأصول والثروات" help="حوكمة الحيازة والتقييم والعائد والمخاطر ودورة حياة الأصول؛ ISO 55001:2024 للأصول.">
+            <field name="dmc_sector_assets"/>
+          </setting>
+          <setting string="التصنيع والإنتاج" help="رقابة تخطيط الإنتاج، المواد، جودة التصنيع، تكلفة المنتج والهدر والرقابة على العمل تحت التنفيذ.">
+            <field name="dmc_sector_manufacturing"/>
+          </setting>
+        </block>
+      </xpath>
+      <xpath expr="//setting[field[@name='module_mgmtsystem_health_safety']]" position="attributes">
+        <attribute name="help">إدارة الصحة والسلامة المهنية وفق إطار ISO 45001؛ راجع القوانين المحلية والالتزامات.</attribute>
+      </xpath>
+      <xpath expr="//setting[field[@name='module_document_page_quality_manual']]" position="attributes">
+        <attribute name="help">قالب دليل الجودة الأصلي. يجب مراجعته وتحديث محتواه قبل اعتماد مطابقته للمعيار الساري.</attribute>
+      </xpath>
+      <xpath expr="//setting[field[@name='module_document_page_environment_manual']]" position="attributes">
+        <attribute name="help">قالب دليل الإدارة البيئية الأصلي. راجع محتواه وإصداره قبل اعتماد أي مطابقة.</attribute>
+      </xpath>
+      <xpath expr="//setting[field[@name='module_document_page_health_safety_manual']]" position="attributes">
+        <attribute name="help">قالب دليل السلامة الأصلي؛ يراجع وفق متطلبات ISO 45001 والالتزامات المعتمدة.</attribute>
+      </xpath>
+    </field>
+  </record>
+</odoo>

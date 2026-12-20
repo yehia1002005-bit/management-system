@@ -1,0 +1,3 @@
+<odoo noupdate="1">
+  <record id="dmc_audit_analysis_sequence" model="ir.sequence"><field name="name">مرجع تحليل الرقابة</field><field name="code">dmc.audit.analysis</field><field name="prefix">AN/%(year)s/</field><field name="padding">6</field></record>
+</odoo>

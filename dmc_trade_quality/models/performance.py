@@ -1,13 +1,17 @@
 # Copyright 2026 Yahya alnajjar <y.alnajjar@outlook.sa>
 # License AGPL-3.0 or later.
 from datetime import datetime,time,timedelta
+from math import isfinite
 import pytz
 from odoo import api,fields,models
 from odoo.exceptions import AccessError,ValidationError
 
-AREAS=[("inventory","المخزون"),("hr","الموارد البشرية"),("sales","المبيعات"),("purchase","المشتريات"),("logistics","اللوجستيات"),("transport","النقل والأسطول"),("collections","التحصيل والمتابعة"),("finance","المؤشرات المالية")]
-GROUPS=dict(inventory="stock.group_stock_manager",hr="hr.group_hr_manager",sales="sales_team.group_sale_manager",purchase="purchase.group_purchase_manager",logistics="stock.group_stock_manager",transport="fleet.fleet_group_manager",collections="account.group_account_manager",finance="account.group_account_manager")
+AREAS=[("inventory","المخزون"),("hr","الموارد البشرية"),("sales","المبيعات"),("purchase","المشتريات"),("logistics","اللوجستيات"),("transport","النقل والأسطول"),("collections","التحصيل والمتابعة"),("finance","المؤشرات المالية"),("grc","الحوكمة والمخاطر والتدقيق"),("construction","المقاولات والمشاريع"),("assets","الأصول والمعدات"),("manufacturing","الإنتاج والتصنيع")]
+GROUPS=dict(inventory="stock.group_stock_manager",hr="hr.group_hr_manager",sales="sales_team.group_sale_manager",purchase="purchase.group_purchase_manager",logistics="stock.group_stock_manager",transport="fleet.fleet_group_manager",collections="account.group_account_manager",finance="account.group_account_manager",grc="mgmtsystem.group_mgmtsystem_user_manager",construction="mgmtsystem.group_mgmtsystem_user_manager",assets="mgmtsystem.group_mgmtsystem_user_manager",manufacturing="mgmtsystem.group_mgmtsystem_user_manager")
 UNITS=[("count","عدد"),("pct","%"),("hour","ساعة"),("day","يوم"),("money","عملة الشركة"),("ratio","مرة"),("money_ton","عملة الشركة/طن"),("money_m3","عملة الشركة/م³")]
+
+class SourceUnavailable(Exception):
+    pass
 
 class KPIDefinition(models.Model):
     _name="dmc.trade.kpi.definition"
@@ -28,20 +32,87 @@ class KPIDefinition(models.Model):
 class KPITarget(models.Model):
     _name="dmc.trade.kpi.target"
     _description="أهداف مؤشرات الأداء"
+    _inherit=["mail.thread","mail.activity.mixin"]
+    _rec_name="definition_id"
     company_id=fields.Many2one("res.company",required=True,default=lambda s:s.env.company,index=True,string="الشركة")
     definition_id=fields.Many2one("dmc.trade.kpi.definition",required=True,ondelete="restrict",index=True,string="المؤشر")
     date_from=fields.Date(required=True,string="من تاريخ")
     date_to=fields.Date(required=True,string="إلى تاريخ")
     value=fields.Float(required=True,digits=(16,4),string="الهدف")
     reason=fields.Text(required=True,string="مبرر الهدف / مرجع الاعتماد")
+    state=fields.Selection([("draft","مسودة"),("review","بانتظار الاعتماد"),("approved","معتمد"),("rejected","مرفوض")],required=True,default="draft",tracking=True,index=True,copy=False,string="الحالة")
+    submitted_by=fields.Many2one("res.users",readonly=True,copy=False,string="مقدم الهدف")
+    submitted_at=fields.Datetime(readonly=True,copy=False,string="وقت التقديم")
+    approved_by=fields.Many2one("res.users",readonly=True,copy=False,string="المعتمد المستقل")
+    approved_at=fields.Datetime(readonly=True,copy=False,string="وقت الاعتماد")
+    approval_ref=fields.Char(string="مرجع قرار الإدارة")
+    rejection_reason=fields.Text(string="سبب الرفض")
+    _protected={"state","submitted_by","submitted_at","approved_by","approved_at"}
     _unique_target=models.Constraint("UNIQUE(company_id,definition_id,date_from,date_to)","الهدف موجود لنفس الشركة والفترة.")
     @api.constrains("date_from","date_to","definition_id","value")
     def _check_target(self):
         for r in self:
-            if r.date_to<r.date_from or r.definition_id.basis=="blocked":
+            if r.date_to<r.date_from or (r.date_to-r.date_from).days>366 or r.definition_id.basis=="blocked" or not isfinite(r.value):
                 raise ValidationError("الفترة أو مصدر المؤشر غير صالح.")
             if r.definition_id.unit=="pct" and (r.value<0 or (r.definition_id.code!="HR05" and r.value>100)):
                 raise ValidationError("النسبة بين 0 و100.")
+
+
+    def _authorize(self,approver=False):
+        for r in self:
+            if r.company_id not in self.env.companies or not self.env.user.has_group(GROUPS[r.definition_id.area]):
+                raise AccessError("صلاحية الشركة ومدير التطبيق المصدر مطلوبة.")
+            if approver and not self.env.user.has_group("mgmtsystem.group_mgmtsystem_user_manager"):
+                raise AccessError("يلزم صلاحية اعتماد أهداف الأداء.")
+    def _lock(self):
+        from .audit import lock
+        lock(self)
+    @api.model_create_multi
+    def create(self,vals_list):
+        if any(self._protected.intersection(v)-{"state"} or v.get("state","draft")!="draft" for v in vals_list):
+            raise AccessError("لا يجوز إنشاء هدف معتمد مباشرة.")
+        records=super().create(vals_list)
+        records._authorize()
+        return records
+    def write(self,vals):
+        self.check_access("write");self._lock();self._authorize()
+        if self._protected.intersection(vals):
+            raise AccessError("غيّر حالة الهدف من خلال مسار الاعتماد.")
+        if any(r.state!="draft" for r in self):
+            if set(vals)!={"rejection_reason"} or any(r.state!="review" or r.submitted_by==self.env.user for r in self):
+                raise AccessError("الأهداف المقدمة والمعتمدة محمية من التعديل.")
+            self._authorize(approver=True)
+        result=super().write(vals)
+        self._authorize()
+        return result
+    def unlink(self):
+        self.check_access("unlink");self._lock();self._authorize()
+        if any(r.state!="draft" for r in self):
+            raise AccessError("لا تحذف هدفًا سبق تقديمه.")
+        return super().unlink()
+    def action_submit(self):
+        self.ensure_one();self.check_access("write");self._lock();self._authorize()
+        if self.state!="draft" or not self.approval_ref or not self.reason:
+            raise ValidationError("استكمل المسودة ومبرر الهدف ومرجع قرار الإدارة.")
+        self._check_target()
+        return super(KPITarget,self).write({"state":"review","submitted_by":self.env.uid,"submitted_at":fields.Datetime.now()})
+    def _check_approval(self):
+        self.ensure_one();self.check_access("write");self._lock();self._authorize(approver=True)
+        if self.state!="review" or self.submitted_by==self.env.user:
+            raise AccessError("يلزم مراجع مستقل عن مقدم الهدف.")
+    def action_approve(self):
+        self._check_approval()
+        return super(KPITarget,self).write({"state":"approved","approved_by":self.env.uid,"approved_at":fields.Datetime.now()})
+    def action_reject(self):
+        self._check_approval()
+        if not self.rejection_reason:
+            raise ValidationError("سجل مبرر الرفض.")
+        return super(KPITarget,self).write({"state":"rejected","approved_by":self.env.uid,"approved_at":fields.Datetime.now()})
+    def action_reset_draft(self):
+        self.ensure_one();self.check_access("write");self._lock();self._authorize()
+        if self.state!="rejected" or self.submitted_by!=self.env.user:
+            raise AccessError("إعادة الهدف المرفوض لمقدمه.")
+        return super(KPITarget,self).write({"state":"draft","submitted_by":False,"submitted_at":False,"approved_by":False,"approved_at":False,"rejection_reason":False})
 
 class KPIReview(models.TransientModel):
     _name="dmc.trade.kpi.review"
@@ -60,7 +131,7 @@ class KPIReview(models.TransientModel):
             if r.date_to<r.date_from or (r.date_to-r.date_from).days>366:raise ValidationError("اختر فترة صحيحة لا تتجاوز سنة.")
     def action_calculate(self):
         self.ensure_one();self._check_period()
-        targets={t.definition_id.id:t for t in self.env["dmc.trade.kpi.target"].search([("company_id","=",self.company_id.id),("date_from","=",self.date_from),("date_to","=",self.date_to)])}
+        targets={t.definition_id.id:t for t in self.env["dmc.trade.kpi.target"].search([("company_id","=",self.company_id.id),("date_from","=",self.date_from),("date_to","=",self.date_to),("state","=","approved")])}
         engine=MetricEngine(self);vals=[]
         for d in self.env["dmc.trade.kpi.definition"].search([]):
             status="no_data";v=0.0;n=0;detail=d.limitation or ""
@@ -82,6 +153,7 @@ class KPIReview(models.TransientModel):
                     result=engine.compute(d.code)
                     if result is not None:v,n=result;status="measured"
                 except AccessError:status="restricted";detail="السجلات المصدرية غير متاحة للصلاحية الحالية."
+                except SourceUnavailable:status="blocked";detail="التطبيق المصدر أو القطاع غير مفعّل. "+(d.limitation or "")
             t=targets.get(d.id) if status!="restricted" else False;has=bool(t and status in ("measured","verified"))
             vals.append(fields.Command.create({"definition_id":d.id,"status":status,"value":v,"sample_count":n,"detail":detail,"target_set":bool(t),"target":t.value if t else 0.0,"variance":v-t.value if has else 0.0,"target_status":("متابعة" if d.direction=="neutral" else "محقق" if (v>=t.value if d.direction=="high" else v<=t.value) else "دون الهدف") if has else "غير محدد"}))
         self.line_ids.unlink();self.write({"calculated_at":fields.Datetime.now(),"line_ids":vals})
@@ -157,7 +229,62 @@ class MetricEngine:
         d=self.company()+[("parent_state","=","posted"),("account_id.account_type","=","asset_receivable"),("amount_residual",">",0),("date","<=",self.today)]
         if overdue:d+=[("date_maturity","<",self.today)]
         return self.total("account.move.line",d,"amount_residual")
+    def optional_model(self,name,group,sector):
+        if name not in self.env or sector not in self.r.company_id.dmc_active_sectors():
+            raise SourceUnavailable()
+        self.require(group)
+        return self.model(name)
     def compute(self,k):
+        if k.startswith("GRC"):
+            self.require("mgmtsystem.group_mgmtsystem_user_manager")
+            company=self.company()
+            if k=="GRC01":
+                a=self.model("mgmtsystem.audit").search(company+[("dmc_process_id","!=",False)]+self.dates("dmc_planned_end"))
+                return (100*len(a.filtered(lambda x:x.state=="done" and x.closing_date and fields.Datetime.context_timestamp(self.r,x.closing_date).date()<=x.dmc_planned_end))/len(a),len(a)) if a else None
+            if k=="GRC02":return self.count("mgmtsystem.audit",company+[("dmc_stage","=","issued")]+self.dates("closing_date",True))
+            if k=="GRC03":
+                total=self.model("dmc.audit.process").search([("dmc_sector","in",self.r.company_id.dmc_active_sectors())])
+                a=self.model("mgmtsystem.audit").search(company+[("dmc_stage","=","issued")]+self.dates("closing_date",True))
+                return (100*len(a.dmc_process_id & total)/len(total),len(total)) if total else None
+            if k=="GRC04":return self.count("dmc.audit.risk",company+[("state","=","approved"),("residual_score",">=",15)])
+            if k=="GRC05":return self.count("dmc.audit.risk",company+[("state","=","approved"),("review_due","<",self.today)])
+            if k=="GRC06":return self.count("mgmtsystem.nonconformity",company+[("dmc_audit_due_date","!=",False),("dmc_audit_due_date","<",self.today),("state","!=","done")])
+            if k=="GRC07":
+                risk=self.model("dmc.audit.risk.control").search(company+[("risk_id.state","=","approved"),("effectiveness","!=","not_tested")])
+                return (100*len(risk.filtered(lambda r:r.effectiveness=="effective"))/len(risk),len(risk)) if risk else None
+            if k=="GRC08":
+                a=self.model("mgmtsystem.nonconformity").search(company+[("dmc_audit_due_date","!=",False),("state","=","done")]+self.dates("closing_date",True))
+                return (100*len(a.filtered(lambda r:r.closing_date and fields.Datetime.context_timestamp(self.r,r.closing_date).date()<=r.dmc_audit_due_date))/len(a),len(a)) if a else None
+            if k=="GRC09":return self.count("dmc.audit.analysis",company+[("analysis_status","=","signals")]+self.dates("run_at",True))
+            if k=="GRC10":return self.count("mgmtsystem.review.line",company+[("review_id.dmc_managed","=",True),("review_id.state","=","done"),("dmc_decision_kind","=","action"),("action_id.date_deadline","<",self.today),("action_id.stage_id.is_ending","=",False)])
+            if k=="GRC11":return self.count("mgmtsystem.review",company+[("dmc_stage","=","issued")]+self.dates("dmc_approved_at",True))
+            if k=="GRC12":return self.count("dmc.audit.risk.control",company+[("risk_id.state","=","approved"),("effectiveness","=","not_tested")])
+        if k in ("CON01","CON02"):
+            m=self.optional_model("project.task","project.group_project_manager","construction")
+            d=[("company_id","=",self.c),("project_id","!=",False)]
+            if k=="CON01":
+                d += [("state","=","1_done")]+self.dates("date_end",True)
+            else:
+                d += [("state","not in",["1_done","1_canceled"]),("date_deadline","<",fields.Datetime.now())]
+            n=m.search_count(d);return n,n
+        if k in ("AST01","AST02"):
+            m=self.optional_model("maintenance.equipment" if k=="AST01" else "maintenance.request","maintenance.group_equipment_manager","assets")
+            d=[("company_id","=",self.c)]
+            if k=="AST01":d += [("active","=",True)]
+            else:d += [("stage_id.done","=",True)]+self.dates("close_date")
+            n=m.search_count(d);return n,n
+        if k in ("MFG01","MFG02","MFG03"):
+            m=self.optional_model("mrp.production","mrp.group_mrp_manager","manufacturing")
+            rows=m.search(self.company()+[("state","=","done")]+self.dates("date_finished",True),limit=5001)
+            if len(rows)>5000:raise SourceUnavailable()
+            if k=="MFG01":return len(rows),len(rows)
+            if k=="MFG02":
+                valid=rows.filtered(lambda x:x.date_start and x.date_finished and x.date_finished>=x.date_start)
+                return (sum((x.date_finished-x.date_start).total_seconds()/3600 for x in valid)/len(valid),len(valid)) if valid else None
+            from odoo.tools.float_utils import float_compare
+            valid=rows.filtered(lambda x:x.product_qty>0 and x.product_uom_id)
+            return (100*sum(float_compare(x.qty_produced,x.product_qty,precision_rounding=x.product_uom_id.rounding)>=0 for x in valid)/len(valid),len(valid)) if valid else None
+
         if k=="INV01":
             rows=self.model("stock.quant")._read_group(self.company()+[("location_id.usage","=","internal")],["product_id"],["quantity:sum"])
             return sum(bool(p) and qty>0 for p,qty in rows),len(rows)
