@@ -1,0 +1,42 @@
+<odoo>
+  <record id="dmc_review_management_form" model="ir.ui.view">
+    <field name="name">mgmtsystem.review.grc.form</field><field name="model">mgmtsystem.review</field><field name="inherit_id" ref="mgmtsystem_review.view_mgmtsystem_review_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//header/button[@name='button_close']" position="attributes"><attribute name="invisible">state != 'open' or dmc_managed</attribute></xpath>
+      <xpath expr="//header/field[@name='state']" position="attributes"><attribute name="invisible">dmc_managed</attribute></xpath>
+      <xpath expr="//header" position="inside">
+        <button name="action_dmc_snapshot" type="object" string="تثبيت لقطة مؤشرات الأداء" invisible="not dmc_managed or dmc_stage != 'draft' or dmc_snapshot_ids"/>
+        <button name="action_dmc_submit" type="object" string="تقديم محضر المراجعة" invisible="not dmc_managed or dmc_stage != 'draft'" class="oe_highlight"/>
+        <button name="action_dmc_return" type="object" string="إعادة للاستكمال" invisible="not dmc_managed or dmc_stage != 'review'"/>
+        <button name="button_close" type="object" string="اعتماد محضر المراجعة" invisible="not dmc_managed or dmc_stage != 'review'" class="oe_highlight"/>
+        <field name="dmc_stage" widget="statusbar" invisible="not dmc_managed"/>
+      </xpath>
+      <xpath expr="//sheet/group[1]" position="after"><group>
+        <field name="dmc_managed" readonly="state == 'done'"/>
+        <group invisible="not dmc_managed" string="إطار المراجعة المؤسسية">
+          <field name="dmc_period_from" readonly="dmc_stage != 'draft' or dmc_snapshot_ids"/>
+          <field name="dmc_period_to" readonly="dmc_stage != 'draft' or dmc_snapshot_ids"/>
+          <field name="dmc_prepared_by"/><field name="dmc_reviewer_id" readonly="dmc_stage != 'draft'"/><field name="dmc_approved_by"/><field name="dmc_approved_at"/>
+        </group>
+        <group invisible="not dmc_managed" string="محضر اللجنة"><field name="dmc_board_ref" readonly="dmc_stage != 'draft'"/><field name="dmc_board_file" filename="dmc_board_filename" readonly="dmc_stage != 'draft'"/><field name="dmc_board_filename" invisible="1"/><field name="dmc_snapshot_at"/></group>
+      </group></xpath>
+      <xpath expr="//page[@name='inputs']" position="inside">
+        <group invisible="not dmc_managed" string="مدخلات المراجعة المعتمدة"><field name="dmc_audit_ids" widget="many2many_tags" readonly="dmc_stage != 'draft'" domain="[('company_id','=',company_id),('state','=','done'),('dmc_stage','=','issued')]"/><field name="dmc_risk_ids" widget="many2many_tags" readonly="dmc_stage != 'draft'" domain="[('company_id','=',company_id),('state','=','approved')]"/><field name="dmc_input_notes" readonly="dmc_stage != 'draft'"/></group>
+      </xpath>
+      <xpath expr="//notebook" position="inside">
+        <page string="الأداء والمخاطر والرقابة" invisible="not dmc_managed"><field name="dmc_snapshot_ids" readonly="1"><list create="0" edit="0" delete="0"><field name="code"/><field name="area"/><field name="name"/><field name="basis"/><field name="status"/><field name="value"/><field name="target"/><field name="variance"/><field name="sample"/><field name="detail"/></list></field></page>
+      </xpath>
+    </field>
+  </record>
+  <record id="dmc_review_line_form" model="ir.ui.view"><field name="name">mgmtsystem.review.line.grc.form</field><field name="model">mgmtsystem.review.line</field><field name="inherit_id" ref="mgmtsystem_review.view_mgmtsystem_review_line_form"/><field name="arch" type="xml"><xpath expr="//field[@name='decision']" position="after"><field name="dmc_decision_kind"/><field name="dmc_risk_id" invisible="dmc_decision_kind != 'risk_accept'"/><field name="dmc_action_owner" invisible="dmc_decision_kind != 'action'"/><field name="dmc_action_due" invisible="dmc_decision_kind != 'action'"/><field name="dmc_action_done" invisible="dmc_decision_kind != 'action'"/></xpath></field></record>
+  <record id="dmc_review_line_list" model="ir.ui.view"><field name="name">mgmtsystem.review.line.grc.list</field><field name="model">mgmtsystem.review.line</field><field name="inherit_id" ref="mgmtsystem_review.view_mgmtsystem_review_line_tree"/><field name="arch" type="xml"><xpath expr="//field[@name='decision']" position="after"><field name="dmc_decision_kind" optional="show"/><field name="dmc_action_owner" optional="show"/><field name="dmc_action_due" optional="show"/><field name="dmc_action_done" optional="show"/><field name="dmc_risk_id" optional="hide"/></xpath></field></record>
+  <record id="dmc_review_management_list" model="ir.ui.view"><field name="name">mgmtsystem.review.grc.list</field><field name="model">mgmtsystem.review</field><field name="inherit_id" ref="mgmtsystem_review.view_mgmtsystem_review_tree"/><field name="arch" type="xml"><xpath expr="//field[@name='reference']" position="after"><field name="dmc_managed" optional="show"/><field name="dmc_stage" widget="badge" optional="show"/><field name="dmc_period_from" optional="hide"/><field name="dmc_period_to" optional="hide"/><field name="dmc_reviewer_id" optional="show"/><field name="dmc_approved_at" optional="show"/></xpath></field></record>
+  <record id="mgmtsystem_review.open_mgmtsystem_review_list" model="ir.actions.act_window"><field name="name">مراجعات الإدارة ولجنة التدقيق</field><field name="context">{"search_default_current":1,"default_dmc_managed":True}</field></record>
+  <record id="mgmtsystem_review.menu_open_review" model="ir.ui.menu"><field name="name">مراجعات الإدارة ولجنة التدقيق</field></record>
+  <record id="dmc_risk_pivot" model="ir.ui.view"><field name="name">dmc.audit.risk.pivot</field><field name="model">dmc.audit.risk</field><field name="arch" type="xml"><pivot string="تحليل المخاطر"><field name="sector" type="row"/><field name="process_id" type="row"/><field name="state" type="col"/><field name="residual_score" type="measure"/><field name="inherent_score" type="measure"/></pivot></field></record>
+  <record id="dmc_risk_graph" model="ir.ui.view"><field name="name">dmc.audit.risk.graph</field><field name="model">dmc.audit.risk</field><field name="arch" type="xml"><graph string="تحليل المخاطر المتبقية" type="bar"><field name="sector"/><field name="residual_score" type="measure"/></graph></field></record>
+  <record id="dmc_risk_action" model="ir.actions.act_window"><field name="view_mode">list,form,pivot,graph</field></record>
+  <record id="dmc_analysis_pivot" model="ir.ui.view"><field name="name">dmc.audit.analysis.pivot</field><field name="model">dmc.audit.analysis</field><field name="arch" type="xml"><pivot string="نتائج تحليل المعاملات"><field name="rule" type="row"/><field name="analysis_status" type="col"/><field name="population" type="measure"/><field name="exception_count" type="measure"/></pivot></field></record>
+  <record id="dmc_analysis_graph" model="ir.ui.view"><field name="name">dmc.audit.analysis.graph</field><field name="model">dmc.audit.analysis</field><field name="arch" type="xml"><graph string="إشارات الرقابة" type="bar"><field name="rule"/><field name="exception_count" type="measure"/></graph></field></record>
+  <record id="dmc_analysis_action" model="ir.actions.act_window"><field name="view_mode">list,form,pivot,graph</field></record>
+</odoo>

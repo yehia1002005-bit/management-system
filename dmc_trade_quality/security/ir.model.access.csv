@@ -23,3 +23,13 @@ access_dmc_audit_control_config,audit control config,model_dmc_audit_control,mgm
 access_dmc_audit_program_read,audit programme read,model_dmc_audit_program,mgmtsystem.group_mgmtsystem_auditor,1,0,0,0
 access_dmc_audit_program_approve,audit programme approve,model_dmc_audit_program,mgmtsystem.group_mgmtsystem_user_manager,1,1,1,0
 access_dmc_audit_program_config,audit programme manager,model_dmc_audit_program,mgmtsystem.group_mgmtsystem_manager,1,1,1,1
+access_audit_charter_read,Audit charter read,model_dmc_audit_charter,mgmtsystem.group_mgmtsystem_auditor,1,0,0,0
+access_audit_charter_manage,Audit charter manager,model_dmc_audit_charter,mgmtsystem.group_mgmtsystem_user_manager,1,1,1,1
+access_audit_risk_read,Corporate risk read,model_dmc_audit_risk,mgmtsystem.group_mgmtsystem_auditor,1,0,0,0
+access_audit_risk_manage,Corporate risk manager,model_dmc_audit_risk,mgmtsystem.group_mgmtsystem_user_manager,1,1,1,1
+access_audit_risk_control_read,Risk control read,model_dmc_audit_risk_control,mgmtsystem.group_mgmtsystem_auditor,1,0,0,0
+access_audit_risk_control_manage,Risk control manager,model_dmc_audit_risk_control,mgmtsystem.group_mgmtsystem_user_manager,1,1,1,1
+access_audit_analysis,Audit analysis result,model_dmc_audit_analysis,mgmtsystem.group_mgmtsystem_auditor,1,0,1,0
+access_audit_analysis_line,Audit analysis line,model_dmc_audit_analysis_line,mgmtsystem.group_mgmtsystem_auditor,1,0,1,0
+access_grc_review_snapshot,Management review KPI snapshot,model_dmc_grc_review_kpi,mgmtsystem.group_mgmtsystem_manager,1,0,1,0
+access_financial_close_manager,Financial close accountant,model_dmc_audit_financial_close,account.group_account_manager,1,1,1,1

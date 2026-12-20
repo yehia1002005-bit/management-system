@@ -1,0 +1,231 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo noupdate="1">
+  <record id="kpi_grc01" model="dmc.trade.kpi.definition">
+    <field name="code">GRC01</field>
+    <field name="area">grc</field>
+    <field name="name">إنجاز مهام التدقيق في الموعد</field>
+    <field name="unit">pct</field>
+    <field name="basis">period</field>
+    <field name="direction">high</field>
+    <field name="formula">المهام المستحقة في الفترة والمصدرة حتى تاريخ النهاية المخططة ÷ المهام المستحقة × 100</field>
+    <field name="source">مهام التدقيق</field>
+    <field name="reference">IIA / COSO / SCOR DS / Odoo 19</field>
+    <field name="limitation">يغطي المهام المرتبطة بعملية؛ يشمل غير المكتملة.</field>
+  </record>
+  <record id="kpi_grc02" model="dmc.trade.kpi.definition">
+    <field name="code">GRC02</field>
+    <field name="area">grc</field>
+    <field name="name">عدد تقارير التدقيق الصادرة</field>
+    <field name="unit">count</field>
+    <field name="basis">period</field>
+    <field name="direction">neutral</field>
+    <field name="formula">عدد التقارير الصادرة بتاريخ الإغلاق خلال الفترة</field>
+    <field name="source">مهام التدقيق</field>
+    <field name="reference">IIA / COSO / SCOR DS / Odoo 19</field>
+    <field name="limitation">لا يمثل عدد الاختبارات أو التدقيق الخارجي.</field>
+  </record>
+  <record id="kpi_grc03" model="dmc.trade.kpi.definition">
+    <field name="code">GRC03</field>
+    <field name="area">grc</field>
+    <field name="name">تغطية مجالات التدقيق</field>
+    <field name="unit">pct</field>
+    <field name="basis">period</field>
+    <field name="direction">high</field>
+    <field name="formula">المجالات المفعلة التي صدر تقرير لها في الفترة ÷ المجالات المفعلة × 100</field>
+    <field name="source">مجالات ومهام التدقيق</field>
+    <field name="reference">IIA / COSO / SCOR DS / Odoo 19</field>
+    <field name="limitation">لا يعني تغطية جميع المخاطر داخل المجال.</field>
+  </record>
+  <record id="kpi_grc04" model="dmc.trade.kpi.definition">
+    <field name="code">GRC04</field>
+    <field name="area">grc</field>
+    <field name="name">المخاطر المتبقية المرتفعة</field>
+    <field name="unit">count</field>
+    <field name="basis">snapshot</field>
+    <field name="direction">low</field>
+    <field name="formula">عدد تقييمات المخاطر المعتمدة بدرجة متبقية 15 أو أعلى</field>
+    <field name="source">سجل المخاطر</field>
+    <field name="reference">IIA / COSO / SCOR DS / Odoo 19</field>
+    <field name="limitation">مقياس تأسيسي؛ تعتمد حدود التصعيد من الشركة.</field>
+  </record>
+  <record id="kpi_grc05" model="dmc.trade.kpi.definition">
+    <field name="code">GRC05</field>
+    <field name="area">grc</field>
+    <field name="name">تقييمات المخاطر المتأخرة</field>
+    <field name="unit">count</field>
+    <field name="basis">snapshot</field>
+    <field name="direction">low</field>
+    <field name="formula">التقييمات المعتمدة التي تجاوز موعد مراجعتها</field>
+    <field name="source">سجل المخاطر</field>
+    <field name="reference">IIA / COSO / SCOR DS / Odoo 19</field>
+    <field name="limitation">لقطة حالية.</field>
+  </record>
+  <record id="kpi_grc06" model="dmc.trade.kpi.definition">
+    <field name="code">GRC06</field>
+    <field name="area">grc</field>
+    <field name="name">ملاحظات التدقيق المتأخرة</field>
+    <field name="unit">count</field>
+    <field name="basis">snapshot</field>
+    <field name="direction">low</field>
+    <field name="formula">ملاحظات عدم المطابقة المرتبطة بالتدقيق والمتأخرة غير المغلقة</field>
+    <field name="source">عدم المطابقة</field>
+    <field name="reference">IIA / COSO / SCOR DS / Odoo 19</field>
+    <field name="limitation">لا يشمل الملاحظات بلا موعد ولا المغلقة.</field>
+  </record>
+  <record id="kpi_grc07" model="dmc.trade.kpi.definition">
+    <field name="code">GRC07</field>
+    <field name="area">grc</field>
+    <field name="name">فعالية الرقابة المختبرة</field>
+    <field name="unit">pct</field>
+    <field name="basis">snapshot</field>
+    <field name="direction">high</field>
+    <field name="formula">الضوابط الفعالة في تقييمات المخاطر المعتمدة ÷ الضوابط المختبرة × 100</field>
+    <field name="source">مصفوفة المخاطر والرقابة</field>
+    <field name="reference">IIA / COSO / SCOR DS / Odoo 19</field>
+    <field name="limitation">لا يشمل الضوابط غير المختبرة.</field>
+  </record>
+  <record id="kpi_grc08" model="dmc.trade.kpi.definition">
+    <field name="code">GRC08</field>
+    <field name="area">grc</field>
+    <field name="name">إغلاق الملاحظات في الموعد</field>
+    <field name="unit">pct</field>
+    <field name="basis">period</field>
+    <field name="direction">high</field>
+    <field name="formula">الملاحظات المغلقة في الفترة في موعدها ÷ الملاحظات المغلقة في الفترة × 100</field>
+    <field name="source">حالات عدم المطابقة</field>
+    <field name="reference">IIA / COSO / SCOR DS / Odoo 19</field>
+    <field name="limitation">يعتمد على تاريخ الإغلاق الفعلي.</field>
+  </record>
+  <record id="kpi_grc09" model="dmc.trade.kpi.definition">
+    <field name="code">GRC09</field>
+    <field name="area">grc</field>
+    <field name="name">تحليلات مالية ذات إشارات</field>
+    <field name="unit">count</field>
+    <field name="basis">period</field>
+    <field name="direction">low</field>
+    <field name="formula">عدد عمليات التحليل ذات إشارات استثناء في الفترة</field>
+    <field name="source">نتائج تحليل المعاملات</field>
+    <field name="reference">IIA / COSO / SCOR DS / Odoo 19</field>
+    <field name="limitation">ليس عدد المخالفات ولا معاملات فريدة؛ قد تتكرر الإشارات.</field>
+  </record>
+  <record id="kpi_grc10" model="dmc.trade.kpi.definition">
+    <field name="code">GRC10</field>
+    <field name="area">grc</field>
+    <field name="name">قرارات المراجعة المتأخرة</field>
+    <field name="unit">count</field>
+    <field name="basis">snapshot</field>
+    <field name="direction">low</field>
+    <field name="formula">قرارات إجراءات المراجعة المعتمدة ذات إجراء غير مغلق تجاوز موعده</field>
+    <field name="source">المراجعات والإجراءات الأصلية</field>
+    <field name="reference">IIA / COSO / SCOR DS / Odoo 19</field>
+    <field name="limitation">لقطة حالية.</field>
+  </record>
+  <record id="kpi_grc11" model="dmc.trade.kpi.definition">
+    <field name="code">GRC11</field>
+    <field name="area">grc</field>
+    <field name="name">المراجعات الإدارية المعتمدة</field>
+    <field name="unit">count</field>
+    <field name="basis">period</field>
+    <field name="direction">neutral</field>
+    <field name="formula">عدد المحاضر المعتمدة خلال الفترة</field>
+    <field name="source">المراجعات الإدارية</field>
+    <field name="reference">IIA / COSO / SCOR DS / Odoo 19</field>
+    <field name="limitation">لا يساوي عدد القرارات.</field>
+  </record>
+  <record id="kpi_grc12" model="dmc.trade.kpi.definition">
+    <field name="code">GRC12</field>
+    <field name="area">grc</field>
+    <field name="name">ضوابط المخاطر غير المختبرة</field>
+    <field name="unit">count</field>
+    <field name="basis">snapshot</field>
+    <field name="direction">low</field>
+    <field name="formula">الضوابط غير المختبرة في تقييمات المخاطر المعتمدة</field>
+    <field name="source">مصفوفة الرقابة</field>
+    <field name="reference">IIA / COSO / SCOR DS / Odoo 19</field>
+    <field name="limitation">عدم الاختبار ليس دليلاً على عدم الفعالية.</field>
+  </record>
+  <record id="kpi_con01" model="dmc.trade.kpi.definition">
+    <field name="code">CON01</field>
+    <field name="area">construction</field>
+    <field name="name">المهام المكتملة في المشاريع</field>
+    <field name="unit">count</field>
+    <field name="basis">period</field>
+    <field name="direction">neutral</field>
+    <field name="formula">عدد مهام المشروع المنجزة بتاريخ الانتهاء في الفترة</field>
+    <field name="source">Odoo Project</field>
+    <field name="reference">IIA / COSO / SCOR DS / Odoo 19</field>
+    <field name="limitation">لا يمثل إنجاز المستخلص أو الإيراد.</field>
+  </record>
+  <record id="kpi_con02" model="dmc.trade.kpi.definition">
+    <field name="code">CON02</field>
+    <field name="area">construction</field>
+    <field name="name">مهام المشاريع المتأخرة</field>
+    <field name="unit">count</field>
+    <field name="basis">snapshot</field>
+    <field name="direction">low</field>
+    <field name="formula">المهام المفتوحة ذات موعد سابق للوقت الحالي</field>
+    <field name="source">Odoo Project</field>
+    <field name="reference">IIA / COSO / SCOR DS / Odoo 19</field>
+    <field name="limitation">لا يشمل المهام الملغاة.</field>
+  </record>
+  <record id="kpi_ast01" model="dmc.trade.kpi.definition">
+    <field name="code">AST01</field>
+    <field name="area">assets</field>
+    <field name="name">عدد المعدات النشطة المسجلة</field>
+    <field name="unit">count</field>
+    <field name="basis">snapshot</field>
+    <field name="direction">neutral</field>
+    <field name="formula">المعدات النشطة المسجلة في نظام الصيانة</field>
+    <field name="source">Odoo Maintenance</field>
+    <field name="reference">IIA / COSO / SCOR DS / Odoo 19</field>
+    <field name="limitation">لا يمثل عدد أصول الاستثمار أو القيمة الدفترية.</field>
+  </record>
+  <record id="kpi_ast02" model="dmc.trade.kpi.definition">
+    <field name="code">AST02</field>
+    <field name="area">assets</field>
+    <field name="name">طلبات الصيانة المغلقة</field>
+    <field name="unit">count</field>
+    <field name="basis">period</field>
+    <field name="direction">neutral</field>
+    <field name="formula">طلبات الصيانة المنتهية خلال الفترة</field>
+    <field name="source">Odoo Maintenance</field>
+    <field name="reference">IIA / COSO / SCOR DS / Odoo 19</field>
+    <field name="limitation">لا يمثل التكلفة أو التوافر.</field>
+  </record>
+  <record id="kpi_mfg01" model="dmc.trade.kpi.definition">
+    <field name="code">MFG01</field>
+    <field name="area">manufacturing</field>
+    <field name="name">أوامر التصنيع المكتملة</field>
+    <field name="unit">count</field>
+    <field name="basis">period</field>
+    <field name="direction">neutral</field>
+    <field name="formula">عدد أوامر الإنتاج المكتملة خلال الفترة</field>
+    <field name="source">Odoo MRP</field>
+    <field name="reference">IIA / COSO / SCOR DS / Odoo 19</field>
+    <field name="limitation">لا تجمع كميات منتجات بوحدات مختلفة.</field>
+  </record>
+  <record id="kpi_mfg02" model="dmc.trade.kpi.definition">
+    <field name="code">MFG02</field>
+    <field name="area">manufacturing</field>
+    <field name="name">متوسط دورة أمر التصنيع</field>
+    <field name="unit">hour</field>
+    <field name="basis">period</field>
+    <field name="direction">low</field>
+    <field name="formula">متوسط ساعات بداية إلى انتهاء أوامر الإنتاج المكتملة</field>
+    <field name="source">Odoo MRP</field>
+    <field name="reference">IIA / COSO / SCOR DS / Odoo 19</field>
+    <field name="limitation">زمن الأمر وليس التشغيل الصافي للآلة.</field>
+  </record>
+  <record id="kpi_mfg03" model="dmc.trade.kpi.definition">
+    <field name="code">MFG03</field>
+    <field name="area">manufacturing</field>
+    <field name="name">نسبة أوامر التصنيع المحققة للكمية</field>
+    <field name="unit">pct</field>
+    <field name="basis">period</field>
+    <field name="direction">high</field>
+    <field name="formula">الأوامر المنتجة للكمية المخططة أو أكثر ÷ الأوامر المكتملة ذات كمية مخططة × 100</field>
+    <field name="source">Odoo MRP</field>
+    <field name="reference">IIA / COSO / SCOR DS / Odoo 19</field>
+    <field name="limitation">كل أمر وحدة قياس؛ لا يعكس المردود من المواد.</field>
+  </record>
+</odoo>
