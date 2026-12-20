@@ -133,6 +133,15 @@ class ReviewKPI(models.Model):
     _order='area,code'
     review_id=fields.Many2one('mgmtsystem.review',required=True,index=True,ondelete='restrict',string='المراجعة')
     company_id=fields.Many2one(related='review_id.company_id',store=True,index=True)
+    definition_id=fields.Many2one('dmc.trade.kpi.definition',readonly=True,ondelete='restrict',index=True,string='المؤشر المرجعي')
+    period_from=fields.Date(related='review_id.dmc_period_from',store=True,index=True,string='بداية الفترة')
+    period_to=fields.Date(related='review_id.dmc_period_to',store=True,index=True,string='نهاية الفترة')
+    issued_at=fields.Datetime(related='review_id.dmc_approved_at',store=True,string='وقت اعتماد المراجعة')
+    numeric_valid=fields.Boolean(readonly=True,string='قيمة رقمية موثقة')
+    target_valid=fields.Boolean(readonly=True,string='هدف رقمي معتمد')
+    numeric_value=fields.Float(readonly=True,digits=(16,4),aggregator='avg',string='النتيجة')
+    numeric_target=fields.Float(readonly=True,digits=(16,4),aggregator=False,string='الهدف')
+    numeric_variance=fields.Float(readonly=True,digits=(16,4),aggregator=False,string='الانحراف')
     code=fields.Char(required=True,readonly=True,string='الرمز')
     name=fields.Char(required=True,readonly=True,string='المؤشر')
     area=fields.Char(required=True,readonly=True,string='المجال')
@@ -154,6 +163,6 @@ class ReviewKPI(models.Model):
         area=dict(AREAS)
         labels=self.env['dmc.trade.kpi.result']._fields
         status_labels=dict(labels['status']._description_selection(self.env));basis_labels=dict(self.env['dmc.trade.kpi.definition']._fields['basis']._description_selection(self.env))
-        return super(ReviewKPI,self).create([{'review_id':review.id,'code':l.code,'name':l.name,'area':area[l.area],'basis':basis_labels.get(l.basis,l.basis),'status':status_labels.get(l.status,l.status),'value':l.value_display,'target':l.target_display,'variance':l.variance_display,'sample':l.sample_count,'detail':l.detail} for l in wizard.line_ids])
+        return super(ReviewKPI,self).create([{'review_id':review.id,'code':l.code,'name':l.name,'area':area[l.area],'basis':basis_labels.get(l.basis,l.basis),'status':status_labels.get(l.status,l.status),'value':l.value_display,'target':l.target_display,'variance':l.variance_display,'sample':l.sample_count,'detail':l.detail,'definition_id':l.definition_id.id,'numeric_valid':l.status in ('measured','verified'),'target_valid':l.target_set,'numeric_value':l.value if l.status in ('measured','verified') else 0,'numeric_target':l.target if l.target_set else 0,'numeric_variance':l.variance if l.target_set and l.status in ('measured','verified') else 0} for l in wizard.line_ids])
     def write(self,vals):raise AccessError('لقطة المؤشرات لا تُعدّل.')
     def unlink(self):raise AccessError('لقطة المراجعة محفوظة.')

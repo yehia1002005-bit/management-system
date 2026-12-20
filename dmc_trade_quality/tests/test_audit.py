@@ -36,7 +36,7 @@ class TestCorporateAudit(TransactionCase):
         a.write({'dmc_summary':'QA conclusion, limited scope'})
     def test_01_catalog_and_plan(self):
         self.assertEqual(self.env['dmc.audit.process'].search_count([]),26)
-        self.assertEqual(self.env['dmc.audit.control'].search_count([]),177)
+        self.assertEqual(self.env['dmc.audit.control'].search_count([]),182)
         self.assertEqual(len(self.audit.line_ids),6)
         self.assertEqual(self.audit.dmc_risk_score,20)
         self.assertEqual(self.audit.dmc_risk_level,'critical')
@@ -97,6 +97,7 @@ class TestCorporateAudit(TransactionCase):
         html,fmt=self.env['ir.actions.report']._render_qweb_html('dmc_trade_quality.report_corporate_audit',[a.id])
         self.assertEqual(fmt,'html')
         self.assertIn('تقرير التدقيق الداخلي',html.decode())
+        self.assertIn('dir="rtl"',html.decode())
         self.assertIn(a.reference,html.decode())
         self.assertIn('INV-01',html.decode())
         self.assertNotIn('مسودة / ليس تقريرًا معتمدًا',html.decode())
@@ -123,7 +124,7 @@ class TestCorporateAudit(TransactionCase):
         self.assertFalse(c.dmc_sector_manufacturing)
         with self.assertRaises(AccessError): self.program.dmc_charter_id.write({'mandate':'tampered'})
         with self.assertRaises(AccessError): self.program.dmc_risk_ids.write({'residual_impact':1})
-        self.assertEqual(len(self.env['dmc.audit.control'].search([('dmc_analysis_rule','!=',False)])),15)
+        self.assertEqual(len(self.env['dmc.audit.control'].search([('dmc_analysis_rule','!=',False)])),20)
 
     def test_08_source_analytics_and_read_only(self):
         a,today=self._finance_engagement()
@@ -222,3 +223,88 @@ class TestCorporateAudit(TransactionCase):
         new.with_user(self.reviewer).action_approve()
         self.assertEqual(old.state,'closed')
         self.assertEqual(new.state,'approved')
+
+    def test_12_risk_ranked_plan_repeat_safe(self):
+        from datetime import timedelta
+        p=self.program
+        # Existing inventory engagement remains intact; a second approved risk creates one additional draft.
+        process=self.env.ref('dmc_trade_quality.audit_process_gov')
+        old=p.dmc_risk_ids[0]
+        risk=self.env['dmc.audit.risk'].create({'name':'QA governance risk','company_id':p.company_id.id,'process_id':process.id,'risk_event':'QA','owner_id':self.auditee.id,'appetite':'QA','inherent_likelihood':5,'inherent_impact':5,'residual_likelihood':5,'residual_impact':5,'response':'accept','response_plan':'QA action','review_due':fields.Date.today()+timedelta(days=20)})
+        risk.with_user(self.reviewer).action_approve()
+        p.write({'dmc_risk_ids':[fields.Command.set((old|risk).ids)],'dmc_plan_auditor_ids':[fields.Command.set(self.auditor.ids)],'dmc_plan_reviewer_id':self.reviewer.id,'dmc_plan_days':3,'dmc_plan_risk_min':12})
+        p.action_dmc_propose_plan()
+        self.assertEqual(len(p.engagement_ids),2)
+        new=p.engagement_ids.filtered(lambda a:a.dmc_process_id==process)
+        self.assertEqual(new.dmc_risk_score,25)
+        self.assertTrue(new.line_ids)
+        self.assertEqual(new.dmc_stage,'plan')
+        p.action_dmc_propose_plan()
+        self.assertEqual(len(p.engagement_ids),2)
+
+    def test_13_followup_escalation_and_no_duplicates(self):
+        from datetime import timedelta
+        risk=self.env['dmc.audit.risk'].create({'name':'QA overdue risk','company_id':self.env.company.id,'process_id':self.process.id,'risk_event':'QA','owner_id':self.auditee.id,'appetite':'QA','inherent_likelihood':4,'inherent_impact':5,'residual_likelihood':4,'residual_impact':5,'response':'accept','response_plan':'QA action','review_due':fields.Date.today()-timedelta(days=35)})
+        risk.with_user(self.reviewer).action_approve()
+        m=self.env['dmc.audit.followup.signal'].with_user(self.reviewer)
+        m._refresh(self.env.company)
+        sig=m.search([('kind','=','risk'),('source_id','=',risk.id)])
+        self.assertEqual(len(sig),1)
+        self.assertEqual(sig.escalation,'critical')
+        self.assertEqual(sig.state,'open')
+        m._refresh(self.env.company)
+        self.assertEqual(m.search_count([('kind','=','risk'),('source_id','=',risk.id)]),1)
+        act=risk.with_user(self.reviewer).action_revision()
+        revised=self.env['dmc.audit.risk'].browse(act['res_id'])
+        revised.write({'review_due':fields.Date.today()+timedelta(days=30)})
+        revised.with_user(self.reviewer).action_approve()
+        m._refresh(self.env.company)
+        self.assertEqual(sig.state,'resolved')
+
+    def test_14_trend_uses_issued_complete_period_and_latest_snapshot(self):
+        import base64
+        today=fields.Date.context_today(self.env['mgmtsystem.review'])
+        last=today.replace(day=1)-timedelta(days=1)
+        first=last.replace(day=1)
+        c=self.env.company
+        chair=new_test_user(self.env,login='dmc_trend_chair',groups='base.group_user,mgmtsystem.group_mgmtsystem_manager',company_id=c.id)
+        rmodel=self.env['mgmtsystem.review']
+        records=rmodel.browse()
+        for index in range(2):
+            record=rmodel.create({'name':'QA trend '+str(index),'date':fields.Datetime.now(),'company_id':c.id,'dmc_managed':True,'dmc_period_from':first,'dmc_period_to':last,'dmc_reviewer_id':chair.id,'user_ids':[fields.Command.set([chair.id,self.env.uid])],'dmc_input_notes':'QA source','dmc_board_ref':'QA minutes','dmc_board_file':base64.b64encode(b'QA only'),'conclusion':'QA trend'})
+            record.action_dmc_snapshot()
+            record.line_ids.create({'name':'QA decision','review_id':record.id,'company_id':c.id,'decision':'QA decision no action','dmc_decision_kind':'no_action'})
+            record.action_dmc_submit();record.with_user(chair).button_close()
+            records|=record
+        wizard=self.env['dmc.grc.kpi.trend'].create({'company_id':c.id,'definition_id':self.env.ref('dmc_trade_quality.kpi_grc02').id,'date_from':first,'date_to':last,'period_type':'month'})
+        result=wizard._eligible()
+        self.assertEqual(len(result),1)
+        self.assertEqual(result.review_id,records[-1])
+        self.assertTrue(result.numeric_valid)
+        self.assertEqual(result.numeric_value,0)
+        self.assertEqual(wizard.action_graph()['domain'],[('id','in',result.ids)])
+
+    def test_15_arabic_report_pdf_real_renderer(self):
+        # A transactional Odoo test cannot safely fetch its own uncommitted
+        # report assets over HTTP. Render the actual QWeb HTML with the real
+        # local PDF engine, with no network assets, and enforce a timeout.
+        import shutil,subprocess,tempfile
+        from pathlib import Path
+        from lxml import html as lhtml
+        binary=shutil.which('wkhtmltopdf')
+        if not binary:self.skipTest('wkhtmltopdf is unavailable in this environment')
+        a=self._start();self._results(a);a.action_dmc_submit();a.with_user(self.reviewer).button_close()
+        content,fmt=self.env['ir.actions.report']._render_qweb_html('dmc_trade_quality.report_corporate_audit',[a.id])
+        self.assertEqual(fmt,'html')
+        tree=lhtml.fromstring(content)
+        for node in tree.xpath('//link|//script|//iframe|//img[not(starts-with(@src,"data:"))]|//base'):
+            if node.getparent() is not None:node.getparent().remove(node)
+        encoded=lhtml.tostring(tree,encoding='UTF-8',method='html')
+        with tempfile.TemporaryDirectory() as tmp:
+            src=Path(tmp)/'arabic_audit.html';dst=Path(tmp)/'arabic_audit.pdf'
+            src.write_bytes(encoded)
+            result=subprocess.run([binary,'--quiet','--encoding','UTF-8','--disable-local-file-access','--load-error-handling','ignore',str(src),str(dst)],capture_output=True,timeout=30)
+            self.assertEqual(result.returncode,0,result.stderr.decode(errors='replace')[-1000:])
+            pdf=dst.read_bytes()
+            self.assertTrue(pdf.startswith(b'%PDF'))
+            self.assertGreater(len(pdf),1000)

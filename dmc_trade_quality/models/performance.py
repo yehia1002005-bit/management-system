@@ -123,6 +123,20 @@ class KPIReview(models.TransientModel):
     date_to=fields.Date(required=True,default=fields.Date.context_today,string="إلى تاريخ")
     timezone=fields.Char(readonly=True,default=lambda s:s.env.user.tz or "Asia/Aden",string="المنطقة الزمنية")
     calculated_at=fields.Datetime(readonly=True,string="وقت الاحتساب")
+    area_filter=fields.Selection(AREAS,string="لوحة الإدارة / المجال")
+    measured_count=fields.Integer(compute="_compute_summary",string="مؤشرات قابلة للقياس")
+    blocked_count=fields.Integer(compute="_compute_summary",string="مصدر ناقص أو لا بيانات")
+    restricted_count=fields.Integer(compute="_compute_summary",string="غير مصرح")
+    met_count=fields.Integer(compute="_compute_summary",string="الأهداف المحققة")
+    missed_count=fields.Integer(compute="_compute_summary",string="دون الهدف")
+    @api.depends("line_ids.status","line_ids.target_status")
+    def _compute_summary(self):
+        for r in self:
+            r.measured_count=len(r.line_ids.filtered(lambda l:l.status in ("measured","verified")))
+            r.blocked_count=len(r.line_ids.filtered(lambda l:l.status in ("blocked","no_data")))
+            r.restricted_count=len(r.line_ids.filtered(lambda l:l.status=="restricted"))
+            r.met_count=len(r.line_ids.filtered(lambda l:l.target_status=="محقق"))
+            r.missed_count=len(r.line_ids.filtered(lambda l:l.target_status=="دون الهدف"))
     line_ids=fields.One2many("dmc.trade.kpi.result","review_id",readonly=True,string="نتائج الأداء")
     @api.constrains("company_id","date_from","date_to")
     def _check_period(self):
@@ -133,7 +147,7 @@ class KPIReview(models.TransientModel):
         self.ensure_one();self._check_period()
         targets={t.definition_id.id:t for t in self.env["dmc.trade.kpi.target"].search([("company_id","=",self.company_id.id),("date_from","=",self.date_from),("date_to","=",self.date_to),("state","=","approved")])}
         engine=MetricEngine(self);vals=[]
-        for d in self.env["dmc.trade.kpi.definition"].search([]):
+        for d in self.env["dmc.trade.kpi.definition"].search([("area","=",self.area_filter)] if self.area_filter else []):
             status="no_data";v=0.0;n=0;detail=d.limitation or ""
             if not self.env.user.has_group(GROUPS[d.area]):status="restricted";detail="صلاحية مدير التطبيق المصدر مطلوبة."
             elif d.basis=="blocked":status="blocked"

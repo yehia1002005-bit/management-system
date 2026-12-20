@@ -287,3 +287,108 @@ class TestTradeQuality(TransactionCase):
         self.assertEqual(close.match_state,'difference')
         self.assertEqual(close.approved_by,reviewer)
         with self.assertRaises(AccessError):close.unlink()
+
+    def test_16_native_count_accuracy_from_applied_inventory(self):
+        from odoo.tools.float_utils import float_compare
+        maker,reviewer=self._evidence_users()
+        qmodel=self.env['stock.quant'].with_context(inventory_mode=True)
+        location=self.wh.lot_stock_id
+        products=self.env['product.product'].create([
+            {'name':'QA count match','is_storable':True},{'name':'QA count mismatch','is_storable':True}])
+        for product in products:
+            qmodel._update_available_quantity(product,location,10)
+        for product,qty in zip(products,[10,8]):
+            q=qmodel.search([('product_id','=',product.id),('location_id','=',location.id)],limit=1)
+            q.inventory_quantity=qty
+            q.action_apply_inventory()
+        evidence=self.env['dmc.kpi.inventory.count'].search([('product_id','in',products.ids)])
+        self.assertEqual(len(evidence),2)
+        self.assertEqual(len(evidence.filtered('matched')),1)
+        self.assertEqual(set(evidence.mapped('counted')),{10,8})
+        with self.assertRaises(AccessError):evidence.write({'matched':True})
+        today=fields.Date.context_today(self.env['dmc.trade.kpi.evidence'])
+        source=self.env['dmc.trade.kpi.evidence'].with_user(maker).create(self._evidence_values(date_from=today,date_to=today,operational_native=True))
+        source.action_submit()
+        source.with_user(reviewer).action_approve()
+        self.assertEqual(source.result,50)
+        self.assertEqual(source.sample_count,2)
+        for product,qty in zip(products,[10,8]):
+            self.assertTrue(float_compare(qmodel._get_available_quantity(product,location),qty,precision_rounding=product.uom_id.rounding)==0)
+
+    def test_17_native_employee_turnover_dated_contracts(self):
+        from datetime import timedelta
+        company=self.env['res.company'].create({'name':'QA turnover company'})
+        today=fields.Date.context_today(self.env['hr.employee'])
+        start=today-timedelta(days=10)
+        end=today-timedelta(days=2)
+        base={'company_id':company.id,'contract_date_start':start-timedelta(days=30)}
+        employees=self.env['hr.employee'].with_company(company).create([dict(base,name='QA ongoing'),dict(base,name='QA departed',contract_date_end=end,departure_date=end)])
+        self.assertEqual(len(employees.mapped('version_id')),2)
+        groups='base.group_user,hr.group_hr_manager,mgmtsystem.group_mgmtsystem_user'
+        maker=new_test_user(self.env,login='dmc_turnover_maker',groups=groups,company_id=company.id,company_ids=[fields.Command.set(company.ids)])
+        reviewer=new_test_user(self.env,login='dmc_turnover_reviewer',groups=groups+',mgmtsystem.group_mgmtsystem_user_manager',company_id=company.id,company_ids=[fields.Command.set(company.ids)])
+        vals=self._evidence_values(code='HR05',company_id=company.id,date_from=start,date_to=today,operational_native=True)
+        source=self.env['dmc.trade.kpi.evidence'].with_user(maker).with_company(company).create(vals)
+        source.action_submit()
+        self.assertEqual(source.numerator,1)
+        self.assertEqual(source.denominator,1.5)
+        source.with_user(reviewer).action_approve()
+        self.assertAlmostEqual(source.result,100/1.5,places=5)
+
+    def test_18_supplier_perfect_orders_native_receipts_and_quality(self):
+        from datetime import timedelta
+        today=fields.Date.context_today(self.env['purchase.order'])
+        due=fields.Datetime.now()+timedelta(minutes=10)
+        product=self.env['product.product'].create({'name':'QA perfect order product','is_storable':True,'dmc_trade_material':'steel','purchase_ok':True})
+        vendor=self.env['res.partner'].create({'name':'QA perfect supplier'})
+        orders=self.env['purchase.order'].create([
+            {'partner_id':vendor.id,'company_id':self.env.company.id,'order_line':[fields.Command.create({'product_id':product.id,'name':'QA quantity 10','product_qty':10,'product_uom_id':product.uom_id.id,'price_unit':1,'date_planned':due})]},
+            {'partner_id':vendor.id,'company_id':self.env.company.id,'order_line':[fields.Command.create({'product_id':product.id,'name':'QA overdue quantity 10','product_qty':10,'product_uom_id':product.uom_id.id,'price_unit':1,'date_planned':due})]},
+        ])
+        orders.button_confirm()
+        p=orders[0].picking_ids[0]
+        p.move_ids.quantity=10;p.move_ids.picked=True
+        ml=p.move_line_ids[0]
+        ins=self.env['dmc.trade.quality.inspection'].with_user(self.inspector).create({'company_id':self.env.company.id,'partner_id':vendor.id,'purchase_id':orders[0].id,'picking_id':p.id,'move_line_id':ml.id,'product_id':product.id,'material':'steel','phase':'receipt','template_id':self.template.id,'packing_list_ref':'QA-PACK','certificate_ref':'QA-CERT'})
+        ins.action_load_template();ins.line_ids.write({'result':'pass'});ins.action_submit();ins.with_user(self.approver).action_accept()
+        p.with_context(skip_backorder=True,cancel_backorder=True).button_validate()
+        self.assertEqual(p.state,'done')
+        groups='base.group_user,purchase.group_purchase_manager,stock.group_stock_user,mgmtsystem.group_mgmtsystem_user'
+        maker=new_test_user(self.env,login='dmc_perfect_purchase_maker',groups=groups,company_id=self.env.company.id)
+        reviewer=new_test_user(self.env,login='dmc_perfect_purchase_reviewer',groups=groups+',mgmtsystem.group_mgmtsystem_user_manager',company_id=self.env.company.id)
+        source=self.env['dmc.trade.kpi.evidence'].with_user(maker).create(self._evidence_values(code='PUR06',date_from=today,date_to=today,operational_native=True))
+        source.action_submit();source.with_user(reviewer).action_approve()
+        self.assertEqual(source.result,50)
+        self.assertEqual(source.sample_count,2)
+
+    def test_19_absence_native_calendar_and_attendance(self):
+        from datetime import datetime,time,timedelta
+        c=self.env['res.company'].create({'name':'QA attendance company'})
+        day=fields.Date.today()-timedelta(days=1)
+        cal=self.env['resource.calendar'].with_company(c).create({'name':'QA fixed workday','company_id':c.id,'tz':'UTC','attendance_ids':[fields.Command.create({'name':'QA morning','dayofweek':str(day.weekday()),'hour_from':8,'hour_to':12,'day_period':'morning'}),fields.Command.create({'name':'QA afternoon','dayofweek':str(day.weekday()),'hour_from':13,'hour_to':17,'day_period':'afternoon'})]})
+        emp=self.env['hr.employee'].with_company(c).create({'name':'QA attendance employee','company_id':c.id,'contract_date_start':day-timedelta(days=30),'resource_calendar_id':cal.id})
+        self.env['hr.attendance'].with_company(c).create({'employee_id':emp.id,'check_in':datetime.combine(day,time(8)),'check_out':datetime.combine(day,time(12))})
+        groups='base.group_user,hr.group_hr_manager,hr_attendance.group_hr_attendance_manager,mgmtsystem.group_mgmtsystem_user'
+        maker=new_test_user(self.env,login='dmc_absence_maker',groups=groups,company_id=c.id,company_ids=[fields.Command.set(c.ids)])
+        reviewer=new_test_user(self.env,login='dmc_absence_reviewer',groups=groups+',mgmtsystem.group_mgmtsystem_user_manager',company_id=c.id,company_ids=[fields.Command.set(c.ids)])
+        source=self.env['dmc.trade.kpi.evidence'].with_user(maker).with_company(c).create(self._evidence_values(code='HR04',company_id=c.id,date_from=day,date_to=day,operational_native=True))
+        source.action_submit()
+        self.assertAlmostEqual(source.denominator,8,places=4)
+        self.assertAlmostEqual(source.numerator,4,places=4)
+        source.with_user(reviewer).action_approve()
+        self.assertAlmostEqual(source.result,50,places=4)
+
+    def test_20_warehouse_dashboard_native_source_and_area_filter(self):
+        ins=self._inspection();self._submit(ins);ins.with_user(self.approver).action_accept()
+        self.pick.with_context(skip_backorder=True,cancel_backorder=True).button_validate()
+        self.assertEqual(self.pick.state,'done')
+        today=fields.Date.context_today(self.env['dmc.warehouse.performance'])
+        board=self.env['dmc.warehouse.performance'].create({'company_id':self.env.company.id,'warehouse_id':self.wh.id,'date_from':today,'date_to':today})
+        board.action_calculate()
+        self.assertGreaterEqual(board.received,1)
+        self.assertIn(self.pick,self.env['stock.picking'].search(board.action_stock_source()['domain']))
+        review=self.env['dmc.trade.kpi.review'].create({'area_filter':'inventory'})
+        review.action_calculate()
+        self.assertTrue(review.line_ids)
+        self.assertEqual(set(review.line_ids.mapped('area')),{'inventory'})
+        self.assertEqual(review.measured_count+review.blocked_count+review.restricted_count,len(review.line_ids))

@@ -15,7 +15,7 @@ class FinancialClose(models.Model):
     _order='cutoff desc,id desc'
     name=fields.Char(required=True,string='مرجع المصادقة')
     company_id=fields.Many2one('res.company',required=True,default=lambda s:s.env.company,index=True,string='الشركة')
-    currency_id=fields.Many2one(related='company_id.currency_id')
+    currency_id=fields.Many2one(related='company_id.currency_id',string='عملة الشركة')
     category=fields.Selection(CATEGORIES,required=True,string='نوع المصادقة')
     cutoff=fields.Date(required=True,string='تاريخ الإقفال')
     account_id=fields.Many2one('account.account',required=True,ondelete='restrict',string='حساب الأستاذ')

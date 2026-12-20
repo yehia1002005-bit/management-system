@@ -1,0 +1,11 @@
+<odoo>
+  <record id="dmc_native_count_list" model="ir.ui.view"><field name="name">dmc.kpi.inventory.count.list</field><field name="model">dmc.kpi.inventory.count</field><field name="arch" type="xml"><list create="0" edit="0" delete="0" decoration-danger="not matched"><field name="applied_at"/><field name="company_id"/><field name="product_id"/><field name="location_id"/><field name="lot_reference"/><field name="package_reference"/><field name="unit_id"/><field name="expected"/><field name="counted"/><field name="matched"/><field name="applied_by"/><field name="source_quant" optional="hide"/></list></field></record>
+  <record id="dmc_native_count_action" model="ir.actions.act_window"><field name="name">أدلة الجرد المطبقة من المخزون</field><field name="res_model">dmc.kpi.inventory.count</field><field name="view_mode">list</field></record>
+  <menuitem id="menu_dmc_native_count" name="أدلة الجرد المطبقة من المخزون" action="dmc_native_count_action" parent="mgmtsystem.menu_mgmtsystem_main" sequence="19" groups="stock.group_stock_manager"/>
+  <record id="dmc_native_evidence_form" model="ir.ui.view"><field name="name">dmc.kpi.evidence.native.form</field><field name="model">dmc.trade.kpi.evidence</field><field name="inherit_id" ref="trade_kpi_evidence_form"/><field name="arch" type="xml">
+    <xpath expr="//field[@name='source_mode']" position="after"><field name="native_available" invisible="1"/><field name="operational_native" invisible="not native_available" readonly="state!='draft'"/><field name="operational_timezone" invisible="not operational_native"/></xpath>
+    <xpath expr="//field[@name='numerator']" position="attributes"><attribute name="readonly">state!='draft' or source_mode=='native' or operational_native</attribute></xpath>
+    <xpath expr="//field[@name='denominator']" position="attributes"><attribute name="readonly">state!='draft' or source_mode=='native' or operational_native</attribute></xpath>
+    <xpath expr="//field[@name='sample_count']" position="attributes"><attribute name="readonly">state!='draft' or source_mode=='native' or operational_native</attribute></xpath>
+  </field></record>
+</odoo>
