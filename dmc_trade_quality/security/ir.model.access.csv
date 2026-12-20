@@ -33,3 +33,8 @@ access_audit_analysis,Audit analysis result,model_dmc_audit_analysis,mgmtsystem.
 access_audit_analysis_line,Audit analysis line,model_dmc_audit_analysis_line,mgmtsystem.group_mgmtsystem_auditor,1,0,1,0
 access_grc_review_snapshot,Management review KPI snapshot,model_dmc_grc_review_kpi,mgmtsystem.group_mgmtsystem_manager,1,0,1,0
 access_financial_close_manager,Financial close accountant,model_dmc_audit_financial_close,account.group_account_manager,1,1,1,1
+access_dmc_native_count_manager,Native applied count evidence,model_dmc_kpi_inventory_count,stock.group_stock_manager,1,0,0,0
+access_dmc_followup_manager,Followup management,model_dmc_audit_followup_signal,mgmtsystem.group_mgmtsystem_user_manager,1,1,1,0
+access_dmc_followup_refresh,Followup refresh wizard,model_dmc_audit_followup_refresh,mgmtsystem.group_mgmtsystem_user_manager,1,1,1,1
+access_dmc_kpi_trend,Executive KPI trend,model_dmc_grc_kpi_trend,mgmtsystem.group_mgmtsystem_manager,1,1,1,1
+access_dmc_warehouse_performance,Warehouse performance dashboard,model_dmc_warehouse_performance,stock.group_stock_manager,1,1,1,1

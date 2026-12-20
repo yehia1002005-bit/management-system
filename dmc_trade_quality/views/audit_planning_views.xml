@@ -1,0 +1,6 @@
+<odoo>
+  <record id="dmc_program_planning_form" model="ir.ui.view"><field name="name">dmc.audit.program.auto.planning.form</field><field name="model">dmc.audit.program</field><field name="inherit_id" ref="dmc_audit_program_form"/><field name="arch" type="xml">
+    <xpath expr="//header" position="inside"><button name="action_dmc_propose_plan" type="object" string="اقتراح خطة من المخاطر المعتمدة" invisible="state!='draft'" groups="mgmtsystem.group_mgmtsystem_manager"/></xpath>
+    <xpath expr="//field[@name='engagements']/parent::group" position="before"><group string="التخطيط المبني على المخاطر"><field name="dmc_plan_auditor_ids" widget="many2many_tags" readonly="state!='draft'"/><field name="dmc_plan_reviewer_id" readonly="state!='draft'"/><field name="dmc_plan_days" readonly="state!='draft'"/><field name="dmc_plan_risk_min" readonly="state!='draft'"/><field name="dmc_plan_note"/></group></xpath>
+  </field></record>
+</odoo>

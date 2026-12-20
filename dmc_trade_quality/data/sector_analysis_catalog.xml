@@ -1,0 +1,83 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<odoo noupdate="1">
+  <record id="audit_control_sector_tfc_15" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_tfc"/>
+    <field name="code">TFC-09</field>
+    <field name="sequence">150</field>
+    <field name="name">إقفال الرحلات والربط المالي</field>
+    <field name="expectation">وجود تسوية وفاتورة أصلية مرحلة مرتبطة بالرحلة</field>
+    <field name="evidence">تحقق من الرحلة المغلقة ومصدر التسوية والفوترة، ولا تُرحّل أي تعديل</field>
+    <field name="reference">COSO / IIA 14.2</field>
+    <field name="dmc_assertion">completeness</field>
+    <field name="dmc_coso">activities</field>
+    <field name="dmc_risk_statement">إقفال الرحلات والربط المالي غير مكتمل</field>
+    <field name="dmc_control_design">وجود تسوية وفاتورة أصلية مرحلة مرتبطة بالرحلة</field>
+    <field name="dmc_frequency">monthly</field>
+    <field name="dmc_control_type">detective</field>
+    <field name="dmc_analysis_rule">trip_financial_integrity</field>
+  </record>
+  <record id="audit_control_sector_tfc_16" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_tfc"/>
+    <field name="code">TFC-10</field>
+    <field name="sequence">160</field>
+    <field name="name">مطابقة كميات النقل وإثبات التسليم</field>
+    <field name="expectation">كل تخصيص مغطى بإثباتات التسليم ولا تلف دون معالجة</field>
+    <field name="evidence">افحص كل رحلة مكتملة؛ راجع كمية تخصيص الشحنة وإثبات التسليم والإشارات</field>
+    <field name="reference">COSO / IIA 14.2</field>
+    <field name="dmc_assertion">accuracy</field>
+    <field name="dmc_coso">activities</field>
+    <field name="dmc_risk_statement">مطابقة كميات النقل وإثبات التسليم غير مكتمل</field>
+    <field name="dmc_control_design">كل تخصيص مغطى بإثباتات التسليم ولا تلف دون معالجة</field>
+    <field name="dmc_frequency">monthly</field>
+    <field name="dmc_control_type">detective</field>
+    <field name="dmc_analysis_rule">trip_delivery_integrity</field>
+  </record>
+  <record id="audit_control_sector_tfc_17" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_tfc"/>
+    <field name="code">TFC-11</field>
+    <field name="sequence">170</field>
+    <field name="name">اكتمال تنفيذ أرجل الشحن</field>
+    <field name="expectation">الشحنة المسلمة لها أوقات تنفيذ أصلية مترابطة</field>
+    <field name="evidence">راجع مواعيد البداية والنهاية لجميع الأرجل في المصدر اللوجستي الأصلي</field>
+    <field name="reference">COSO / IIA 14.2</field>
+    <field name="dmc_assertion">completeness</field>
+    <field name="dmc_coso">activities</field>
+    <field name="dmc_risk_statement">اكتمال تنفيذ أرجل الشحن غير مكتمل</field>
+    <field name="dmc_control_design">الشحنة المسلمة لها أوقات تنفيذ أصلية مترابطة</field>
+    <field name="dmc_frequency">monthly</field>
+    <field name="dmc_control_type">detective</field>
+    <field name="dmc_analysis_rule">shipment_execution_integrity</field>
+  </record>
+  <record id="audit_control_sector_wlt_15" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_wlt"/>
+    <field name="code">WLT-09</field>
+    <field name="sequence">150</field>
+    <field name="name">مصادقة تكلفة المعدات الفعلية</field>
+    <field name="expectation">التكلفة مستندة إلى قيد مصروف مرحل ولا يتجاوز تخصيصه 100%</field>
+    <field name="evidence">طابق التكاليف المعتمدة والمصدر المحاسبي الأصلي وحصة التخصيص</field>
+    <field name="reference">IAS 16 / COSO</field>
+    <field name="dmc_assertion">valuation</field>
+    <field name="dmc_coso">activities</field>
+    <field name="dmc_risk_statement">مصادقة تكلفة المعدات الفعلية غير مكتمل</field>
+    <field name="dmc_control_design">التكلفة مستندة إلى قيد مصروف مرحل ولا يتجاوز تخصيصه 100%</field>
+    <field name="dmc_frequency">monthly</field>
+    <field name="dmc_control_type">detective</field>
+    <field name="dmc_analysis_rule">equipment_cost_integrity</field>
+  </record>
+  <record id="audit_control_sector_wlt_16" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_wlt"/>
+    <field name="code">WLT-10</field>
+    <field name="sequence">160</field>
+    <field name="name">مطابقة تشغيل المعدات وإتاحتها</field>
+    <field name="expectation">لا تتجاوز ساعات الإنتاج الإتاحة اليومية المعتمدة</field>
+    <field name="evidence">قارن سجلات التشغيل المعتمدة مع سجل الإتاحات حسب المعدة واليوم</field>
+    <field name="reference">ISO 55001 / COSO</field>
+    <field name="dmc_assertion">accuracy</field>
+    <field name="dmc_coso">activities</field>
+    <field name="dmc_risk_statement">مطابقة تشغيل المعدات وإتاحتها غير مكتمل</field>
+    <field name="dmc_control_design">لا تتجاوز ساعات الإنتاج الإتاحة اليومية المعتمدة</field>
+    <field name="dmc_frequency">monthly</field>
+    <field name="dmc_control_type">detective</field>
+    <field name="dmc_analysis_rule">equipment_capacity_integrity</field>
+  </record>
+</odoo>

@@ -12,10 +12,10 @@
   <template id="report_corporate_audit">
     <t t-call="web.html_container">
       <t t-foreach="docs" t-as="o">
-        <t t-set="o" t-value="o.with_context(lang='ar_001')"/>
+        <t t-set="o" t-value="o.with_context(lang='ar_001' if o.env['res.lang'].search_count([('code','=','ar_001'),('active','=',True)]) else o.env.lang)"/>
         <t t-set="company" t-value="o.company_id"/>
         <t t-call="web.external_layout">
-          <div class="page" dir="rtl" style="direction:rtl;text-align:right;font-size:12px;color:#162d38;font-family:Arial,sans-serif">
+          <div class="page" dir="rtl" style="direction:rtl;text-align:right;font-size:12px;color:#162d38;font-family:DejaVu Sans,Arial,sans-serif">
             <h2 style="color:#163f52;border-bottom:2px solid #1d786e;padding-bottom:8px">تقرير التدقيق الداخلي</h2>
             <div t-if="o.dmc_stage != 'issued'" style="padding:8px;border:1px solid #a66a00;font-weight:bold;margin-bottom:10px">مسودة / ليس تقريرًا معتمدًا وفق منهجية التدقيق المؤسسي</div>
             <table class="table table-sm table-bordered" style="width:100%">

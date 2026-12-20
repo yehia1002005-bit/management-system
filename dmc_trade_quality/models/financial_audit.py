@@ -22,10 +22,15 @@ RULES=[
     ('manufacturing_output','أوامر إنتاج مكتملة دون كمية منتج'),
     ('asset_serial_duplicate','تكرار الرقم التسلسلي للمعدات'),
     ('bill_vs_receipt','الفواتير المرحلة تتجاوز الاستلام الفعلي'),
+    ('trip_financial_integrity','إقفال الرحلات مقابل المستندات المالية المرحلة'),
+    ('trip_delivery_integrity','مطابقة إثباتات التسليم مع تخصيص الشحنات'),
+    ('shipment_execution_integrity','مطابقة تنفيذ أرجل الشحنة المسلمة'),
+    ('equipment_cost_integrity','مطابقة تكاليف المعدات مع مصادر الأستاذ'),
+    ('equipment_capacity_integrity','مطابقة ساعات الإنتاج مع الإتاحة المعتمدة'),
 ]
 LIMIT=5000
 MAX_EXCEPTIONS=5000
-FINANCE_RULES={r[0] for r in RULES[:8]}|{'credit_note_origin'}
+FINANCE_RULES={r[0] for r in RULES[:8]}|{'credit_note_origin','trip_financial_integrity','equipment_cost_integrity'}
 SNAPSHOTS={'negative_stock','receivable_overdue','asset_serial_duplicate'}
 
 class AuditControl(models.Model):
@@ -130,8 +135,9 @@ class AnalysisLine(models.Model):
     def unlink(self):raise AccessError('إشارات التحليل محفوظة.')
     def action_open_source(self):
         self.ensure_one();self.check_access('read')
-        if self.record_model not in ('account.move','account.move.line','account.payment','account.bank.statement.line','purchase.order.line','sale.order.line','stock.quant','mrp.production','maintenance.equipment'):
+        if self.record_model not in ('account.move','account.move.line','account.payment','account.bank.statement.line','purchase.order.line','sale.order.line','stock.quant','mrp.production','maintenance.equipment','mg.transport.trip','mg.shipment','equipment.operation.cost','equipment.operation.log'):
             raise AccessError('نموذج المصدر غير مصرح.')
+        if self.record_model not in self.env:raise ValidationError('التطبيق المصدر غير مثبت حاليًا.')
         rec=self.env[self.record_model].browse(self.record_id).exists()
         if not rec:raise ValidationError('السجل غير متاح.')
         rec.check_access('read')
@@ -249,4 +255,47 @@ class ControlEngine:
             for r in rows:
                 if r.serial_no.strip():groups[r.serial_no.strip().casefold()].append(r)
             return 'maintenance.equipment','لقطة المعدات المسجلة بنظام الصيانة؛ لا تمثل سجل استثمارات أو تقييم ثروة.',len(rows),[self.item(r,'رقم تسلسلي لمعدة مكرر') for g in groups.values() if len(g)>1 for r in g]
+        if k in ('trip_financial_integrity','trip_delivery_integrity'):
+            states=['closed'] if k=='trip_financial_integrity' else ['delivered','closed']
+            rows=self.rows('mg.transport.trip',[('state','in',states)]+self.dt_dates('actual_end'),'mg_land_transport.group_transport_manager')
+            out=[]
+            for trip in rows:
+                if k=='trip_delivery_integrity':
+                    if not trip.load_ids or any(float_compare(sum(load.pod_ids.mapped('delivered_quantity')),load.quantity,precision_digits=6)!=0 or any(p.damaged_quantity>0 for p in load.pod_ids) for load in trip.load_ids):
+                        out.append(self.item(trip,'كمية تسليم غير مطابقة أو تلف موثق؛ راجع إثباتات التسليم والإجراءات.'))
+                else:
+                    move=trip.settlement_move_id
+                    linked=move and (move.mg_trip_id==trip or trip in move.line_ids.mg_trip_id)
+                    unmatched=not move or move.state!='posted' or not linked
+                    for order in trip.load_ids.order_line_id.order_id:
+                        inv=order.invoice_id
+                        if not inv or inv.state!='posted' or inv.move_type!='out_invoice' or inv.partner_id!=order.partner_id or not (inv.mg_trip_id==trip or trip in inv.line_ids.mg_trip_id or order.shipment_id and (inv.mg_shipment_id==order.shipment_id or order.shipment_id in inv.line_ids.mg_shipment_id)):
+                            unmatched=True
+                    if unmatched:out.append(self.item(trip,'رحلة مغلقة لا تتطابق مع مستندات التسوية والفوترة المرحلة الحالية.'))
+            return 'mg.transport.trip','الرحلات المكتملة ضمن الفترة؛ إثبات التسليم والتسوية الأصلية، الحالة وقت الفحص؛ لا ينشئ قيدًا.',len(rows),out
+        if k=='shipment_execution_integrity':
+            rows=self.rows('mg.shipment',[('state','=','delivered')]+self.dt_dates('delivered_at'),'mg_logistics_core.group_logistics_manager')
+            out=[self.item(r,'شحنة مسلمة دون أرجل تنفيذ فعلية مكتملة أو بتسلسل وقت غير صالح') for r in rows if not r.leg_ids or any(not l.actual_start or not l.actual_end or l.actual_end<l.actual_start for l in r.leg_ids)]
+            return 'mg.shipment','الشحنات المسلمة بالفترة، الحركات اللوجستية الأصلية؛ ليست بديلًا عن مطابقة الاستلام المخزني.',len(rows),out
+        if k=='equipment_cost_integrity':
+            rows=self.rows('equipment.operation.cost',[('state','=','approved'),('basis','=','actual')]+self.dates('date'),'equipment_operations_account.group_finance')
+            source_ids=rows.source_line_id.ids
+            amounts=self.env['equipment.operation.cost'].with_company(self.company)._read_group([('company_id','=',self.company.id),('state','=','approved'),('basis','=','actual'),('source_line_id','in',source_ids)],['source_line_id'],['allocation_ratio:sum'])
+            shares={src.id:value for src,value in amounts}
+            out=[]
+            for r in rows:
+                src=r.source_line_id
+                if not src or src.parent_state!='posted' or src.account_id.account_type not in ('expense','expense_depreciation','expense_direct_cost') or shares.get(src.id,0)>1.000001 or not self.company.currency_id.is_zero(r.actual_amount-src.balance*r.allocation_ratio):
+                    out.append(self.item(r,'تكلفة فعلية لا تتطابق مع المصدر المرحل أو تجاوزت حصة التخصيص.',r.actual_amount))
+            return 'equipment.operation.cost','تكاليف المعدات الفعلية المعتمدة للفترة؛ مجموع نسب التخصيص لكل مصدر مرحل في الشركة.',len(rows),out
+        if k=='equipment_capacity_integrity':
+            rows=self.rows('equipment.operation.log',[('state','=','approved')]+self.dates('date'),'equipment_operations_management.group_manager')
+            cap=self.model('equipment.operation.capacity')
+            grouped=rows.grouped(lambda r:(r.equipment_id.id,r.date))
+            out=[]
+            for (asset,day),logs in grouped.items():
+                available=cap.search([('company_id','=',self.company.id),('equipment_id','=',asset),('date','=',day),('state','=','approved')],limit=1)
+                if not available or sum(logs.mapped('productive_hours'))>available.available_hours+0.000001:
+                    out.extend(self.item(log,'غياب إتاحة معتمدة أو تجاوز ساعات الإنتاج الإتاحة اليومية؛ راجع سجل التشغيل.') for log in logs)
+            return 'equipment.operation.log','سجلات التشغيل المعتمدة للفترة مجمعة حسب المعدة واليوم؛ ساعات الإنتاج مقابل الإتاحة المعتمدة.',len(rows),out
         raise ValidationError('قاعدة تحليل غير معرفة.')

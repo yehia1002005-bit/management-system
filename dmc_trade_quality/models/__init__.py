@@ -14,3 +14,13 @@ from . import financial_audit
 from . import management_review
 
 from . import financial_close
+
+from . import native_kpi
+
+from . import audit_planning
+
+from . import followup
+
+from . import kpi_trend
+
+from . import warehouse_dashboard
