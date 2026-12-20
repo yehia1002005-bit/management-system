@@ -1,0 +1,38 @@
+<odoo>
+  <record id="trade_kpi_evidence_list" model="ir.ui.view">
+    <field name="name">dmc.trade.kpi.evidence.list</field><field name="model">dmc.trade.kpi.evidence</field>
+    <field name="arch" type="xml"><list decoration-success="state == 'approved'" decoration-danger="state == 'rejected'">
+      <field name="definition_id"/><field name="area"/><field name="company_id"/><field name="date_from"/><field name="date_to"/><field name="source_mode"/><field name="source_reference"/><field name="sample_count"/><field name="result"/><field name="state" string="الحالة" widget="badge"/><field name="approved_by" optional="show"/>
+    </list></field>
+  </record>
+  <record id="trade_kpi_evidence_form" model="ir.ui.view">
+    <field name="name">dmc.trade.kpi.evidence.form</field><field name="model">dmc.trade.kpi.evidence</field>
+    <field name="arch" type="xml"><form>
+      <header>
+        <button name="action_submit" type="object" string="تقديم للمراجعة" invisible="state != 'draft'" class="oe_highlight"/>
+        <button name="action_approve" type="object" string="اعتماد المصدر" invisible="state != 'review'" groups="mgmtsystem.group_mgmtsystem_user_manager" class="oe_highlight"/>
+        <button name="action_reject" type="object" string="رفض المصدر" invisible="state != 'review'" groups="mgmtsystem.group_mgmtsystem_user_manager"/>
+        <button name="action_reset_draft" type="object" string="إعادة للمسودة" invisible="state != 'rejected'"/>
+        <field name="state" widget="statusbar" statusbar_visible="draft,review,approved"/>
+      </header>
+      <sheet>
+        <div class="oe_title"><h1><field name="definition_id" domain="[('basis','=','verified')]" options="{'no_create':True}" readonly="state != 'draft'"/></h1></div>
+        <group><group><field name="company_id" readonly="state != 'draft'"/><field name="date_from" readonly="state != 'draft'"/><field name="date_to" readonly="state != 'draft'"/></group>
+        <group><field name="source_mode"/><field name="currency_id"/><field name="code" invisible="1"/><field name="area" invisible="1"/><field name="result" invisible="state != 'approved'"/></group></group>
+        <div class="alert alert-info" role="status">المصدر التشغيلي يعتمد على تقرير فعلي موثق. المصدر المالي يحسب من القيود المرحلة بعد تحديد الحسابات والسياسة. لا تُقبل نتائج تقديرية أو بيانات دون اعتماد مستقل.</div>
+        <group string="مكونات القياس">
+          <group><field name="numerator_label"/><field name="numerator" readonly="state != 'draft' or source_mode == 'native'"/><field name="denominator_label"/><field name="denominator" readonly="state != 'draft' or source_mode == 'native'"/><field name="sample_count" readonly="state != 'draft' or source_mode == 'native'"/></group>
+          <group groups="account.group_account_manager" invisible="source_mode != 'native'">
+            <field name="inventory_account_ids" widget="many2many_tags" domain="[('company_ids','in',[company_id]),('account_type','=','asset_current')]" readonly="state != 'draft'" invisible="code == 'COL05'"/>
+            <field name="receivable_account_ids" widget="many2many_tags" domain="[('company_ids','in',[company_id]),('account_type','=','asset_receivable')]" readonly="state != 'draft'" invisible="code != 'COL05'"/>
+            <field name="credit_term_ids" widget="many2many_tags" readonly="state != 'draft'" invisible="code != 'COL05'"/>
+          </group></group>
+        <group string="أدلة المصدر"><field name="source_reference" readonly="state != 'draft'"/><field name="policy_note" readonly="state != 'draft'"/><field name="evidence_file" filename="evidence_filename" readonly="state != 'draft'"/><field name="evidence_filename" invisible="1"/></group>
+        <group string="المراجعة"><field name="submitted_by"/><field name="submitted_at"/><field name="approved_by"/><field name="approved_at"/><field name="rejection_reason" readonly="state != 'review'"/></group>
+      </sheet><chatter/>
+    </form></field>
+  </record>
+  <record id="trade_kpi_evidence_search" model="ir.ui.view"><field name="name">dmc.trade.kpi.evidence.search</field><field name="model">dmc.trade.kpi.evidence</field><field name="arch" type="xml"><search><field name="definition_id"/><field name="company_id"/><field name="source_reference"/><filter name="pending" string="بانتظار الاعتماد" domain="[('state','=','review')]"/><filter name="approved" string="المعتمدة" domain="[('state','=','approved')]"/><group><filter name="by_area" string="المجال" context="{'group_by':'area'}"/><filter name="by_company" string="الشركة" context="{'group_by':'company_id'}"/></group></search></field></record>
+  <record id="trade_kpi_evidence_action" model="ir.actions.act_window"><field name="name">مصادر المؤشرات المتقدمة</field><field name="res_model">dmc.trade.kpi.evidence</field><field name="view_mode">list,form</field></record>
+  <menuitem id="menu_trade_kpi_evidence" parent="mgmtsystem.menu_mgmtsystem_main" name="مصادر المؤشرات المتقدمة" action="trade_kpi_evidence_action" groups="mgmtsystem.group_mgmtsystem_viewer" sequence="18"/>
+</odoo>

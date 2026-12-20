@@ -1,0 +1,363 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo noupdate="1">
+  <record id="sequence_trade_inspection" model="ir.sequence">
+    <field name="name">رقم فحص الجودة</field>
+    <field name="code">dmc.trade.quality.inspection</field>
+    <field name="prefix">QC/%(year)s/</field>
+    <field name="padding">5</field>
+    <field name="company_id" eval="False" />
+  </record>
+  <record id="origin_trade_inspection" model="mgmtsystem.nonconformity.origin">
+    <field name="name">فحص استيراد وتجارة الحديد والأخشاب</field>
+    <field name="ref_code">TRADE-QC</field>
+  </record>
+  <record id="template_supplier" model="dmc.trade.quality.template">
+    <field name="name">تأهيل المورد والمصنع</field>
+    <field name="material">both</field>
+    <field name="phase">supplier</field>
+  </record>
+  <record id="template_supplier_line_1" model="dmc.trade.quality.template.line">
+    <field name="template_id" ref="template_supplier" />
+    <field name="sequence">10</field>
+    <field name="name">التحقق من هوية المورد والمصنع وقدرته على التوريد</field>
+    <field name="mandatory" eval="True" />
+  </record>
+  <record id="template_supplier_line_2" model="dmc.trade.quality.template.line">
+    <field name="template_id" ref="template_supplier" />
+    <field name="sequence">20</field>
+    <field name="name">مراجعة المواصفات الفنية والعقد وشروط التسليم</field>
+    <field name="mandatory" eval="True" />
+  </record>
+  <record id="template_supplier_line_3" model="dmc.trade.quality.template.line">
+    <field name="template_id" ref="template_supplier" />
+    <field name="sequence">30</field>
+    <field name="name">السوابق المتعلقة بالتأخير وعدم المطابقة والشكاوى</field>
+    <field name="mandatory" eval="True" />
+  </record>
+  <record id="template_supplier_line_4" model="dmc.trade.quality.template.line">
+    <field name="template_id" ref="template_supplier" />
+    <field name="sequence">40</field>
+    <field name="name">التحقق من الشهادات المتفق عليها وفق نوع المنتج</field>
+    <field name="mandatory" eval="True" />
+  </record>
+  <record id="template_supplier_line_5" model="dmc.trade.quality.template.line">
+    <field name="template_id" ref="template_supplier" />
+    <field name="sequence">50</field>
+    <field name="name">ملاءمة التعبئة والتعريف والتتبع ومتطلبات النقل</field>
+    <field name="mandatory" eval="True" />
+  </record>
+  <record id="template_steel_preship" model="dmc.trade.quality.template">
+    <field name="name">فحص الحديد قبل الشحن</field>
+    <field name="material">steel</field>
+    <field name="phase">pre_shipping</field>
+  </record>
+  <record id="template_steel_preship_line_1" model="dmc.trade.quality.template.line">
+    <field name="template_id" ref="template_steel_preship" />
+    <field name="sequence">10</field>
+    <field name="name">مطابقة النوع والدرجة والمقاس للمواصفة والعقد</field>
+    <field name="mandatory" eval="True" />
+  </record>
+  <record id="template_steel_preship_line_2" model="dmc.trade.quality.template.line">
+    <field name="template_id" ref="template_steel_preship" />
+    <field name="sequence">20</field>
+    <field name="name">شهادة اختبار المصنع MTC وربط التشغيلة حسب العقد</field>
+    <field name="mandatory" eval="True" />
+  </record>
+  <record id="template_steel_preship_line_3" model="dmc.trade.quality.template.line">
+    <field name="template_id" ref="template_steel_preship" />
+    <field name="sequence">30</field>
+    <field name="name">مراجعة الوزن الصافي والقطع حسب قائمة التعبئة</field>
+    <field name="mandatory" eval="True" />
+  </record>
+  <record id="template_steel_preship_line_4" model="dmc.trade.quality.template.line">
+    <field name="template_id" ref="template_steel_preship" />
+    <field name="sequence">40</field>
+    <field name="name">سلامة الربط والتغليف ورقم البندل</field>
+    <field name="mandatory" eval="True" />
+  </record>
+  <record id="template_steel_preship_line_5" model="dmc.trade.quality.template.line">
+    <field name="template_id" ref="template_steel_preship" />
+    <field name="sequence">50</field>
+    <field name="name">مظاهر التلف أو التآكل وفق حدود القبول المتفق عليها</field>
+    <field name="mandatory" eval="True" />
+  </record>
+  <record id="template_timber_preship" model="dmc.trade.quality.template">
+    <field name="name">فحص الأخشاب قبل الشحن</field>
+    <field name="material">timber</field>
+    <field name="phase">pre_shipping</field>
+  </record>
+  <record id="template_timber_preship_line_1" model="dmc.trade.quality.template.line">
+    <field name="template_id" ref="template_timber_preship" />
+    <field name="sequence">10</field>
+    <field name="name">المطابقة للنوع والدرجة والأبعاد المتعاقد عليها</field>
+    <field name="mandatory" eval="True" />
+  </record>
+  <record id="template_timber_preship_line_2" model="dmc.trade.quality.template.line">
+    <field name="template_id" ref="template_timber_preship" />
+    <field name="sequence">20</field>
+    <field name="name">القطع والحجم الصافي والوزن بحسب أساس الشراء</field>
+    <field name="mandatory" eval="True" />
+  </record>
+  <record id="template_timber_preship_line_3" model="dmc.trade.quality.template.line">
+    <field name="template_id" ref="template_timber_preship" />
+    <field name="sequence">30</field>
+    <field name="name">الرطوبة عند اشتراطها في مواصفة الصنف والعقد</field>
+    <field name="mandatory" eval="False" />
+  </record>
+  <record id="template_timber_preship_line_4" model="dmc.trade.quality.template.line">
+    <field name="template_id" ref="template_timber_preship" />
+    <field name="sequence">40</field>
+    <field name="name">سلامة الخشب والتغليف وعدم وجود إصابة ظاهرية</field>
+    <field name="mandatory" eval="True" />
+  </record>
+  <record id="template_timber_preship_line_5" model="dmc.trade.quality.template.line">
+    <field name="template_id" ref="template_timber_preship" />
+    <field name="sequence">50</field>
+    <field name="name">شهادة الصحة النباتية أو المنشأ حسب المتطلبات المعتمدة</field>
+    <field name="mandatory" eval="False" />
+  </record>
+  <record id="template_port" model="dmc.trade.quality.template">
+    <field name="name">فحص الميناء والتفريغ</field>
+    <field name="material">both</field>
+    <field name="phase">port</field>
+  </record>
+  <record id="template_port_line_1" model="dmc.trade.quality.template.line">
+    <field name="template_id" ref="template_port" />
+    <field name="sequence">10</field>
+    <field name="name">مطابقة بوليصة الشحن وقائمة التعبئة المعتمدة</field>
+    <field name="mandatory" eval="True" />
+  </record>
+  <record id="template_port_line_2" model="dmc.trade.quality.template.line">
+    <field name="template_id" ref="template_port" />
+    <field name="sequence">20</field>
+    <field name="name">مطابقة أرقام البنادل والتشغيلات المتوقعة والفعلية</field>
+    <field name="mandatory" eval="True" />
+  </record>
+  <record id="template_port_line_3" model="dmc.trade.quality.template.line">
+    <field name="template_id" ref="template_port" />
+    <field name="sequence">30</field>
+    <field name="name">رصد النقص والزيادة والتلف وتوثيق الدليل</field>
+    <field name="mandatory" eval="True" />
+  </record>
+  <record id="template_port_line_4" model="dmc.trade.quality.template.line">
+    <field name="template_id" ref="template_port" />
+    <field name="sequence">40</field>
+    <field name="name">سلامة التفريغ والتخزين المؤقت وفق تعليمات السلامة</field>
+    <field name="mandatory" eval="True" />
+  </record>
+  <record id="template_port_line_5" model="dmc.trade.quality.template.line">
+    <field name="template_id" ref="template_port" />
+    <field name="sequence">50</field>
+    <field name="name">التحقق من وثائق الإفراج الجمركي المطلوبة</field>
+    <field name="mandatory" eval="True" />
+  </record>
+  <record id="template_transport" model="dmc.trade.quality.template">
+    <field name="name">فحص النقل وبوابة المستودع</field>
+    <field name="material">both</field>
+    <field name="phase">transport</field>
+  </record>
+  <record id="template_transport_line_1" model="dmc.trade.quality.template.line">
+    <field name="template_id" ref="template_transport" />
+    <field name="sequence">10</field>
+    <field name="name">مطابقة المركبة والسائق وبيان التحميل</field>
+    <field name="mandatory" eval="True" />
+  </record>
+  <record id="template_transport_line_2" model="dmc.trade.quality.template.line">
+    <field name="template_id" ref="template_transport" />
+    <field name="sequence">20</field>
+    <field name="name">التحقق من البنادل والعدد والوزن طبقًا للبيان</field>
+    <field name="mandatory" eval="True" />
+  </record>
+  <record id="template_transport_line_3" model="dmc.trade.quality.template.line">
+    <field name="template_id" ref="template_transport" />
+    <field name="sequence">30</field>
+    <field name="name">سلامة تثبيت الحمولة وحدود السعة</field>
+    <field name="mandatory" eval="True" />
+  </record>
+  <record id="template_transport_line_4" model="dmc.trade.quality.template.line">
+    <field name="template_id" ref="template_transport" />
+    <field name="sequence">40</field>
+    <field name="name">تسجيل التلف أو النقص والتحويل لساحة الفحص عند اللزوم</field>
+    <field name="mandatory" eval="True" />
+  </record>
+  <record id="template_steel_receipt" model="dmc.trade.quality.template">
+    <field name="name">استلام الحديد في المستودع</field>
+    <field name="material">steel</field>
+    <field name="phase">receipt</field>
+  </record>
+  <record id="template_steel_receipt_line_1" model="dmc.trade.quality.template.line">
+    <field name="template_id" ref="template_steel_receipt" />
+    <field name="sequence">10</field>
+    <field name="name">التحقق من رقم البندل والتشغيلة وشهادة الاختبار حسب العقد</field>
+    <field name="mandatory" eval="True" />
+  </record>
+  <record id="template_steel_receipt_line_2" model="dmc.trade.quality.template.line">
+    <field name="template_id" ref="template_steel_receipt" />
+    <field name="sequence">20</field>
+    <field name="name">مطابقة الدرجة والقطر أو السماكة والأبعاد</field>
+    <field name="mandatory" eval="True" />
+  </record>
+  <record id="template_steel_receipt_line_3" model="dmc.trade.quality.template.line">
+    <field name="template_id" ref="template_steel_receipt" />
+    <field name="sequence">30</field>
+    <field name="name">مطابقة العدد والوزن الصافي الفعلي بحدود القبول المعتمدة</field>
+    <field name="mandatory" eval="True" />
+  </record>
+  <record id="template_steel_receipt_line_4" model="dmc.trade.quality.template.line">
+    <field name="template_id" ref="template_steel_receipt" />
+    <field name="sequence">40</field>
+    <field name="name">التحقق من التآكل والتلف وسلامة ربط البندل</field>
+    <field name="mandatory" eval="True" />
+  </record>
+  <record id="template_steel_receipt_line_5" model="dmc.trade.quality.template.line">
+    <field name="template_id" ref="template_steel_receipt" />
+    <field name="sequence">50</field>
+    <field name="name">تحديد موقع التخزين أو العزل طبقًا لقرار الجودة</field>
+    <field name="mandatory" eval="True" />
+  </record>
+  <record id="template_timber_receipt" model="dmc.trade.quality.template">
+    <field name="name">استلام الأخشاب في المستودع</field>
+    <field name="material">timber</field>
+    <field name="phase">receipt</field>
+  </record>
+  <record id="template_timber_receipt_line_1" model="dmc.trade.quality.template.line">
+    <field name="template_id" ref="template_timber_receipt" />
+    <field name="sequence">10</field>
+    <field name="name">مطابقة النوع والدرجة والأبعاد لبند الشراء</field>
+    <field name="mandatory" eval="True" />
+  </record>
+  <record id="template_timber_receipt_line_2" model="dmc.trade.quality.template.line">
+    <field name="template_id" ref="template_timber_receipt" />
+    <field name="sequence">20</field>
+    <field name="name">مطابقة رقم البندل والقطع والحجم أو الوزن الفعلي</field>
+    <field name="mandatory" eval="True" />
+  </record>
+  <record id="template_timber_receipt_line_3" model="dmc.trade.quality.template.line">
+    <field name="template_id" ref="template_timber_receipt" />
+    <field name="sequence">30</field>
+    <field name="name">الرطوبة بحسب شروط مواصفة الصنف المتفق عليها</field>
+    <field name="mandatory" eval="False" />
+  </record>
+  <record id="template_timber_receipt_line_4" model="dmc.trade.quality.template.line">
+    <field name="template_id" ref="template_timber_receipt" />
+    <field name="sequence">40</field>
+    <field name="name">التأكد من عدم وجود عيوب أو رطوبة أو تلف غير مقبول</field>
+    <field name="mandatory" eval="True" />
+  </record>
+  <record id="template_timber_receipt_line_5" model="dmc.trade.quality.template.line">
+    <field name="template_id" ref="template_timber_receipt" />
+    <field name="sequence">50</field>
+    <field name="name">تحديد موقع التخزين أو العزل طبقًا لقرار الجودة</field>
+    <field name="mandatory" eval="True" />
+  </record>
+  <record id="template_receipt_common" model="dmc.trade.quality.template">
+    <field name="name">فحص الاستلام العام</field>
+    <field name="material">both</field>
+    <field name="phase">receipt</field>
+  </record>
+  <record id="template_receipt_common_line_1" model="dmc.trade.quality.template.line">
+    <field name="template_id" ref="template_receipt_common" />
+    <field name="sequence">10</field>
+    <field name="name">مطابقة تعريف الصنف والبندل وسطر الاستلام</field>
+    <field name="mandatory" eval="True" />
+  </record>
+  <record id="template_receipt_common_line_2" model="dmc.trade.quality.template.line">
+    <field name="template_id" ref="template_receipt_common" />
+    <field name="sequence">20</field>
+    <field name="name">مطابقة الكميات والقياسات الفعلية مع الوثائق وحدود القبول</field>
+    <field name="mandatory" eval="True" />
+  </record>
+  <record id="template_receipt_common_line_3" model="dmc.trade.quality.template.line">
+    <field name="template_id" ref="template_receipt_common" />
+    <field name="sequence">30</field>
+    <field name="name">مطابقة الجودة للمواصفات الفنية المعتمدة</field>
+    <field name="mandatory" eval="True" />
+  </record>
+  <record id="template_receipt_common_line_4" model="dmc.trade.quality.template.line">
+    <field name="template_id" ref="template_receipt_common" />
+    <field name="sequence">40</field>
+    <field name="name">معاينة الحالة والتغليف وتوثيق أي اختلاف</field>
+    <field name="mandatory" eval="True" />
+  </record>
+  <record id="template_storage" model="dmc.trade.quality.template">
+    <field name="name">مراجعة التخزين والجرد</field>
+    <field name="material">both</field>
+    <field name="phase">storage</field>
+  </record>
+  <record id="template_storage_line_1" model="dmc.trade.quality.template.line">
+    <field name="template_id" ref="template_storage" />
+    <field name="sequence">10</field>
+    <field name="name">مطابقة موقع البندل ورقمه وكمية سطر المخزون</field>
+    <field name="mandatory" eval="True" />
+  </record>
+  <record id="template_storage_line_2" model="dmc.trade.quality.template.line">
+    <field name="template_id" ref="template_storage" />
+    <field name="sequence">20</field>
+    <field name="name">سلامة الرص والفصل بين الأصناف والعبوات</field>
+    <field name="mandatory" eval="True" />
+  </record>
+  <record id="template_storage_line_3" model="dmc.trade.quality.template.line">
+    <field name="template_id" ref="template_storage" />
+    <field name="sequence">30</field>
+    <field name="name">الوقاية من الرطوبة والتآكل والحريق والمناولة غير الآمنة</field>
+    <field name="mandatory" eval="True" />
+  </record>
+  <record id="template_storage_line_4" model="dmc.trade.quality.template.line">
+    <field name="template_id" ref="template_storage" />
+    <field name="sequence">40</field>
+    <field name="name">مطابقة المعزول والتالف والمقبول مع سجلات أودو</field>
+    <field name="mandatory" eval="True" />
+  </record>
+  <record id="template_outbound" model="dmc.trade.quality.template">
+    <field name="name">فحص الصرف والتحميل للعميل</field>
+    <field name="material">both</field>
+    <field name="phase">outbound</field>
+  </record>
+  <record id="template_outbound_line_1" model="dmc.trade.quality.template.line">
+    <field name="template_id" ref="template_outbound" />
+    <field name="sequence">10</field>
+    <field name="name">مطابقة أمر البيع والتخصيص والصنف والمواصفة</field>
+    <field name="mandatory" eval="True" />
+  </record>
+  <record id="template_outbound_line_2" model="dmc.trade.quality.template.line">
+    <field name="template_id" ref="template_outbound" />
+    <field name="sequence">20</field>
+    <field name="name">مطابقة البنادل والقطع والوزن أو الحجم الفعلي</field>
+    <field name="mandatory" eval="True" />
+  </record>
+  <record id="template_outbound_line_3" model="dmc.trade.quality.template.line">
+    <field name="template_id" ref="template_outbound" />
+    <field name="sequence">30</field>
+    <field name="name">سلامة التغليف والتحميل والمركبة</field>
+    <field name="mandatory" eval="True" />
+  </record>
+  <record id="template_outbound_line_4" model="dmc.trade.quality.template.line">
+    <field name="template_id" ref="template_outbound" />
+    <field name="sequence">40</field>
+    <field name="name">توثيق إقرار الفحص والإذن بالتسليم</field>
+    <field name="mandatory" eval="True" />
+  </record>
+  <record id="template_customer" model="dmc.trade.quality.template">
+    <field name="name">فحص التسليم وشكاوى العملاء</field>
+    <field name="material">both</field>
+    <field name="phase">customer</field>
+  </record>
+  <record id="template_customer_line_1" model="dmc.trade.quality.template.line">
+    <field name="template_id" ref="template_customer" />
+    <field name="sequence">10</field>
+    <field name="name">مطابقة إثبات التسليم مع أمر البيع والكمية المستلمة</field>
+    <field name="mandatory" eval="True" />
+  </record>
+  <record id="template_customer_line_2" model="dmc.trade.quality.template.line">
+    <field name="template_id" ref="template_customer" />
+    <field name="sequence">20</field>
+    <field name="name">تسجيل الاختلافات والشكاوى والأدلة</field>
+    <field name="mandatory" eval="True" />
+  </record>
+  <record id="template_customer_line_3" model="dmc.trade.quality.template.line">
+    <field name="template_id" ref="template_customer" />
+    <field name="sequence">30</field>
+    <field name="name">تحديد المسؤول والإجراء التصحيحي والتحقق من الفعالية</field>
+    <field name="mandatory" eval="True" />
+  </record>
+</odoo>

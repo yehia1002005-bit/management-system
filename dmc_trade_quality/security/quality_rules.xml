@@ -1,0 +1,15 @@
+<odoo noupdate="1">
+  <record id="trade_inspection_company_rule" model="ir.rule">
+    <field name="name">فحوصات الجودة حسب الشركة</field><field name="model_id" ref="model_dmc_trade_quality_inspection"/><field name="domain_force">[('company_id','in',company_ids)]</field><field name="global" eval="True"/>
+  </record>
+  <record id="trade_line_company_rule" model="ir.rule">
+    <field name="name">بنود فحص الجودة حسب الشركة</field><field name="model_id" ref="model_dmc_trade_quality_line"/><field name="domain_force">[('company_id','in',company_ids)]</field><field name="global" eval="True"/>
+  </record>
+  <record id="trade_template_company_rule" model="ir.rule">
+    <field name="name">قوالب الفحص الخاصة والمشتركة</field><field name="model_id" ref="model_dmc_trade_quality_template"/><field name="domain_force">['|',('company_id','=',False),('company_id','in',company_ids)]</field><field name="global" eval="True"/>
+  </record>
+  <record id="trade_template_line_company_rule" model="ir.rule">
+    <field name="name">بنود قوالب الفحص الخاصة والمشتركة</field><field name="model_id" ref="model_dmc_trade_quality_template_line"/><field name="domain_force">['|',('company_id','=',False),('company_id','in',company_ids)]</field><field name="global" eval="True"/>
+  </record>
+  <record id="trade_kpi_target_company_rule" model="ir.rule"><field name="name">أهداف الأداء حسب الشركة</field><field name="model_id" ref="model_dmc_trade_kpi_target"/><field name="domain_force">[('company_id','in',company_ids)]</field><field name="global" eval="True"/></record>
+</odoo>
