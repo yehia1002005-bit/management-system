@@ -56,6 +56,21 @@ class TestTradeQuality(TransactionCase):
         self.assertEqual(ins.acceptance_score,100.0)
         with self.assertRaises(AccessError):ins.write({"actual_pieces":20})
 
+    def test_inspection_line_effective_parent_protection(self):
+        ins=self._inspection()
+        lines=self.env['dmc.trade.quality.line'].with_user(self.inspector)
+        extra=lines.with_context(default_inspection_id=ins.id).create({'name':'QA extra draft check','mandatory':False})
+        self.assertEqual(extra.inspection_id,ins)
+        extra.unlink()
+        self._submit(ins)
+        old=ins.line_ids
+        with self.assertRaises(AccessError):lines.with_context(default_inspection_id=ins.id).create({'name':'QA hidden injection'})
+        with self.assertRaises(AccessError):lines.create({'name':'QA explicit injection','inspection_id':ins.id})
+        ins.with_user(self.approver).action_accept()
+        with self.assertRaises(AccessError):lines.with_context(default_inspection_id=ins.id).create({'name':'QA approved injection'})
+        self.assertEqual(ins.line_ids,old)
+        with self.assertRaises(AccessError):self.env['dmc.trade.quality.inspection'].with_user(self.inspector).with_context(default_state='accepted').create({'partner_id':self.partner.id,'phase':'receipt','material':'steel'})
+
     def test_03_reject_creates_nonconformity(self):
         ins=self._inspection()
         self._submit(ins,True)
@@ -95,11 +110,11 @@ class TestTradeQuality(TransactionCase):
 
     def test_07_kpi_catalog_and_no_fictitious_results(self):
         catalog=self.env["dmc.trade.kpi.definition"].search([])
-        self.assertEqual(len(catalog),64)
+        self.assertEqual(len(catalog),72)
         self.assertEqual(len(catalog.filtered(lambda x:x.basis=="verified")),14)
         review=self.env["dmc.trade.kpi.review"].with_user(self.inspector).create({})
         review.action_calculate()
-        self.assertEqual(len(review.line_ids),64)
+        self.assertEqual(len(review.line_ids),72)
         fin=review.line_ids.filtered(lambda l:l.area=="finance")
         self.assertTrue(fin and all(l.status=="restricted" for l in fin))
         self.assertTrue(all(l.value_display=="—" for l in fin))
@@ -293,26 +308,53 @@ class TestTradeQuality(TransactionCase):
         maker,reviewer=self._evidence_users()
         qmodel=self.env['stock.quant'].with_context(inventory_mode=True)
         location=self.wh.lot_stock_id
+        uom=self.env.ref('uom.product_uom_kgm')
         products=self.env['product.product'].create([
-            {'name':'QA count match','is_storable':True},{'name':'QA count mismatch','is_storable':True}])
+            {'name':name,'is_storable':True,'uom_id':uom.id}
+            for name in ('QA count match','QA count shortage','QA count pending')])
         for product in products:
-            qmodel._update_available_quantity(product,location,10)
-        for product,qty in zip(products,[10,8]):
-            q=qmodel.search([('product_id','=',product.id),('location_id','=',location.id)],limit=1)
+            qmodel._update_available_quantity(product,location,10000)
+        quants=[qmodel.search([('product_id','=',product.id),('location_id','=',location.id)],limit=1) for product in products]
+        for q,qty in zip(quants[:2],[10000,9800]):
             q.inventory_quantity=qty
             q.action_apply_inventory()
-        evidence=self.env['dmc.kpi.inventory.count'].search([('product_id','in',products.ids)])
-        self.assertEqual(len(evidence),2)
-        self.assertEqual(len(evidence.filtered('matched')),1)
-        self.assertEqual(set(evidence.mapped('counted')),{10,8})
+        # A third item is pending; it has not been applied, so it contributes no evidence.
+        quants[2].inventory_quantity=10000
+        evidence_model=self.env['dmc.kpi.inventory.count']
+        domain=[('product_id','in',products.ids)]
+        first=evidence_model.search(domain)
+        self.assertEqual(len(first),2)
+        self.assertEqual(len(first.filtered('matched')),1)
+        self.assertEqual(set(first.mapped('counted')),{10000,9800})
+        # Matching a recount after a shortage correction creates a new event, not a new first pass.
+        quants[1].inventory_quantity=9800
+        quants[1].action_apply_inventory()
+        evidence=evidence_model.search(domain)
+        self.assertEqual(len(evidence),3)
+        self.assertEqual(len(evidence.filtered('matched')),2)
+        self.assertEqual(len(first.filtered('matched')),1)
+        self.assertNotIn(products[2],evidence.product_id)
         with self.assertRaises(AccessError):evidence.write({'matched':True})
         today=fields.Date.context_today(self.env['dmc.trade.kpi.evidence'])
         source=self.env['dmc.trade.kpi.evidence'].with_user(maker).create(self._evidence_values(date_from=today,date_to=today,operational_native=True))
         source.action_submit()
         source.with_user(reviewer).action_approve()
-        self.assertEqual(source.result,50)
-        self.assertEqual(source.sample_count,2)
-        for product,qty in zip(products,[10,8]):
+        self.assertAlmostEqual(source.result,200/3,places=5)
+        self.assertEqual(source.sample_count,3)
+        self.assertEqual((source.numerator,source.denominator),(2,3))
+        self.assertIn('إعادة الجرد',source.denominator_label)
+        board=self.env['dmc.warehouse.performance'].create({'company_id':self.env.company.id,'warehouse_id':self.wh.id,'date_from':today,'date_to':today})
+        board.action_calculate()
+        self.assertEqual((board.count_matched,board.count_rows),(2,3))
+        self.assertEqual(board.count_accuracy,'66.67%')
+        self.assertEqual(evidence_model.search(board.action_count_source()['domain']),evidence)
+        review=self.env['dmc.trade.kpi.review'].with_user(maker).create({'area_filter':'inventory','date_from':today,'date_to':today})
+        review.action_calculate()
+        row=review.line_ids.filtered(lambda r:r.code=='INV04')
+        self.assertIn('مطابقة بنود الجرد المطبقة',row.detail)
+        self.assertIn('2/3',row.detail)
+        # The original ledger quantities reflect the shortage once; a matched recount changes no stock.
+        for product,qty in zip(products,[10000,9800,10000]):
             self.assertTrue(float_compare(qmodel._get_available_quantity(product,location),qty,precision_rounding=product.uom_id.rounding)==0)
 
     def test_17_native_employee_turnover_dated_contracts(self):

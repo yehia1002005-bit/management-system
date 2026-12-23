@@ -4,8 +4,8 @@ from odoo import api,fields,models
 from odoo.exceptions import AccessError,ValidationError
 from .audit import lock,MANAGER
 
-KINDS=[('risk','مراجعة خطر'),('audit','مهمة تدقيق'),('finding','معالجة ملاحظة'),('decision','قرار مراجعة الإدارة'),('close','فرق مصادقة مالية')]
-SOURCES=dict(risk='dmc.audit.risk',audit='mgmtsystem.audit',finding='mgmtsystem.nonconformity',decision='mgmtsystem.action',close='dmc.audit.financial.close')
+KINDS=[('risk','مراجعة خطر'),('audit','مهمة تدقيق'),('finding','معالجة ملاحظة'),('decision','قرار مراجعة الإدارة'),('close','فرق مصادقة مالية'),('collection','متابعة تحصيل'),('promise','وعد سداد يستوجب المراجعة')]
+SOURCES=dict(risk='dmc.audit.risk',audit='mgmtsystem.audit',finding='mgmtsystem.nonconformity',decision='mgmtsystem.action',close='dmc.audit.financial.close',collection='dmc.collection.case',promise='dmc.collection.case')
 
 class CompanyFollowup(models.Model):
     _inherit='res.company'
@@ -70,6 +70,9 @@ class FollowupSignal(models.Model):
         if self.env.user.has_group('account.group_account_manager'):
             items+=result('close',get('dmc.audit.financial.close',[('state','=','approved'),('match_state','=','difference'),('action_due','<',today)]),lambda r:r.action_due,lambda r:r.action_owner_id,lambda r:r.approved_by)
             checked.add('close')
+            items+=result('collection',get('dmc.collection.case',[('state','!=','closed'),('next_followup','<',today)]),lambda r:r.next_followup,lambda r:r.assigned_id,lambda r:False)
+            items+=result('promise',get('dmc.collection.case',[('state','!=','closed'),('promise_date','<',today),('promise_amount','>',0)]),lambda r:r.promise_date,lambda r:r.assigned_id,lambda r:False)
+            checked.update({'collection','promise'})
         existing=m.search(dom+[('kind','in',list(checked))])
         index={(r.kind,r.source_id):r for r in existing}
         seen=set()

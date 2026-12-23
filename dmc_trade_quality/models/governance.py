@@ -2,7 +2,7 @@
 # License AGPL-3.0 or later.
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, ValidationError
-from .audit import lock, MANAGER, AUDITOR
+from .audit import lock, MANAGER, AUDITOR, guard_initial_defaults
 from .sector import SECTORS
 
 ASSERTIONS=[('occurrence','الحدوث والوجود'),('completeness','الاكتمال'),('accuracy','الدقة والقياس'),('cutoff','الفصل الزمني'),('valuation','التقييم والتخصيص'),('rights','الحقوق والالتزامات'),('presentation','العرض والإفصاح'),('authorization','التفويض والامتثال')]
@@ -43,6 +43,7 @@ class Charter(models.Model):
     _uniq=models.Constraint('UNIQUE(company_id,version)','إصدار الميثاق موجود للشركة.')
     @api.model_create_multi
     def create(self,vals):
+        guard_initial_defaults(self,vals,{"state":"draft","prepared_by":self.env.uid,"approver_id":False,"approved_at":False})
         if any(v.get('state','draft')!='draft' or v.get('approver_id') or v.get('approved_at') or v.get('prepared_by',self.env.uid)!=self.env.uid for v in vals):
             raise AccessError('لا تسجل ميثاقًا معتمدًا مباشرة.')
         return super().create(vals)
@@ -107,18 +108,19 @@ class CorporateRisk(models.Model):
                 raise ValidationError('الشركة أو قطاع العملية غير مفعّل.')
     @api.model_create_multi
     def create(self,vals):
-        if any(v.get('state','draft')!='draft' or v.get('approved_by') or v.get('approved_at') or v.get('supersedes_id') for v in vals):
+        guard_initial_defaults(self,vals,{"state":"draft","approved_by":False,"approved_at":False,"supersedes_id":False,"create_uid":False,"create_date":False})
+        if any(v.get('state','draft')!='draft' or v.get('approved_by') or v.get('approved_at') or v.get('supersedes_id') or 'create_uid' in v or 'create_date' in v for v in vals):
             raise AccessError('لا تُنشأ مخاطر معتمدة مباشرة.')
         return super().create(vals)
     def write(self,vals):
         self.check_access('write');lock(self)
-        if {'state','approved_by','approved_at','supersedes_id'}.intersection(vals) or any(r.state!='draft' for r in self):
+        if {'state','approved_by','approved_at','supersedes_id','create_uid','create_date'}.intersection(vals) or any(r.state!='draft' for r in self):
             raise AccessError('التقييم المعتمد محمي؛ استخدم إجراءات المراجعة.')
         return super().write(vals)
     def action_approve(self):
         self.ensure_one();self.check_access('write');lock(self)
-        if self.state!='draft' or self.owner_id==self.env.user or not self.env.user.has_group(MANAGER):
-            raise AccessError('يتطلب تقييم الخطر اعتمادًا مستقلًا عن مالك الخطر.')
+        if self.state!='draft' or self.owner_id==self.env.user or self.create_uid==self.env.user or not self.env.user.has_group(MANAGER):
+            raise AccessError('يتطلب تقييم الخطر اعتمادًا مستقلًا عن المعدّ المسجل ومالك الخطر.')
         if self.response=='reduce' and not self.control_ids:
             raise ValidationError('تخفيض الخطر يتطلب رقابة محددة ومالكًا وأدلة.')
         if self.residual_score<self.inherent_score and not self.control_ids:
@@ -168,7 +170,9 @@ class RiskControl(models.Model):
                     raise ValidationError('لا تصنّف الرقابة فعالة مع اختبار غير مطابق.')
     @api.model_create_multi
     def create(self,vals):
-        risks=self.env['dmc.audit.risk'].browse([x['risk_id'] for x in vals if x.get('risk_id')]); risks.check_access('write');lock(risks)
+        defaults=self.default_get(['risk_id'])
+        vals=[dict(defaults,**v) for v in vals]
+        risks=self.env['dmc.audit.risk'].browse(sorted({x['risk_id'] for x in vals if x.get('risk_id')})); risks.check_access('write');lock(risks);risks.check_access('write')
         if any(r.state!='draft' for r in risks):raise AccessError('مصفوفة الخطر المعتمد محمية.')
         return super().create(vals)
     def write(self,vals):

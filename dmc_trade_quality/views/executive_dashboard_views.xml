@@ -1,0 +1,98 @@
+<odoo>
+ <record id="dmc_executive_dashboard_premium" model="ir.ui.view">
+  <field name="name">dmc.trade.kpi.review.premium</field><field name="model">dmc.trade.kpi.review</field><field name="inherit_id" ref="trade_kpi_review_form"/>
+  <field name="arch" type="xml">
+   <xpath expr="//header" position="inside"><button name="action_open_trend" type="object" string="اتجاهات ومقارنات الفترات" groups="mgmtsystem.group_mgmtsystem_manager"/></xpath>
+   <xpath expr="//sheet" position="replace">
+    <sheet>
+      <div class="dmc_exec_hub">
+        <div class="dmc_exec_hero">
+          <div class="dmc_exec_kicker"><i class="fa fa-shield" aria-hidden="true"/> الحوكمة والرقابة والأداء المؤسسي</div>
+          <h1><field name="dashboard_title" nolabel="1" readonly="1"/></h1>
+          <p>قرارات مبنية على مؤشرات موثقة، ونتائج قابلة للتتبع من المعاملات الأصلية.</p>
+        </div>
+        <group><group string="نطاق القياس"><field name="company_id"/><field name="area_filter"/><field name="date_from"/><field name="date_to"/></group><group string="مصدر التحقق"><field name="currency_id"/><field name="timezone"/><field name="calculated_at"/></group></group>
+        <div class="dmc_exec_intro" invisible="calculated_at"><i class="fa fa-info-circle" aria-hidden="true"/> اختر الإدارة والفترة ثم اضغط احتساب مؤشرات الأداء. لا تعرض اللوحة قيمًا نموذجية أو افتراضية.</div>
+        <div invisible="not calculated_at">
+          <div class="dmc_exec_section_heading"><span>01</span><h3>ملخص أداء الإدارة</h3></div>
+          <div class="dmc_exec_grid">
+            <div class="dmc_exec_stat dmc_stat_neutral"><i class="fa fa-th-large" aria-hidden="true"/><span>إجمالي المؤشرات</span><field name="dashboard_total" nolabel="1"/></div>
+            <div class="dmc_exec_stat dmc_stat_good"><i class="fa fa-check-circle" aria-hidden="true"/><span>لها سجلات فعلية</span><field name="dashboard_populated" nolabel="1"/></div>
+            <div class="dmc_exec_stat dmc_stat_warn"><i class="fa fa-folder-open-o" aria-hidden="true"/><span>مصدر قابل للاحتساب دون سجلات</span><field name="dashboard_zero_sample" nolabel="1"/></div><div class="dmc_exec_stat dmc_stat_warn"><i class="fa fa-database" aria-hidden="true"/><span>بيانات غير مكتملة</span><field name="blocked_count" nolabel="1"/></div>
+            <div class="dmc_exec_stat dmc_stat_neutral"><i class="fa fa-lock" aria-hidden="true"/><span>مصدر غير مصرح</span><field name="restricted_count" nolabel="1"/></div>
+            <div class="dmc_exec_stat dmc_stat_good"><i class="fa fa-bullseye" aria-hidden="true"/><span>أهداف محققة</span><field name="met_count" nolabel="1"/></div>
+            <div class="dmc_exec_stat dmc_stat_danger"><i class="fa fa-exclamation-circle" aria-hidden="true"/><span>دون المستهدف</span><field name="missed_count" nolabel="1"/></div>
+            <div class="dmc_exec_stat dmc_stat_warn"><i class="fa fa-flag-o" aria-hidden="true"/><span>قابلة للقياس بلا هدف</span><field name="dashboard_without_target" nolabel="1"/></div>
+          </div>
+          <div class="dmc_exec_rates">
+            <div class="dmc_rate"><div class="dmc_rate_title"><strong>تغطية البيانات الفعلية</strong><field name="dashboard_coverage_label" nolabel="1"/></div><field name="dashboard_coverage" widget="progressbar" nolabel="1" invisible="dashboard_total == 0"/><p>المؤشرات ذات سجلات مصدرية فعلية من إجمالي القاموس في النطاق.</p></div>
+            <div class="dmc_rate"><div class="dmc_rate_title"><strong>قابلية الاحتساب</strong><field name="dashboard_calculable_label" nolabel="1"/></div><field name="dashboard_calculable_rate" widget="progressbar" nolabel="1" invisible="dashboard_total == 0"/><p>يشمل المصادر القابلة للقراءة حتى إن لم توجد معاملات؛ لا يعني اكتمال البيانات.</p></div><div class="dmc_rate"><div class="dmc_rate_title"><strong>نسبة تحقيق المستهدفات</strong><field name="dashboard_target_label" nolabel="1"/></div><field name="dashboard_target_rate" widget="progressbar" nolabel="1" invisible="dashboard_targets == 0"/><p>من الأهداف المعتمدة القابلة للتقييم فقط؛ لا تحتسب المؤشرات المحايدة أو غير المتاحة.</p></div>
+          </div>
+          <field name="dashboard_targets" invisible="1"/><field name="dashboard_risk_available" invisible="1"/>
+          <div invisible="not dashboard_risk_available">
+            <div class="dmc_exec_section_heading"><span>02</span><h3>الرقابة والمخاطر في نطاق الإدارة</h3></div>
+            <div class="dmc_exec_grid dmc_exec_risk_grid">
+              <div class="dmc_exec_stat dmc_stat_danger"><i class="fa fa-warning" aria-hidden="true"/><span>مخاطر متبقية مرتفعة معتمدة</span><field name="dashboard_high_risk" nolabel="1"/></div>
+              <div class="dmc_exec_stat dmc_stat_warn"><i class="fa fa-clipboard" aria-hidden="true"/><span>ملاحظات تدقيق مفتوحة</span><field name="dashboard_open_findings" nolabel="1"/></div>
+              <div class="dmc_exec_stat dmc_stat_danger"><i class="fa fa-clock-o" aria-hidden="true"/><span>ملاحظات متأخرة</span><field name="dashboard_overdue_findings" nolabel="1"/></div>
+            </div>
+            <p class="dmc_exec_muted">لقطة من سجل المخاطر المعتمدة والملاحظات المرتبطة بمجالات التدقيق؛ لا تشمل المخاطر غير المسجلة ولا تعني شهادة مطابقة.</p>
+          </div>
+          <div class="dmc_exec_section_heading"><span>03</span><h3>بطاقات مؤشرات الأداء والتفاصيل</h3></div>
+          <notebook>
+            <page string="البطاقات التنفيذية" name="kpi_cards">
+              <field name="line_ids" mode="kanban" readonly="1" nolabel="1">
+                <kanban create="false" edit="false" delete="false" class="dmc_exec_kanban" records_draggable="false" can_open="false">
+                  <field name="card_status"/><field name="status"/><field name="target_status"/><field name="area"/><field name="name"/><field name="code"/><field name="value_display"/><field name="target_display"/><field name="variance_display"/><field name="unit"/><field name="basis"/><field name="sample_count"/><field name="detail"/>
+                  <templates><t t-name="card">
+                    <div t-attf-class="dmc_kpi_tile dmc_kpi_#{record.card_status.raw_value}">
+                      <div class="dmc_tile_top"><span class="dmc_tile_code"><field name="code"/></span><span class="dmc_tile_status"><field name="card_status"/></span></div>
+                      <div class="dmc_tile_name"><field name="name"/></div><div class="dmc_tile_basis"><field name="basis"/><span t-if="record.basis.raw_value == 'snapshot'"> · لقطة حالية، لا رصيد نهاية الفترة</span></div>
+                      <div class="dmc_tile_value"><field name="value_display"/><span class="dmc_tile_unit"><field name="unit"/></span></div>
+                      <div class="dmc_tile_basis" t-if="record.code.raw_value == 'INV04'"><field name="detail"/></div><div class="dmc_tile_meta"><div><span>المستهدف</span><strong><field name="target_display"/></strong></div><div><span>الانحراف</span><strong><field name="variance_display"/></strong></div></div>
+                      <div class="dmc_tile_footer"><span>السجلات: <field name="sample_count"/></span><button name="action_reference" type="object" string="التعريف" class="btn btn-link btn-sm"/><button name="action_open_source" type="object" string="المصدر" class="btn btn-link btn-sm" t-if="record.status.raw_value == 'measured' or record.status.raw_value == 'verified'"/></div>
+                    </div>
+                  </t></templates>
+                </kanban>
+              </field>
+            </page>
+            <page string="جدول المؤشرات والتحليل" name="kpi_table">
+              <field name="line_ids" mode="list" readonly="1" nolabel="1"><list create="0" delete="0" decoration-success="status in ['measured','verified'] and target_status == 'محقق'" decoration-danger="target_status == 'دون الهدف'" decoration-warning="status in ['blocked','no_data','restricted']">
+                <field name="area" optional="hide"/><field name="code"/><field name="name"/><field name="basis" optional="show"/><field name="value_display"/><field name="unit"/><field name="status" widget="badge"/><field name="sample_count"/><field name="target_display"/><field name="variance_display"/><field name="target_status"/><field name="formula" optional="hide"/><field name="source" optional="hide"/><field name="detail" optional="hide"/>
+                <button type="object" name="action_reference" icon="fa-book" string="التعريف"/><button type="object" name="action_open_source" icon="fa-external-link" string="المصدر" invisible="status not in ['measured','verified']"/>
+              </list></field>
+            </page>
+          </notebook>
+          <div class="dmc_exec_intro"><i class="fa fa-info-circle" aria-hidden="true"/> القياسات الأصلية من سجلات أودو؛ المؤشرات المتقدمة تحتاج اعتماد مصدر للفترة. المؤشرات اللحظية محسوبة الآن، وليست بالضرورة رصيد نهاية الفترة. الرمز (—) يعني عدم كفاية البيانات أو عدم وجود مستهدف معتمد.</div>
+        </div>
+      </div>
+    </sheet>
+   </xpath>
+  </field>
+ </record>
+ <menuitem id="menu_dmc_department_dashboards" name="لوحات الإدارات" parent="menu_dmc_executive" sequence="3"/>
+ <record id="dmc_dashboard_inventory_action" model="ir.actions.act_window"><field name="name">لوحة المخزون والمستودعات</field><field name="res_model">dmc.trade.kpi.review</field><field name="view_mode">form</field><field name="target">current</field><field name="context">{'default_area_filter':'inventory'}</field></record>
+ <menuitem id="menu_dmc_dashboard_inventory" name="المخزون والمستودعات" parent="menu_dmc_department_dashboards" action="dmc_dashboard_inventory_action" sequence="10" groups="stock.group_stock_manager"/>
+ <record id="dmc_dashboard_hr_action" model="ir.actions.act_window"><field name="name">لوحة الموارد البشرية</field><field name="res_model">dmc.trade.kpi.review</field><field name="view_mode">form</field><field name="target">current</field><field name="context">{'default_area_filter':'hr'}</field></record>
+ <menuitem id="menu_dmc_dashboard_hr" name="الموارد البشرية" parent="menu_dmc_department_dashboards" action="dmc_dashboard_hr_action" sequence="20" groups="hr.group_hr_manager"/>
+ <record id="dmc_dashboard_sales_action" model="ir.actions.act_window"><field name="name">لوحة المبيعات وخدمة العملاء</field><field name="res_model">dmc.trade.kpi.review</field><field name="view_mode">form</field><field name="target">current</field><field name="context">{'default_area_filter':'sales'}</field></record>
+ <menuitem id="menu_dmc_dashboard_sales" name="المبيعات وخدمة العملاء" parent="menu_dmc_department_dashboards" action="dmc_dashboard_sales_action" sequence="30" groups="sales_team.group_sale_manager"/>
+ <record id="dmc_dashboard_purchase_action" model="ir.actions.act_window"><field name="name">لوحة المشتريات والموردون</field><field name="res_model">dmc.trade.kpi.review</field><field name="view_mode">form</field><field name="target">current</field><field name="context">{'default_area_filter':'purchase'}</field></record>
+ <menuitem id="menu_dmc_dashboard_purchase" name="المشتريات والموردون" parent="menu_dmc_department_dashboards" action="dmc_dashboard_purchase_action" sequence="40" groups="purchase.group_purchase_manager"/>
+ <record id="dmc_dashboard_logistics_action" model="ir.actions.act_window"><field name="name">لوحة اللوجستيات وسلاسل الإمداد</field><field name="res_model">dmc.trade.kpi.review</field><field name="view_mode">form</field><field name="target">current</field><field name="context">{'default_area_filter':'logistics'}</field></record>
+ <menuitem id="menu_dmc_dashboard_logistics" name="اللوجستيات وسلاسل الإمداد" parent="menu_dmc_department_dashboards" action="dmc_dashboard_logistics_action" sequence="50" groups="stock.group_stock_manager"/>
+ <record id="dmc_dashboard_transport_action" model="ir.actions.act_window"><field name="name">لوحة النقل والأسطول</field><field name="res_model">dmc.trade.kpi.review</field><field name="view_mode">form</field><field name="target">current</field><field name="context">{'default_area_filter':'transport'}</field></record>
+ <menuitem id="menu_dmc_dashboard_transport" name="النقل والأسطول" parent="menu_dmc_department_dashboards" action="dmc_dashboard_transport_action" sequence="60" groups="fleet.fleet_group_manager"/>
+ <record id="dmc_dashboard_collections_action" model="ir.actions.act_window"><field name="name">لوحة الائتمان والتحصيل</field><field name="res_model">dmc.trade.kpi.review</field><field name="view_mode">form</field><field name="target">current</field><field name="context">{'default_area_filter':'collections'}</field></record>
+ <menuitem id="menu_dmc_dashboard_collections" name="الائتمان والتحصيل" parent="menu_dmc_department_dashboards" action="dmc_dashboard_collections_action" sequence="70" groups="account.group_account_manager"/>
+ <record id="dmc_dashboard_finance_action" model="ir.actions.act_window"><field name="name">لوحة المالية والمحاسبة</field><field name="res_model">dmc.trade.kpi.review</field><field name="view_mode">form</field><field name="target">current</field><field name="context">{'default_area_filter':'finance'}</field></record>
+ <menuitem id="menu_dmc_dashboard_finance" name="المالية والمحاسبة" parent="menu_dmc_department_dashboards" action="dmc_dashboard_finance_action" sequence="80" groups="account.group_account_manager"/>
+ <record id="dmc_dashboard_grc_action" model="ir.actions.act_window"><field name="name">لوحة التدقيق والحوكمة والمخاطر</field><field name="res_model">dmc.trade.kpi.review</field><field name="view_mode">form</field><field name="target">current</field><field name="context">{'default_area_filter':'grc'}</field></record>
+ <menuitem id="menu_dmc_dashboard_grc" name="التدقيق والحوكمة والمخاطر" parent="menu_dmc_department_dashboards" action="dmc_dashboard_grc_action" sequence="90" groups="mgmtsystem.group_mgmtsystem_user_manager"/>
+ <record id="dmc_dashboard_construction_action" model="ir.actions.act_window"><field name="name">لوحة المقاولات والمشاريع</field><field name="res_model">dmc.trade.kpi.review</field><field name="view_mode">form</field><field name="target">current</field><field name="context">{'default_area_filter':'construction'}</field></record>
+ <menuitem id="menu_dmc_dashboard_construction" name="المقاولات والمشاريع" parent="menu_dmc_department_dashboards" action="dmc_dashboard_construction_action" sequence="100" groups="mgmtsystem.group_mgmtsystem_user_manager"/>
+ <record id="dmc_dashboard_assets_action" model="ir.actions.act_window"><field name="name">لوحة الأصول والمعدات</field><field name="res_model">dmc.trade.kpi.review</field><field name="view_mode">form</field><field name="target">current</field><field name="context">{'default_area_filter':'assets'}</field></record>
+ <menuitem id="menu_dmc_dashboard_assets" name="الأصول والمعدات" parent="menu_dmc_department_dashboards" action="dmc_dashboard_assets_action" sequence="110" groups="mgmtsystem.group_mgmtsystem_user_manager"/>
+ <record id="dmc_dashboard_manufacturing_action" model="ir.actions.act_window"><field name="name">لوحة الإنتاج والتصنيع</field><field name="res_model">dmc.trade.kpi.review</field><field name="view_mode">form</field><field name="target">current</field><field name="context">{'default_area_filter':'manufacturing'}</field></record>
+ <menuitem id="menu_dmc_dashboard_manufacturing" name="الإنتاج والتصنيع" parent="menu_dmc_department_dashboards" action="dmc_dashboard_manufacturing_action" sequence="120" groups="mgmtsystem.group_mgmtsystem_user_manager"/>
+</odoo>

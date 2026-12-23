@@ -19,6 +19,8 @@ class KPITrend(models.TransientModel):
             raise AccessError('صلاحية مدير التطبيق المصدر والشركة مطلوبة.')
         if self.date_from>self.date_to or (self.date_to-self.date_from).days>366*5:
             raise ValidationError('حدد فترة لا تتجاوز خمس سنوات.')
+        if self.definition_id.basis=='snapshot':
+            raise ValidationError('هذا مؤشر لحظي؛ لا يمثل رصيد نهاية الفترة. راجع اللقطات المعتمدة وفق وقت الاحتساب، ولا تعرضها كمقارنة تاريخية للفترات.')
         m=self.env['dmc.grc.review.kpi'].with_company(self.company_id)
         records=m.search([('company_id','=',self.company_id.id),('definition_id','=',self.definition_id.id),('review_id.dmc_stage','=','issued'),('period_from','>=',self.date_from),('period_to','<=',self.date_to)],order='issued_at desc,id desc')
         seen=set();valid=m.browse()

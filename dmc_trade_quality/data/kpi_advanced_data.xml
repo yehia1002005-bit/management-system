@@ -2,7 +2,7 @@
 <odoo>
   <function model="dmc.trade.kpi.definition" name="write">
     <value eval="[ref('dmc_trade_quality.kpi_inv04')]" />
-    <value eval="{'basis': 'verified', 'limitation': 'يتطلب تقرير جرد فعلي معتمد يحفظ المتوقع والفعلي للبندل والصنف.'}" />
+    <value eval="{'basis': 'verified', 'name': 'نسبة مطابقة بنود الجرد وفق المصدر المعتمد', 'formula': 'البنود المطابقة ÷ البنود المشمولة بنطاق المصدر المعتمد × 100؛ في المصدر الأصلي تُحصى جميع تطبيقات الجرد بما فيها الإعادة', 'limitation': 'المصدر الأصلي يقيس مطابقة بنود الجرد المطبقة بدقة الوحدة ويشمل إعادة الجرد؛ لا يمثل دقة العد الأول أو تغطية الخطة. المصدر اليدوي يتبع نطاق السياسة الموثقة.'}" />
   </function>
   <function model="dmc.trade.kpi.definition" name="write">
     <value eval="[ref('dmc_trade_quality.kpi_inv05')]" />

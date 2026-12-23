@@ -1,0 +1,71 @@
+<odoo>
+  <record id="dmc_risk_monitor_form" model="ir.ui.view">
+    <field name="name">dmc.risk.monitor.form</field><field name="model">dmc.risk.monitor</field>
+    <field name="arch" type="xml">
+      <form create="true" edit="true">
+        <header><button name="action_calculate" type="object" string="استخراج وتحليل البيانات" class="oe_highlight"/></header>
+        <sheet>
+          <div class="dmc_risk_hub">
+            <div class="dmc_hero"><h2>مركز الرقابة والتحليل المستمر</h2><p>رؤية موحدة للتعرضات المالية والمخزون والأسعار والمخاطر، من سجلات أودو الأصلية.</p></div>
+            <group><group><field name="kind"/><field name="company_id"/><field name="partner_id" invisible="kind not in ['credit','price']"/><field name="category_id" invisible="kind not in ['inventory','price']"/><field name="department_id" invisible="kind != 'people'"/></group><group><field name="date_from" invisible="kind not in ['price','credit']"/><field name="date_to" invisible="kind not in ['price','credit']"/><field name="stale_days" invisible="kind != 'inventory'"/><field name="discount_limit" invisible="kind != 'price'"/><field name="calculated_at"/></group></group>
+            <div class="dmc_cards" invisible="not calculated_at">
+              <div class="dmc_card"><span class="dmc_caption">مجتمع الفحص</span><field name="population" nolabel="1"/></div>
+              <div class="dmc_card"><span class="dmc_caption">إشارات المراجعة</span><field name="signal_count" nolabel="1"/></div>
+              <div class="dmc_card" invisible="kind != 'credit'"><span class="dmc_caption">إجمالي التعرض</span><field name="total_amount" nolabel="1"/></div>
+              <div class="dmc_card" invisible="kind != 'credit'"><span class="dmc_caption">الذمم المتأخرة</span><field name="overdue_amount" nolabel="1"/></div>
+              <div class="dmc_card" invisible="kind != 'credit'"><span class="dmc_caption">الأرصدة الدائنة</span><field name="credit_amount" nolabel="1"/></div>
+              <div class="dmc_card" invisible="kind != 'credit'"><span class="dmc_caption">معدل التأخر</span><field name="overdue_ratio" nolabel="1"/></div>
+              <div class="dmc_card" invisible="kind != 'credit'"><span class="dmc_caption">تركز أكبر عميل</span><field name="concentration" nolabel="1"/></div>
+            </div>
+            <div class="alert alert-warning" role="status" invisible="not calculated_at or population != 0">لا توجد سجلات مصدرية مطابقة لمجتمع الفحص. لا تُفسر الأصفار على أنها إثبات فعالية الرقابة.</div><div class="dmc_note" invisible="not calculated_at"><field name="note" nolabel="1" readonly="1"/></div>
+            <field name="currency_id" invisible="1"/>
+            <separator string="النتائج التفصيلية ومصادر الإثبات"/>
+            <field name="line_ids" readonly="1" nolabel="1">
+              <list create="false" edit="false" delete="false" decoration-danger="severity == 'high'" decoration-warning="severity == 'medium'">
+                <field name="severity" widget="badge"/>
+                <field name="reference"/>
+                <field name="label"/>
+                <field name="count"/>
+                <field name="amount" column_invisible="parent.kind not in ['credit','price']"/>
+                <field name="overdue" column_invisible="parent.kind != 'credit'"/>
+                <field name="credit" column_invisible="parent.kind != 'credit'" optional="show"/>
+                <field name="sales" column_invisible="parent.kind != 'credit'" optional="show"/><field name="returns" column_invisible="parent.kind != 'credit'" optional="show"/><field name="invoices" column_invisible="parent.kind != 'credit'" optional="hide"/><field name="credit_limit" column_invisible="parent.kind != 'credit'" optional="hide"/><field name="current" column_invisible="parent.kind != 'credit'" optional="hide"/>
+                <field name="days30" column_invisible="parent.kind != 'credit'" optional="hide"/>
+                <field name="days60" column_invisible="parent.kind != 'credit'" optional="hide"/>
+                <field name="days90" column_invisible="parent.kind != 'credit'" optional="hide"/>
+                <field name="days_over90" column_invisible="parent.kind != 'credit'" optional="show"/>
+                <field name="missing_due" column_invisible="parent.kind != 'credit'" optional="hide"/>
+                <field name="qty" column_invisible="parent.kind not in ['inventory','price']"/>
+                <field name="reserved" column_invisible="parent.kind != 'inventory'"/>
+                <field name="uom_id" column_invisible="parent.kind not in ['inventory','price']"/>
+                <field name="discount" column_invisible="parent.kind != 'price'"/>
+                <field name="score" column_invisible="parent.kind != 'enterprise'"/>
+                <field name="currency_id" column_invisible="True"/>
+                <button type="object" name="action_source" string="المصدر" icon="fa-external-link"/><button type="object" name="action_sales_source" string="الفواتير" icon="fa-file-text-o" column_invisible="parent.kind != 'credit'"/>
+              </list>
+            </field>
+          </div>
+        </sheet>
+      </form>
+    </field>
+  </record>
+  <record id="dmc_risk_credit_action" model="ir.actions.act_window"><field name="name">مخاطر العملاء والذمم والتحصيل</field><field name="res_model">dmc.risk.monitor</field><field name="view_mode">form</field><field name="context">{'default_kind':'credit'}</field></record>
+  <record id="dmc_risk_inventory_action" model="ir.actions.act_window"><field name="name">مخاطر المخزون والأصناف</field><field name="res_model">dmc.risk.monitor</field><field name="view_mode">form</field><field name="context">{'default_kind':'inventory'}</field></record>
+  <record id="dmc_risk_price_action" model="ir.actions.act_window"><field name="name">رقابة الأسعار والخصومات</field><field name="res_model">dmc.risk.monitor</field><field name="view_mode">form</field><field name="context">{'default_kind':'price'}</field></record>
+  <record id="dmc_risk_people_action" model="ir.actions.act_window"><field name="name">مخاطر إجراءات الموارد البشرية</field><field name="res_model">dmc.risk.monitor</field><field name="view_mode">form</field><field name="context">{'default_kind':'people'}</field></record>
+  <record id="dmc_risk_enterprise_action" model="ir.actions.act_window"><field name="name">تحليل المخاطر والبيئة والامتثال</field><field name="res_model">dmc.risk.monitor</field><field name="view_mode">form</field><field name="context">{'default_kind':'enterprise'}</field></record>
+  <menuitem id="menu_dmc_executive" name="الأداء والرقابة المستمرة" parent="mgmtsystem.menu_mgmtsystem_main" sequence="17"/>
+  <menuitem id="menu_dmc_credit_risk" name="مخاطر العملاء والذمم والتحصيل" parent="menu_dmc_executive" action="dmc_risk_credit_action" sequence="10" groups="account.group_account_manager"/>
+  <menuitem id="menu_dmc_inv_risk" name="المخزون والأصناف" parent="menu_dmc_executive" action="dmc_risk_inventory_action" sequence="20" groups="stock.group_stock_manager"/>
+  <menuitem id="menu_dmc_price_risk" name="الأسعار والخصومات" parent="menu_dmc_executive" action="dmc_risk_price_action" sequence="30" groups="account.group_account_manager"/>
+  <menuitem id="menu_dmc_people_risk" name="الرقابة على الموارد البشرية" parent="menu_dmc_executive" action="dmc_risk_people_action" sequence="40" groups="hr.group_hr_manager"/>
+  <menuitem id="menu_dmc_enterprise_risk" name="المخاطر والبيئة والامتثال" parent="menu_dmc_executive" action="dmc_risk_enterprise_action" sequence="50" groups="mgmtsystem.group_mgmtsystem_user_manager"/>
+  <record id="menu_trade_kpi_review" model="ir.ui.menu"><field name="parent_id" ref="menu_dmc_executive"/><field name="sequence">1</field></record>
+  <record id="menu_dmc_kpi_trend" model="ir.ui.menu"><field name="parent_id" ref="menu_dmc_executive"/><field name="sequence">2</field></record>
+  <record id="menu_dmc_warehouse_performance" model="ir.ui.menu"><field name="parent_id" ref="menu_dmc_executive"/><field name="sequence">25</field></record>
+  <record id="dmc_risk_form_subjects" model="ir.ui.view"><field name="name">dmc.audit.risk.form.subjects</field><field name="model">dmc.audit.risk</field><field name="inherit_id" ref="dmc_risk_form"/><field name="arch" type="xml">
+    <xpath expr="//group[field[@name='risk_event']]" position="before"><group string="تصنيف الخطر ومجال التعرض"><group><field name="dmc_risk_category" readonly="state != 'draft'"/><field name="dmc_risk_partner_id" readonly="state != 'draft'"/><field name="dmc_risk_product_id" readonly="state != 'draft'"/><field name="dmc_risk_department_id" readonly="state != 'draft'"/></group><group><field name="dmc_risk_evidence" readonly="state != 'draft'"/><field name="dmc_risk_indicator" readonly="state != 'draft'"/><field name="dmc_environment_aspect" invisible="dmc_risk_category != 'environment'" readonly="state != 'draft'"/><field name="dmc_environment_obligation" invisible="dmc_risk_category != 'environment'" readonly="state != 'draft'"/></group></group></xpath>
+  </field></record>
+  <record id="dmc_risk_list_subjects" model="ir.ui.view"><field name="name">dmc.audit.risk.list.subjects</field><field name="model">dmc.audit.risk</field><field name="inherit_id" ref="dmc_risk_list"/><field name="arch" type="xml"><field name="process_id" position="after"><field name="dmc_risk_category" widget="badge"/></field></field></record>
+  <record id="dmc_risk_search_subjects" model="ir.ui.view"><field name="name">dmc.audit.risk.search.subjects</field><field name="model">dmc.audit.risk</field><field name="inherit_id" ref="dmc_risk_search"/><field name="arch" type="xml"><field name="process_id" position="after"><field name="dmc_risk_category"/><field name="dmc_risk_partner_id"/><field name="dmc_risk_product_id"/></field><xpath expr="//group" position="inside"><filter name="by_risk_category" string="فئة الخطر" context="{'group_by':'dmc_risk_category'}"/></xpath></field></record>
+</odoo>

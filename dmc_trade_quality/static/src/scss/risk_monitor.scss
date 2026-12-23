@@ -1,0 +1,24 @@
+.o_form_view .dmc_risk_hub {
+  --dmc-ink: #17324d;
+  --dmc-accent: #057a77;
+  --dmc-panel: #eaf5f4;
+  .dmc_hero {
+    background: linear-gradient(120deg, #112e46, #0c686c);
+    border-radius: 14px;
+    color: #fff;
+    padding: 22px 26px;
+    margin-block-end: 18px;
+    h2 { color: #fff; font-size: 1.6rem; font-weight: 700; margin: 0 0 6px; }
+    p { color: #e6f5f4; margin: 0; }
+  }
+  .dmc_cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 12px; margin-block: 16px; }
+  .dmc_card {
+    border: 1px solid #b7d9d6; background: var(--dmc-panel); color: var(--dmc-ink);
+    border-radius: 12px; padding: 13px 16px; border-inline-start: 4px solid var(--dmc-accent);
+    overflow: hidden;
+    .dmc_caption { display: block; font-weight: 600; font-size: .82rem; margin-block-end: 6px; }
+    .o_field_widget { font-size: 1.3rem; font-weight: 700; max-width: 100%; overflow-wrap: anywhere; }
+  }
+  .dmc_note { border-radius: 8px; border-inline-start: 4px solid #057a77; padding: 10px 14px; background: rgba(5,122,119,.08); }
+}
+@media(max-width: 576px) { .o_form_view .dmc_risk_hub .dmc_cards { grid-template-columns: 1fr 1fr; } }

@@ -16,6 +16,15 @@ def lock(rs):
         rs.env.cr.execute(SQL("SELECT id FROM %s WHERE id IN %s ORDER BY id FOR UPDATE",SQL.identifier(rs._table),tuple(rs.ids)))
         rs.invalidate_recordset()
 
+def guard_initial_defaults(model, values, expected):
+    """Validate effective ORM defaults, including caller-supplied context and ir.default."""
+    defaults = model.default_get(list(expected))
+    for vals in values:
+        for field, initial in expected.items():
+            value = vals.get(field, defaults.get(field, initial))
+            if value != initial and (value or initial):
+                raise AccessError('لا يجوز تعيين حالة أو نتيجة أو بيانات اعتماد مسبقة عند الإنشاء.')
+
 class AuditProcess(models.Model):
     _name='dmc.audit.process'
     _description='مجال التدقيق المؤسسي'
@@ -79,6 +88,7 @@ class AuditProgram(models.Model):
                 raise ValidationError('الشركة أو فترة برنامج التدقيق غير صحيحة.')
     @api.model_create_multi
     def create(self, vals):
+        guard_initial_defaults(self,vals,{"state":"draft","prepared_by":self.env.uid,"approved_by":False,"approved_at":False})
         if any(v.get('state','draft')!='draft' or 'approved_by' in v or 'approved_at' in v or ('prepared_by' in v and v['prepared_by']!=self.env.user.id) for v in vals):
             raise AccessError('لا يُنشأ برنامج معتمد مباشرة.')
         return super().create(vals)
@@ -179,16 +189,30 @@ class Audit(models.Model):
             raise AccessError('العمل الميداني يتطلب مدققًا معينًا للمهمة.')
     @api.model_create_multi
     def create(self, vals_list):
+        defaults=self.default_get(['dmc_process_id','dmc_program_id',*self._dmc_protected])
+        vals_list=[dict(defaults,**v) for v in vals_list]
         for vals in vals_list:
             if vals.get('dmc_process_id') or vals.get('dmc_program_id'):
                 if vals.get('state','open')!='open' or vals.get('dmc_stage','plan')!='plan' or any(vals.get(x) for x in ['closing_date','dmc_submitted_by','dmc_issued_by']):
                     raise AccessError('لا يجوز إنشاء مهمة مصدرة مباشرة.')
+                if vals.get('dmc_program_id') and not vals.get('dmc_process_id'):
+                    raise ValidationError('حدد العملية محل التدقيق قبل ربط البرنامج.')
                 if vals.get('dmc_program_id') and self.env['dmc.audit.program'].browse(vals['dmc_program_id']).state!='draft':
                     raise AccessError('لا تضف مهمة إلى برنامج سبق اعتماده.')
         return super().create(vals_list)
+
     def write(self,vals):
-        self.check_access('write'); lock(self)
+        self.check_access('write'); lock(self);self.check_access('write')
         controlled=self.filtered('dmc_process_id')
+        effective_controlled=self.filtered(lambda a: bool(vals.get('dmc_process_id',a.dmc_process_id.id) or vals.get('dmc_program_id',a.dmc_program_id.id)))
+        converting=effective_controlled-controlled
+        if converting:
+            if self._dmc_protected.intersection(vals) or any(a.state!='open' or a.dmc_stage!='plan' or a.closing_date or a.dmc_submitted_by or a.dmc_issued_by for a in converting):
+                raise AccessError('التحويل إلى التدقيق المؤسسي يبدأ من خطة مفتوحة دون بيانات اعتماد سابقة.')
+        if controlled and 'dmc_process_id' in vals and not vals['dmc_process_id']:
+            raise AccessError('لا تزل ربط العملية من مهمة تدقيق مؤسسية.')
+        if any(vals.get('dmc_program_id',a.dmc_program_id.id) and not vals.get('dmc_process_id',a.dmc_process_id.id) for a in self):
+            raise ValidationError('حدد العملية محل التدقيق قبل ربط البرنامج.')
         if vals.get('dmc_process_id') or vals.get('dmc_program_id'):
             if any(a.state!='open' for a in self):
                 raise AccessError('لا تحول مهمة تاريخية مغلقة إلى مهمة جديدة.')
@@ -281,10 +305,13 @@ class VerificationLine(models.Model):
             else:raise AccessError('اختبارات التقرير المعتمد أو المقدم محمية.')
     @api.model_create_multi
     def create(self,vals_list):
+        defaults=self.default_get(['audit_id','dmc_control_id','dmc_finding_id','dmc_result','company_id'])
+        vals_list=[dict(defaults,**v) for v in vals_list]
+        parents=self.env['mgmtsystem.audit'].browse(sorted({v['audit_id'] for v in vals_list if v.get('audit_id')}))
+        parents.check_access('write');lock(parents);parents.check_access('write')
         for v in vals_list:
-            a=self.env['mgmtsystem.audit'].browse(v.get('audit_id'))
+            a=parents.filtered(lambda p:p.id==v.get('audit_id'))
             if a.dmc_process_id:
-                a.check_access('write');lock(a)
                 if a.dmc_stage!='plan' or not a.dmc_program_id or a.dmc_program_id.state!='draft' or v.get('dmc_finding_id') or v.get('dmc_result','pending')!='pending':
                     raise AccessError('لا يجوز إضافة اختبار خارج خطة مسودة.')
                 control=self.env['dmc.audit.control'].browse(v.get('dmc_control_id'))
@@ -292,6 +319,12 @@ class VerificationLine(models.Model):
                     raise ValidationError('الاختبار يجب أن ينتمي للعملية والشركة.')
         return super().create(vals_list)
     def write(self,vals):
+        if 'audit_id' in vals:
+            destination=self.env['mgmtsystem.audit'].browse(vals['audit_id']) if vals['audit_id'] else self.env['mgmtsystem.audit']
+            parents=self.audit_id|destination
+            parents.check_access('write');lock(parents);lock(self)
+            if self.audit_id-parents or any(a.dmc_process_id for a in parents):
+                raise AccessError('لا تغيّر ربط الاختبار بمهمة تدقيق مؤسسية.')
         if any(l.audit_id.dmc_process_id for l in self):
             if 'dmc_finding_id' in vals or 'audit_id' in vals:
                 raise AccessError('لا تغيّر ربط الاختبار أو الملاحظة مباشرة.')
