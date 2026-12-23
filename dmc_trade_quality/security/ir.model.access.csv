@@ -38,3 +38,6 @@ access_dmc_followup_manager,Followup management,model_dmc_audit_followup_signal,
 access_dmc_followup_refresh,Followup refresh wizard,model_dmc_audit_followup_refresh,mgmtsystem.group_mgmtsystem_user_manager,1,1,1,1
 access_dmc_kpi_trend,Executive KPI trend,model_dmc_grc_kpi_trend,mgmtsystem.group_mgmtsystem_manager,1,1,1,1
 access_dmc_warehouse_performance,Warehouse performance dashboard,model_dmc_warehouse_performance,stock.group_stock_manager,1,1,1,1
+access_risk_monitor,dmc risk monitor,model_dmc_risk_monitor,mgmtsystem.group_mgmtsystem_viewer,1,1,1,1
+access_risk_monitor_line,dmc monitor line,model_dmc_risk_monitor_line,mgmtsystem.group_mgmtsystem_viewer,1,1,1,1
+access_collection_case,dmc collection case,model_dmc_collection_case,account.group_account_manager,1,1,1,0

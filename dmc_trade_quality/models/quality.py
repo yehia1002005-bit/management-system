@@ -101,6 +101,8 @@ class TradeQualityInspection(models.Model):
 
     @api.model_create_multi
     def create(self, vals_list):
+        defaults=self.default_get(list(self._PROTECTED))
+        vals_list=[dict(defaults,**v) for v in vals_list]
         for vals in vals_list:
             if any(vals.get(k) for k in self._PROTECTED - {"state","name"}) or vals.get("state","draft") != "draft":
                 raise AccessError("لا يُسمح بإنشاء فحص معتمد أو تعيين بيانات اعتماده مباشرة.")
@@ -266,8 +268,11 @@ class TradeQualityLine(models.Model):
 
     @api.model_create_multi
     def create(self, vals_list):
-        parents=self.env["dmc.trade.quality.inspection"].browse([v["inspection_id"] for v in vals_list if v.get("inspection_id")])
+        defaults=self.default_get(["inspection_id"])
+        vals_list=[dict(defaults,**v) for v in vals_list]
+        parents=self.env["dmc.trade.quality.inspection"].browse(sorted({v["inspection_id"] for v in vals_list if v.get("inspection_id")}))
         self._draft_parents(parents)
+        parents.check_access("write")
         return super().create(vals_list)
 
     def write(self,vals):

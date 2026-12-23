@@ -1,0 +1,83 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<odoo noupdate="1">
+  <record id="audit_control_risk110_1" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_crd"/>
+    <field name="code">CRD-07</field>
+    <field name="sequence">171</field>
+    <field name="name">مراجعة الذمم المتأخرة أكثر من 90 يومًا</field>
+    <field name="expectation">مراجعة كل ذمة موجبة متأخرة وإسناد المعالجة لمسؤول مستقل</field>
+    <field name="evidence">نفذ الفحص من المصدر الأصلي وفسر الإشارات وأرفق الدليل؛ لا تتخذ قرارًا آليًا.</field>
+    <field name="reference">COSO / IIA / ISO 31000</field>
+    <field name="dmc_assertion">valuation</field>
+    <field name="dmc_coso">monitoring</field>
+    <field name="dmc_risk_statement">مراجعة الذمم المتأخرة أكثر من 90 يومًا</field>
+    <field name="dmc_control_design">مراجعة كل ذمة موجبة متأخرة وإسناد المعالجة لمسؤول مستقل</field>
+    <field name="dmc_frequency">monthly</field>
+    <field name="dmc_control_type">detective</field>
+    <field name="dmc_analysis_rule">credit_aged90</field>
+  </record>
+  <record id="audit_control_risk110_2" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_crd"/>
+    <field name="code">CRD-08</field>
+    <field name="sequence">172</field>
+    <field name="name">رقابة استحقاقات ملفات التحصيل</field>
+    <field name="expectation">التزام مسؤول التحصيل بمواعيد المتابعة وحفظ إثباتها</field>
+    <field name="evidence">نفذ الفحص من المصدر الأصلي وفسر الإشارات وأرفق الدليل؛ لا تتخذ قرارًا آليًا.</field>
+    <field name="reference">COSO / IIA / ISO 31000</field>
+    <field name="dmc_assertion">authorization</field>
+    <field name="dmc_coso">monitoring</field>
+    <field name="dmc_risk_statement">رقابة استحقاقات ملفات التحصيل</field>
+    <field name="dmc_control_design">التزام مسؤول التحصيل بمواعيد المتابعة وحفظ إثباتها</field>
+    <field name="dmc_frequency">monthly</field>
+    <field name="dmc_control_type">detective</field>
+    <field name="dmc_analysis_rule">collection_overdue</field>
+  </record>
+  <record id="audit_control_risk110_3" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_sls"/>
+    <field name="code">SLS-07</field>
+    <field name="sequence">173</field>
+    <field name="name">مراجعة أوامر البيع غير الموجبة</field>
+    <field name="expectation">مراجعة كل أمر بيع بقيمة صافية غير موجبة قبل الضرائب</field>
+    <field name="evidence">نفذ الفحص من المصدر الأصلي وفسر الإشارات وأرفق الدليل؛ لا تتخذ قرارًا آليًا.</field>
+    <field name="reference">COSO / IIA / ISO 31000</field>
+    <field name="dmc_assertion">authorization</field>
+    <field name="dmc_coso">monitoring</field>
+    <field name="dmc_risk_statement">مراجعة أوامر البيع غير الموجبة</field>
+    <field name="dmc_control_design">مراجعة كل أمر بيع بقيمة صافية غير موجبة قبل الضرائب</field>
+    <field name="dmc_frequency">monthly</field>
+    <field name="dmc_control_type">detective</field>
+    <field name="dmc_analysis_rule">sale_nonpositive</field>
+  </record>
+  <record id="audit_control_risk110_4" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_inv"/>
+    <field name="code">INV-07</field>
+    <field name="sequence">174</field>
+    <field name="name">الحجوزات مقابل الرصيد الفعلي</field>
+    <field name="expectation">مطابقة المحجوز مع كميات الصنف في الموقع الأصلي</field>
+    <field name="evidence">نفذ الفحص من المصدر الأصلي وفسر الإشارات وأرفق الدليل؛ لا تتخذ قرارًا آليًا.</field>
+    <field name="reference">COSO / IIA / ISO 31000</field>
+    <field name="dmc_assertion">accuracy</field>
+    <field name="dmc_coso">monitoring</field>
+    <field name="dmc_risk_statement">الحجوزات مقابل الرصيد الفعلي</field>
+    <field name="dmc_control_design">مطابقة المحجوز مع كميات الصنف في الموقع الأصلي</field>
+    <field name="dmc_frequency">monthly</field>
+    <field name="dmc_control_type">detective</field>
+    <field name="dmc_analysis_rule">stock_overreserved</field>
+  </record>
+  <record id="audit_control_risk110_5" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_env"/>
+    <field name="code">ENV-07</field>
+    <field name="sequence">175</field>
+    <field name="name">المراجعة الدورية للمخاطر البيئية</field>
+    <field name="expectation">تحديث تقييم الأثر والالتزام والمراجعة الدورية للخطر</field>
+    <field name="evidence">نفذ الفحص من المصدر الأصلي وفسر الإشارات وأرفق الدليل؛ لا تتخذ قرارًا آليًا.</field>
+    <field name="reference">COSO / IIA / ISO 31000</field>
+    <field name="dmc_assertion">completeness</field>
+    <field name="dmc_coso">monitoring</field>
+    <field name="dmc_risk_statement">المراجعة الدورية للمخاطر البيئية</field>
+    <field name="dmc_control_design">تحديث تقييم الأثر والالتزام والمراجعة الدورية للخطر</field>
+    <field name="dmc_frequency">monthly</field>
+    <field name="dmc_control_type">detective</field>
+    <field name="dmc_analysis_rule">environment_unreviewed</field>
+  </record>
+</odoo>

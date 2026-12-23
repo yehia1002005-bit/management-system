@@ -33,16 +33,44 @@ class TestCorporateAudit(TransactionCase):
         return audit
     def _results(self,a):
         a.line_ids.write({'dmc_result':'pass','comments':'QA test actual outcome','dmc_population':10,'dmc_sample':3,'dmc_evidence_ref':'QA workpaper'})
+        a.line_ids.filtered(lambda l:l.dmc_analysis_rule).write({'dmc_result':'na','comments':'QA scenario excludes targeted native analytic test; separate test covers analytical methods','dmc_evidence_ref':'QA documented test scope'})
         a.write({'dmc_summary':'QA conclusion, limited scope'})
     def test_01_catalog_and_plan(self):
         self.assertEqual(self.env['dmc.audit.process'].search_count([]),26)
-        self.assertEqual(self.env['dmc.audit.control'].search_count([]),182)
-        self.assertEqual(len(self.audit.line_ids),6)
+        self.assertEqual(self.env['dmc.audit.control'].search_count([]),187)
+        self.assertEqual(len(self.audit.line_ids),7)
         self.assertEqual(self.audit.dmc_risk_score,20)
         self.assertEqual(self.audit.dmc_risk_level,'critical')
         with self.assertRaises(AccessError):self.program.action_approve()
         with self.assertRaises(ValidationError):self.audit.with_user(self.auditor).action_dmc_start()
         with self.assertRaises(ValidationError):self.audit.action_dmc_load()
+    def test_controlled_audit_conversion_guards_effective_state(self):
+        model=self.env['mgmtsystem.audit']
+        legacy=model.create({'name':'QA legacy conversion','date':fields.Datetime.now(),'company_id':self.env.company.id})
+        with self.assertRaises(AccessError):legacy.write({'dmc_process_id':self.process.id,'dmc_stage':'issued','state':'done'})
+        self.assertFalse(legacy.dmc_process_id)
+        self.assertEqual(legacy.state,'open')
+        with self.assertRaises(AccessError):model.with_context(default_dmc_process_id=self.process.id,default_dmc_stage='issued').create({'name':'QA default injection'})
+        legacy.write({'dmc_process_id':self.process.id,'dmc_program_id':self.program.id,'dmc_objective':'QA normal conversion'})
+        self.assertEqual(legacy.dmc_stage,'plan')
+        with self.assertRaises(AccessError):legacy.write({'dmc_process_id':False})
+        with self.assertRaises(AccessError):legacy.button_close()
+        standalone=model.create({'name':'QA ordinary legacy','date':fields.Datetime.now()})
+        standalone.button_close()
+        self.assertEqual(standalone.state,'done')
+        with self.assertRaises(AccessError):standalone.write({'dmc_process_id':self.process.id})
+
+    def test_verification_line_effective_parent_protection(self):
+        audit=self._start();self._results(audit);audit.action_dmc_submit()
+        original=audit.line_ids
+        line_model=self.env['mgmtsystem.verification.line']
+        with self.assertRaises(AccessError):line_model.with_context(default_audit_id=audit.id).create({'name':'QA hidden control injection'})
+        legacy=self.env['mgmtsystem.audit'].create({'name':'QA normal legacy parent'})
+        line=line_model.create({'name':'QA legacy verification','audit_id':legacy.id})
+        with self.assertRaises(AccessError):line.write({'audit_id':audit.id})
+        self.assertEqual(audit.line_ids,original)
+        self.assertEqual(line.audit_id,legacy)
+
     def test_02_independent_review_and_locked_audit(self):
         a=self._start()
         with self.assertRaises(AccessError):a.write({'state':'done'})
@@ -124,7 +152,7 @@ class TestCorporateAudit(TransactionCase):
         self.assertFalse(c.dmc_sector_manufacturing)
         with self.assertRaises(AccessError): self.program.dmc_charter_id.write({'mandate':'tampered'})
         with self.assertRaises(AccessError): self.program.dmc_risk_ids.write({'residual_impact':1})
-        self.assertEqual(len(self.env['dmc.audit.control'].search([('dmc_analysis_rule','!=',False)])),20)
+        self.assertEqual(len(self.env['dmc.audit.control'].search([('dmc_analysis_rule','!=',False)])),25)
 
     def test_08_source_analytics_and_read_only(self):
         a,today=self._finance_engagement()
@@ -198,19 +226,50 @@ class TestCorporateAudit(TransactionCase):
         chair=new_test_user(self.env,login='dmc_review_chair',groups='base.group_user,mgmtsystem.group_mgmtsystem_manager',company_id=c.id)
         review=self.env['mgmtsystem.review'].create({'name':'QA management review','date':fields.Datetime.now(),'company_id':c.id,'dmc_managed':True,'dmc_period_from':today.replace(day=1),'dmc_period_to':today,'dmc_reviewer_id':chair.id,'user_ids':[fields.Command.set([chair.id,self.env.uid])],'dmc_audit_ids':[fields.Command.set(a.ids)],'dmc_risk_ids':[fields.Command.set(self.program.dmc_risk_ids.ids)],'dmc_input_notes':'QA actual inputs','dmc_board_ref':'QA minutes','dmc_board_file':base64.b64encode(b'QA only, no real governance approval'),'conclusion':'QA conclusion'})
         review.action_dmc_snapshot()
-        self.assertEqual(len(review.dmc_snapshot_ids),64)
+        self.assertEqual(len(review.dmc_snapshot_ids),72)
         result=review.dmc_snapshot_ids.filtered(lambda l:l.code=='GRC02')
         self.assertEqual(result.value,'1.00')
         self.assertEqual(result.status,'محتسب')
         with self.assertRaises(AccessError):result.write({'value':'99.0'})
         with self.assertRaises(ValidationError):review.action_dmc_submit()
         review.line_ids.create({'name':'QA decision','review_id':review.id,'company_id':c.id,'decision':'QA documented no further action','dmc_decision_kind':'no_action'})
+        original=review.line_ids
+        legacy=self.env['mgmtsystem.review'].create({'name':'QA legacy review','date':fields.Datetime.now(),'company_id':c.id})
+        outsider=self.env['mgmtsystem.review.line'].create({'name':'QA external decision','review_id':legacy.id,'company_id':c.id,'decision':'QA other decision'})
+        # Drafts remain editable, but cannot acquire a decision through reparenting.
+        original.write({'decision':'QA revised draft decision'})
+        with self.assertRaises(AccessError):outsider.write({'review_id':review.id})
+        other_company=self.env['res.company'].create({'name':'QA review second company'})
+        with self.assertRaises(AccessError):original.write({'company_id':other_company.id})
         review.action_dmc_submit()
+        with self.assertRaises(AccessError):outsider.write({'review_id':review.id})
+        with self.assertRaises(AccessError):original.unlink()
         with self.assertRaises(AccessError):review.button_close()
         review.with_user(chair).button_close()
         self.assertEqual(review.state,'done')
         self.assertEqual(review.dmc_stage,'issued')
+        approval=(review.dmc_approved_by.id,review.dmc_approved_at)
+        report=self.env['ir.actions.report']
+        def render():
+            content,fmt=report._render_qweb_html('dmc_trade_quality.report_performance_review',[review.id])
+            self.assertEqual(fmt,'html')
+            return content.decode()
+        before=render()
+        self.assertIn('QA revised draft decision',before)
+        self.assertNotIn('QA external decision',before)
         with self.assertRaises(AccessError):review.line_ids.write({'decision':'tampered'})
+        with self.assertRaises(AccessError):outsider.write({'review_id':review.id})
+        with self.assertRaises(AccessError):original.unlink()
+        with self.assertRaises(AccessError):review.unlink()
+        with self.assertRaises(AccessError):self.env['mgmtsystem.review.line'].create({'name':'QA forbidden decision','review_id':review.id})
+        with self.assertRaises(AccessError):self.env['mgmtsystem.review.line'].with_context(default_review_id=review.id).create({'name':'QA context injection'})
+        with self.assertRaises(AccessError):review.write({'line_ids':[fields.Command.link(outsider.id)]})
+        self.assertEqual(review.line_ids,original)
+        self.assertEqual((review.dmc_approved_by.id,review.dmc_approved_at),approval)
+        after=render()
+        self.assertIn('QA revised draft decision',after)
+        self.assertNotIn('QA external decision',after)
+        self.assertNotIn('tampered',after)
         from ..models.performance import MetricEngine
         wizard=self.env['dmc.trade.kpi.review'].create({'company_id':c.id,'date_from':today.replace(day=1),'date_to':today})
         self.assertEqual(MetricEngine(wizard).compute('GRC11'),(1,1))
@@ -220,7 +279,8 @@ class TestCorporateAudit(TransactionCase):
         action=old.with_user(self.reviewer).action_revision()
         new=self.env['dmc.audit.risk'].browse(action['res_id'])
         self.assertEqual(new.supersedes_id,old)
-        new.with_user(self.reviewer).action_approve()
+        with self.assertRaises(AccessError):new.with_user(self.reviewer).action_approve()
+        new.action_approve()
         self.assertEqual(old.state,'closed')
         self.assertEqual(new.state,'approved')
 
@@ -257,7 +317,8 @@ class TestCorporateAudit(TransactionCase):
         act=risk.with_user(self.reviewer).action_revision()
         revised=self.env['dmc.audit.risk'].browse(act['res_id'])
         revised.write({'review_due':fields.Date.today()+timedelta(days=30)})
-        revised.with_user(self.reviewer).action_approve()
+        with self.assertRaises(AccessError):revised.with_user(self.reviewer).action_approve()
+        revised.action_approve()
         m._refresh(self.env.company)
         self.assertEqual(sig.state,'resolved')
 
@@ -308,3 +369,23 @@ class TestCorporateAudit(TransactionCase):
             pdf=dst.read_bytes()
             self.assertTrue(pdf.startswith(b'%PDF'))
             self.assertGreater(len(pdf),1000)
+
+    def test_governance_effective_initial_defaults(self):
+        for name,context in [
+            ('dmc.audit.program',{'default_state':'approved'}),
+            ('dmc.audit.program',{'default_prepared_by':self.auditee.id}),
+            ('dmc.audit.charter',{'default_state':'approved'}),
+            ('dmc.audit.charter',{'default_prepared_by':self.auditee.id}),
+            ('dmc.audit.risk',{'default_state':'approved'}),
+            ('dmc.audit.risk',{'default_approved_by':self.reviewer.id}),
+            ('dmc.audit.risk',{'default_create_uid':self.auditee.id}),
+        ]:
+            with self.subTest(model=name,context=context):
+                with self.assertRaises(AccessError):
+                    self.env[name].with_context(**context).create({})
+        risk=self.program.dmc_risk_ids
+        original=risk.control_ids
+        model=self.env['dmc.audit.risk.control']
+        with self.assertRaises(AccessError):
+            model.with_context(default_risk_id=risk.id).create({})
+        self.assertEqual(risk.control_ids,original)

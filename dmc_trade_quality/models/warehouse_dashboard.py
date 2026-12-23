@@ -20,7 +20,8 @@ class WarehousePerformance(models.TransientModel):
     receipt_hours=fields.Char(readonly=True,string='متوسط زمن الاستلام بالساعات')
     delivery_hours=fields.Char(readonly=True,string='متوسط زمن الصرف بالساعات')
     count_rows=fields.Integer(readonly=True,string='بنود الجرد المطبقة')
-    count_accuracy=fields.Char(readonly=True,string='دقة الجرد %')
+    count_matched=fields.Integer(readonly=True,string='بنود الجرد المطبقة المطابقة')
+    count_accuracy=fields.Char(readonly=True,string='نسبة مطابقة بنود الجرد المطبقة %')
     overdue=fields.Integer(readonly=True,string='الحركات المفتوحة المتأخرة الآن')
     calculated_at=fields.Datetime(readonly=True,string='وقت الاحتساب')
     timezone=fields.Char(default=lambda s:s.env.user.tz or 'Asia/Aden',readonly=True,string='المنطقة الزمنية')
@@ -59,7 +60,7 @@ class WarehousePerformance(models.TransientModel):
         countdom=self._count_domain()
         n=counts.search_count(countdom)
         matched=counts.search_count(countdom+[('matched','=',True)])
-        self.write({'received':len(inc),'delivered':len(out),'internal':len(internal),'receipt_ontime':ontime(inc),'delivery_ontime':ontime(out),'receipt_hours':cycle(inc),'delivery_hours':cycle(out),'count_rows':n,'count_accuracy':f'{matched/n*100:.2f}%' if n else '—','overdue':sm.search_count(domain+[('state','not in',['done','cancel']),('scheduled_date','<',fields.Datetime.now())]),'calculated_at':fields.Datetime.now()})
+        self.write({'received':len(inc),'delivered':len(out),'internal':len(internal),'receipt_ontime':ontime(inc),'delivery_ontime':ontime(out),'receipt_hours':cycle(inc),'delivery_hours':cycle(out),'count_rows':n,'count_matched':matched,'count_accuracy':f'{matched/n*100:.2f}%' if n else '—','overdue':sm.search_count(domain+[('state','not in',['done','cancel']),('scheduled_date','<',fields.Datetime.now())]),'calculated_at':fields.Datetime.now()})
         return {'type':'ir.actions.act_window','res_model':self._name,'res_id':self.id,'view_mode':'form','target':'current'}
     def action_stock_source(self):
         self.ensure_one();self._check();a,b=self._bounds()

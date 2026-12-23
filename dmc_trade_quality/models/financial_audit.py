@@ -27,11 +27,16 @@ RULES=[
     ('shipment_execution_integrity','مطابقة تنفيذ أرجل الشحنة المسلمة'),
     ('equipment_cost_integrity','مطابقة تكاليف المعدات مع مصادر الأستاذ'),
     ('equipment_capacity_integrity','مطابقة ساعات الإنتاج مع الإتاحة المعتمدة'),
+    ('credit_aged90','ذمم مدينة غير مسواة متأخرة أكثر من 90 يومًا'),
+    ('collection_overdue','ملفات متابعة التحصيل المتأخرة'),
+    ('sale_nonpositive','سطور البيع المؤكدة ذات قيمة صافية غير موجبة'),
+    ('stock_overreserved','حجز مخزون يتجاوز رصيد الموقع'),
+    ('environment_unreviewed','تقييم مخاطر بيئية تجاوز موعد المراجعة'),
 ]
 LIMIT=5000
 MAX_EXCEPTIONS=5000
-FINANCE_RULES={r[0] for r in RULES[:8]}|{'credit_note_origin','trip_financial_integrity','equipment_cost_integrity'}
-SNAPSHOTS={'negative_stock','receivable_overdue','asset_serial_duplicate'}
+FINANCE_RULES={r[0] for r in RULES[:8]}|{'credit_note_origin','trip_financial_integrity','equipment_cost_integrity','credit_aged90'}
+SNAPSHOTS={'negative_stock','receivable_overdue','asset_serial_duplicate','credit_aged90','collection_overdue','stock_overreserved','environment_unreviewed'}
 
 class AuditControl(models.Model):
     _inherit='dmc.audit.control'
@@ -46,6 +51,8 @@ class VerificationLine(models.Model):
     dmc_analysis_ids=fields.One2many('dmc.audit.analysis','workpaper_id',string='عمليات التحليل الموثقة')
     @api.model_create_multi
     def create(self,vals_list):
+        defaults=self.default_get(['dmc_control_id'])
+        vals_list=[dict(defaults,**vals) for vals in vals_list]
         for vals in vals_list:
             if vals.get('dmc_control_id'):
                 vals['dmc_analysis_rule']=self.env['dmc.audit.control'].browse(vals['dmc_control_id']).dmc_analysis_rule
@@ -135,7 +142,7 @@ class AnalysisLine(models.Model):
     def unlink(self):raise AccessError('إشارات التحليل محفوظة.')
     def action_open_source(self):
         self.ensure_one();self.check_access('read')
-        if self.record_model not in ('account.move','account.move.line','account.payment','account.bank.statement.line','purchase.order.line','sale.order.line','stock.quant','mrp.production','maintenance.equipment','mg.transport.trip','mg.shipment','equipment.operation.cost','equipment.operation.log'):
+        if self.record_model not in ('account.move','account.move.line','account.payment','account.bank.statement.line','purchase.order.line','sale.order.line','stock.quant','mrp.production','maintenance.equipment','mg.transport.trip','mg.shipment','equipment.operation.cost','equipment.operation.log','dmc.collection.case','dmc.audit.risk'):
             raise AccessError('نموذج المصدر غير مصرح.')
         if self.record_model not in self.env:raise ValidationError('التطبيق المصدر غير مثبت حاليًا.')
         rec=self.env[self.record_model].browse(self.record_id).exists()
@@ -218,6 +225,27 @@ class ControlEngine:
             rows=self.rows('account.move.line',[('parent_state','=','posted'),('account_id.account_type','=','asset_receivable'),('amount_residual','>',0),('date','<=',self.today)])
             out=[self.item(r,'ذمة مدينة موجبة مستحقة وغير مسوّاة',r.amount_residual) for r in rows if r.date_maturity and r.date_maturity<self.today]
             return 'account.move.line','لقطة الذمم المفتوحة الحالية فقط؛ لا تصافي الأرصدة الدائنة ولا تمثل رصيدًا تاريخيًا.',len(rows),out
+        if k=='credit_aged90':
+            from datetime import timedelta
+            rows=self.rows('account.move.line',[('parent_state','=','posted'),('account_id.account_type','=','asset_receivable'),('amount_residual','>',0),('date','<=',self.today)])
+            out=[self.item(r,'ذمة متأخرة أكثر من 90 يومًا؛ راجع التحصيل والجدارة الائتمانية',r.amount_residual) for r in rows if r.date_maturity and r.date_maturity<self.today-timedelta(days=90)]
+            return 'account.move.line','لقطة التعرض الموجب المرحل؛ الإشارة لا تمثل احتساب خسارة ائتمانية متوقعة.',len(rows),out
+        if k=='collection_overdue':
+            rows=self.rows('dmc.collection.case',[('state','!=','closed')],'account.group_account_manager')
+            out=[self.item(r,'متابعة مستحقة لم تستكمل؛ راجع المسؤول والأدلة') for r in rows if r.next_followup<self.today]
+            return 'dmc.collection.case','ملفات المتابعة المفتوحة الحالية؛ تحقق من الأدلة والسداد في المصدر الأصلي.',len(rows),out
+        if k=='sale_nonpositive':
+            rows=self.rows('sale.order.line',[('order_id.state','=','sale'),('display_type','=',False),('product_uom_qty','>',0)]+self.dt_dates('order_id.date_order'),'sales_team.group_sale_manager')
+            out=[self.item(r,'سطر بيع مؤكد بقيمة صفرية أو سالبة قبل الضريبة؛ تحقق من الاعتماد') for r in rows if r.price_subtotal<=0]
+            return 'sale.order.line','سطور أوامر البيع المؤكدة للفترة؛ العروض المجانية المعتمدة قد تكون مشروعة.',len(rows),out
+        if k=='stock_overreserved':
+            rows=self.rows('stock.quant',[('location_id.usage','=','internal'),('owner_id','=',False)],'stock.group_stock_user')
+            out=[self.item(r,'الحجز يتجاوز رصيد الكمية في الموقع') for r in rows if r.reserved_quantity>0 and float_compare(r.reserved_quantity,r.quantity,precision_rounding=r.product_id.uom_id.rounding)>0]
+            return 'stock.quant','لقطة السجلات الداخلية المملوكة؛ لا تجمع وحدات قياس مختلفة.',len(rows),out
+        if k=='environment_unreviewed':
+            rows=self.rows('dmc.audit.risk',[('state','=','approved'),('dmc_risk_category','=','environment')])
+            out=[self.item(r,'تقييم خطر بيئي معتمد لم يراجع في الموعد') for r in rows if r.review_due<self.today]
+            return 'dmc.audit.risk','تقييمات البيئة المعتمدة فقط، لا إثبات مطابقة تشريعية.',len(rows),out
         if k=='purchase_overreceipt':
             rows=self.rows('purchase.order.line',[('order_id.state','=','purchase'),('display_type','=',False)]+self.dt_dates('order_id.date_approve'),'purchase.group_purchase_manager')
             out=[self.item(r,'كمية الاستلام تجاوزت كمية الطلب؛ راجع السماح المعتمد') for r in rows if r.product_uom_id and float_compare(r.qty_received,r.product_qty,precision_rounding=r.product_uom_id.rounding)>0]

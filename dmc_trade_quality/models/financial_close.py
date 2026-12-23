@@ -3,7 +3,7 @@
 from math import isfinite
 from odoo import api,fields,models
 from odoo.exceptions import AccessError,ValidationError
-from .audit import lock
+from .audit import lock, guard_initial_defaults
 
 CATEGORIES=[('receivable','الذمم المدينة'),('payable','الذمم الدائنة'),('bank','البنوك والنقدية'),('inventory','المخزون'),('asset','الأصول الثابتة'),('other','حساب رقابي آخر')]
 TYPES={'receivable':{'asset_receivable'},'payable':{'liability_payable'},'bank':{'asset_cash','liability_credit_card'},'inventory':{'asset_current'},'asset':{'asset_fixed','asset_non_current'}}
@@ -55,6 +55,7 @@ class FinancialClose(models.Model):
             if r.action_owner_id and r.company_id not in r.action_owner_id.company_ids:raise ValidationError('مسؤول المتابعة لا يملك صلاحية الشركة.')
     @api.model_create_multi
     def create(self,vals_list):
+        guard_initial_defaults(self,vals_list,{**dict.fromkeys(self._guard,False),"state":"draft","match_state":"not_checked"})
         if any(self._guard.intersection(v)-{'state'} or v.get('state','draft')!='draft' for v in vals_list):raise AccessError('لا يجوز إدخال نتيجة مصادقة جاهزة.')
         rs=super().create(vals_list);rs._check();return rs
     def write(self,vals):

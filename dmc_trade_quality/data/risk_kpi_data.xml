@@ -1,0 +1,99 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<odoo noupdate="1">
+  <record id="kpi_risk_col09" model="dmc.trade.kpi.definition">
+    <field name="code">COL09</field>
+    <field name="area">collections</field>
+    <field name="name">نسبة الذمم المتأخرة أكثر من 90 يومًا</field>
+    <field name="unit">pct</field>
+    <field name="basis">snapshot</field>
+    <field name="direction">low</field>
+    <field name="formula">إجمالي الذمم الموجبة المتأخرة أكثر من 90 يومًا ÷ إجمالي التعرض الموجب ×100</field>
+    <field name="source">account.move.line</field>
+    <field name="limitation">لا يتضمن الأرصدة الدائنة غير المسواة؛ ليس مخصص IFRS 9.</field>
+    <field name="reference">COSO / IIA / ISO 31000 / Odoo native data</field>
+  </record>
+  <record id="kpi_risk_col06" model="dmc.trade.kpi.definition">
+    <field name="code">COL06</field>
+    <field name="area">collections</field>
+    <field name="name">تركز أكبر عميل في الذمم</field>
+    <field name="unit">pct</field>
+    <field name="basis">snapshot</field>
+    <field name="direction">low</field>
+    <field name="formula">أعلى تعرض موجب لعميل تجاري ÷ إجمالي التعرض الموجب ×100</field>
+    <field name="source">account.move.line / commercial_partner_id</field>
+    <field name="limitation">يتضمن الذمم غير المنسوبة كفئة منفصلة؛ لا يثبت التعثر.</field>
+    <field name="reference">COSO / IIA / ISO 31000 / Odoo native data</field>
+  </record>
+  <record id="kpi_risk_col07" model="dmc.trade.kpi.definition">
+    <field name="code">COL07</field>
+    <field name="area">collections</field>
+    <field name="name">ملفات التحصيل المتأخرة</field>
+    <field name="unit">count</field>
+    <field name="basis">snapshot</field>
+    <field name="direction">low</field>
+    <field name="formula">عدد ملفات المتابعة غير المغلقة التي تجاوزت موعد المتابعة</field>
+    <field name="source">dmc.collection.case</field>
+    <field name="limitation">لا يثبت عدّ الذمم الأصلية أو مبلغها.</field>
+    <field name="reference">COSO / IIA / ISO 31000 / Odoo native data</field>
+  </record>
+  <record id="kpi_risk_col08" model="dmc.trade.kpi.definition">
+    <field name="code">COL08</field>
+    <field name="area">collections</field>
+    <field name="name">وعود السداد المستحقة للمراجعة</field>
+    <field name="unit">count</field>
+    <field name="basis">snapshot</field>
+    <field name="direction">low</field>
+    <field name="formula">عدد الملفات المفتوحة بموعد وعد سابق وقيمة موجبة</field>
+    <field name="source">dmc.collection.case</field>
+    <field name="limitation">إشارة مراجعة لا تدل بذاتها على إخلال الوعد؛ تحقق من المدفوعات الجزئية.</field>
+    <field name="reference">COSO / IIA / ISO 31000 / Odoo native data</field>
+  </record>
+  <record id="kpi_risk_inv07" model="dmc.trade.kpi.definition">
+    <field name="code">INV07</field>
+    <field name="area">inventory</field>
+    <field name="name">مواضع المخزون السالب</field>
+    <field name="unit">count</field>
+    <field name="basis">snapshot</field>
+    <field name="direction">low</field>
+    <field name="formula">عدد سجلات كميات المخزون السالبة في مواقع داخلية مملوكة</field>
+    <field name="source">stock.quant</field>
+    <field name="limitation">عدد سجلات المواقع لا عدد الأصناف.</field>
+    <field name="reference">COSO / IIA / ISO 31000 / Odoo native data</field>
+  </record>
+  <record id="kpi_risk_hr06" model="dmc.trade.kpi.definition">
+    <field name="code">HR06</field>
+    <field name="area">hr</field>
+    <field name="name">سجلات حضور مفتوحة تتجاوز 24 ساعة</field>
+    <field name="unit">count</field>
+    <field name="basis">snapshot</field>
+    <field name="direction">low</field>
+    <field name="formula">عدد سجلات الحضور المفتوحة قبل 24 ساعة</field>
+    <field name="source">hr.attendance</field>
+    <field name="limitation">إشارة جودة بيانات لا تثبت مخالفة موظف.</field>
+    <field name="reference">COSO / IIA / ISO 31000 / Odoo native data</field>
+  </record>
+  <record id="kpi_risk_sal06" model="dmc.trade.kpi.definition">
+    <field name="code">SAL06</field>
+    <field name="area">sales</field>
+    <field name="name">متوسط نسبة الخصم على سطور البيع</field>
+    <field name="unit">pct</field>
+    <field name="basis">period</field>
+    <field name="direction">neutral</field>
+    <field name="formula">مجموع نسب الخصم ÷ عدد سطور البيع المؤكدة ذات كمية موجبة</field>
+    <field name="source">sale.order.line</field>
+    <field name="limitation">متوسط غير مرجح ولا يمثل هامش الربح.</field>
+    <field name="reference">COSO / IIA / ISO 31000 / Odoo native data</field>
+  </record>
+  <record id="kpi_risk_grc13" model="dmc.trade.kpi.definition">
+    <field name="code">GRC13</field>
+    <field name="area">grc</field>
+    <field name="name">المخاطر البيئية المرتفعة المعتمدة</field>
+    <field name="unit">count</field>
+    <field name="basis">snapshot</field>
+    <field name="direction">low</field>
+    <field name="formula">عدد التقييمات البيئية المعتمدة ذات درجة متبقية 15 فأكثر</field>
+    <field name="source">dmc.audit.risk</field>
+    <field name="limitation">نتيجة سجلات مقيمة فقط، لا إثبات مطابقة بيئية.</field>
+    <field name="reference">COSO / IIA / ISO 31000 / Odoo native data</field>
+  </record>
+</odoo>

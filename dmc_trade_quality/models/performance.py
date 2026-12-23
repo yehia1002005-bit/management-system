@@ -69,6 +69,8 @@ class KPITarget(models.Model):
         lock(self)
     @api.model_create_multi
     def create(self,vals_list):
+        from .audit import guard_initial_defaults
+        guard_initial_defaults(self,vals_list,{**dict.fromkeys(self._protected,False),"state":"draft"})
         if any(self._protected.intersection(v)-{"state"} or v.get("state","draft")!="draft" for v in vals_list):
             raise AccessError("لا يجوز إنشاء هدف معتمد مباشرة.")
         records=super().create(vals_list)
@@ -160,6 +162,8 @@ class KPIReview(models.TransientModel):
                     if observation:
                         v,n,status=observation.result,observation.sample_count,"verified"
                         detail="مصدر معتمد: "+observation.source_reference+"؛ "+(d.limitation or "")
+                        if d.code=="INV04":
+                            detail=("مطابقة بنود الجرد المطبقة: " if observation.operational_native else "مطابقة بنود الجرد وفق السياسة الموثقة: ")+f"{observation.numerator:g}/{observation.denominator:g}؛ "+detail
                     else:
                         status="blocked";detail="لا يوجد مصدر معتمد لنفس الشركة والفترة. "+(d.limitation or "")
             else:
@@ -168,8 +172,11 @@ class KPIReview(models.TransientModel):
                     if result is not None:v,n=result;status="measured"
                 except AccessError:status="restricted";detail="السجلات المصدرية غير متاحة للصلاحية الحالية."
                 except SourceUnavailable:status="blocked";detail="التطبيق المصدر أو القطاع غير مفعّل. "+(d.limitation or "")
-            t=targets.get(d.id) if status!="restricted" else False;has=bool(t and status in ("measured","verified"))
-            vals.append(fields.Command.create({"definition_id":d.id,"status":status,"value":v,"sample_count":n,"detail":detail,"target_set":bool(t),"target":t.value if t else 0.0,"variance":v-t.value if has else 0.0,"target_status":("متابعة" if d.direction=="neutral" else "محقق" if (v>=t.value if d.direction=="high" else v<=t.value) else "دون الهدف") if has else "غير محدد"}))
+            t=targets.get(d.id) if status!="restricted" else False;has=bool(t and status in ("measured","verified"));assessable=has and n>0 and (d.basis!="snapshot" or self.date_to==engine.today)
+            if d.basis=="snapshot":detail="لقطة وقت الاحتساب ("+str(engine.today)+")، وليست رصيد نهاية الفترة المختارة. "+detail
+            if has and d.basis=="snapshot" and self.date_to!=engine.today:detail="لا يقارن الرصيد اللحظي بهدف فترة تاريخية أو مستقبلية. "+detail
+            if status=="measured" and not n:detail="لا توجد سجلات مطابقة للنطاق؛ الصفر ليس دليل تحقق الأداء. "+detail
+            vals.append(fields.Command.create({"definition_id":d.id,"status":status,"value":v,"sample_count":n,"detail":detail,"target_set":bool(t),"target":t.value if t else 0.0,"variance":v-t.value if assessable else 0.0,"target_status":("متابعة" if d.direction=="neutral" else "محقق" if (v>=t.value if d.direction=="high" else v<=t.value) else "دون الهدف") if assessable else "لا يقارن بتاريخ الفترة" if has and d.basis=="snapshot" and self.date_to!=engine.today else "لا مجتمع قياس" if has else "غير محدد"}))
         self.line_ids.unlink();self.write({"calculated_at":fields.Datetime.now(),"line_ids":vals})
         return {"type":"ir.actions.act_window","name":"لوحة الأداء التنفيذية","res_model":self._name,"res_id":self.id,"view_mode":"form","target":"current"}
 
@@ -197,12 +204,12 @@ class KPIResult(models.TransientModel):
     target_display=fields.Char(compute="_compute_labels",string="الهدف")
     variance_display=fields.Char(compute="_compute_labels",string="الانحراف")
     target_status=fields.Char(readonly=True,string="تحقيق الهدف")
-    @api.depends("status","value","target_set","target","variance")
+    @api.depends("status","value","target_set","target","variance","sample_count","target_status")
     def _compute_labels(self):
         for r in self:
             r.value_display=f"{r.value:,.2f}" if r.status in ("measured","verified") else "—"
             r.target_display=f"{r.target:,.2f}" if r.target_set else "—"
-            r.variance_display=f"{r.variance:+,.2f}" if r.target_set and r.status in ("measured","verified") else "—"
+            r.variance_display=f"{r.variance:+,.2f}" if r.target_set and r.sample_count>0 and r.target_status in ("محقق","دون الهدف","متابعة") and r.status in ("measured","verified") else "—"
 
 class MetricEngine:
     """Company-scoped native ORM; no sudo, no arbitrary SQL."""
@@ -341,6 +348,37 @@ class MetricEngine:
         if k=="TRA01":return self.count("fleet.vehicle",self.company()+[("active","=",True)])
         if k=="TRA02":return self.total("fleet.vehicle.log.services",self.company()+[("state","=","done")]+self.dates("date"),"amount")
         if k=="TRA03":return self.count("fleet.vehicle.log.services",self.company()+[("state","=","done")]+self.dates("date"))
+        if k in ("COL09","COL06","COL07","COL08"):
+            self.require("account.group_account_manager")
+            d=self.company()+[("parent_state","=","posted"),("account_id.account_type","=","asset_receivable"),("amount_residual",">",0),("date","<=",self.today)]
+            if k=="COL09":
+                a,n=self.total("account.move.line",d,"amount_residual")
+                b,_=self.total("account.move.line",d+[("date_maturity","<",self.today-timedelta(days=90))],"amount_residual")
+                return (100*b/a,n) if a>0 else None
+            if k=="COL06":
+                # Commercial entity, not contact branches; reconcile to gross positive residual.
+                lines=self.model("account.move.line").search(d,limit=10001)
+                if len(lines)>10000:raise SourceUnavailable()
+                amounts={}
+                for l in lines:
+                    key=l.partner_id.commercial_partner_id.id or 0
+                    amounts[key]=amounts.get(key,0)+l.amount_residual
+                total=sum(amounts.values())
+                return (100*max(amounts.values())/total,len(amounts)) if total else None
+            if k=="COL07":
+                return self.count("dmc.collection.case",self.company()+[("state","!=","closed"),("next_followup","<",self.today)])
+            return self.count("dmc.collection.case",self.company()+[("state","!=","closed"),("promise_date","<",self.today),("promise_amount",">",0)])
+        if k=="INV07":
+            return self.count("stock.quant",self.company()+[("location_id.usage","=","internal"),("owner_id","=",False),("quantity","<",0)])
+        if k=="HR06":
+            self.require("hr_attendance.group_hr_attendance_manager")
+            return self.count("hr.attendance",[("employee_id.company_id","=",self.c),("check_out","=",False),("check_in","<",fields.Datetime.now()-timedelta(hours=24))])
+        if k=="SAL06":
+            rows=self.model("sale.order.line").search(self.company()+[("order_id.state","=","sale"),("display_type","=",False),("product_id","!=",False),("product_uom_qty",">",0)]+self.dates("order_id.date_order",True),limit=10001)
+            if len(rows)>10000:raise SourceUnavailable()
+            return (sum(rows.mapped("discount"))/len(rows),len(rows)) if rows else None
+        if k=="GRC13":
+            return self.count("dmc.audit.risk",self.company()+[("state","=","approved"),("dmc_risk_category","=","environment"),("residual_score",">=",15)])
         if k=="COL01":return self.receivables()
         if k=="COL02":return self.receivables(True)
         if k=="COL03":

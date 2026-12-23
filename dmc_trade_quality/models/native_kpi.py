@@ -61,6 +61,12 @@ class NativeKPIEvidence(models.Model):
         if 'operational_timezone' in vals:
             raise AccessError('المنطقة الزمنية مثبتة عند إنشاء دليل المصدر.')
         return super().write(vals)
+    @api.depends('definition_id','operational_native')
+    def _compute_definition(self):
+        super()._compute_definition()
+        for rec in self.filtered(lambda r:r.code=='INV04' and r.operational_native):
+            rec.numerator_label='بنود الجرد المطبقة المطابقة بدقة وحدة القياس'
+            rec.denominator_label='جميع تطبيقات بنود الجرد، بما فيها إعادة الجرد'
     @api.depends('code')
     def _compute_native_available(self):
         for r in self:r.native_available=r.code in ('INV04','HR04','HR05','PUR06')

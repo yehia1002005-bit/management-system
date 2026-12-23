@@ -5,6 +5,7 @@ from math import isfinite
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError, ValidationError
 from .performance import GROUPS
+from .audit import guard_initial_defaults
 
 FINANCE_CODES = {'INV05', 'INV06', 'COL05', 'FIN07'}
 PCT_CODES = {'INV04', 'HR04', 'HR05', 'SAL05', 'PUR06', 'TRA04'}
@@ -95,6 +96,7 @@ class KPIEvidence(models.Model):
 
     @api.model_create_multi
     def create(self, vals_list):
+        guard_initial_defaults(self,vals_list,{**dict.fromkeys(self._protected,False),"state":"draft"})
         if any(self._protected.intersection(v) - {'state'} or v.get('state','draft')!='draft' for v in vals_list):
             raise AccessError('لا يجوز إنشاء قياس معتمد مباشرة.')
         records=super().create(vals_list)

@@ -24,3 +24,7 @@ from . import followup
 from . import kpi_trend
 
 from . import warehouse_dashboard
+
+from . import risk_monitor
+from . import collection_case
+from . import executive_dashboard
