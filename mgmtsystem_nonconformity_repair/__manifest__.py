@@ -5,9 +5,10 @@
     "name": "Mgmtsystem Nonconformity Repair",
     "summary": """
         Bridge module between Repair and Non Conformities""",
-    "version": "19.0.1.0.1",
+    "version": "19.0.1.0.2",
     "license": "AGPL-3",
-    "author": "Escodoo,Odoo Community Association (OCA)",
+    "author": "Yahya alnajjar, Escodoo,Odoo Community Association (OCA)",
+    "maintainer": "Yahya alnajjar <y.alnajjar@outlook.sa>",
     "website": "https://github.com/OCA/management-system",
     "depends": [
         "mgmtsystem_nonconformity",

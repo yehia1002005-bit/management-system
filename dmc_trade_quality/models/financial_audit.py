@@ -174,7 +174,7 @@ class ControlEngine:
         from datetime import datetime,time,timedelta
         import pytz
         # User timezone is part of scope; actual DB timestamps are UTC.
-        tz=pytz.timezone(self.env.user.tz or 'Asia/Aden')
+        tz=pytz.timezone(self.env.context.get('tz') or self.env.user.tz or 'UTC')
         start=tz.localize(datetime.combine(self.first,time.min)).astimezone(pytz.utc).replace(tzinfo=None)
         end=tz.localize(datetime.combine(self.last+timedelta(days=1),time.min)).astimezone(pytz.utc).replace(tzinfo=None)
         return [(field,'>=',start),(field,'<',end)]

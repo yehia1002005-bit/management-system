@@ -10,8 +10,8 @@ class WarehousePerformance(models.TransientModel):
     _description='لوحة الأداء الرقابي للمستودع'
     company_id=fields.Many2one('res.company',required=True,default=lambda s:s.env.company,string='الشركة / الفرع')
     warehouse_id=fields.Many2one('stock.warehouse',required=True,string='المستودع')
-    date_from=fields.Date(required=True,default=lambda s:fields.Date.today().replace(day=1),string='بداية الفترة')
-    date_to=fields.Date(required=True,default=fields.Date.today,string='نهاية الفترة')
+    date_from=fields.Date(required=True,default=lambda s:fields.Date.context_today(s).replace(day=1),string='بداية الفترة')
+    date_to=fields.Date(required=True,default=fields.Date.context_today,string='نهاية الفترة')
     received=fields.Integer(readonly=True,string='استلامات مكتملة')
     delivered=fields.Integer(readonly=True,string='تسليمات مكتملة')
     internal=fields.Integer(readonly=True,string='تحويلات داخلية مكتملة')
@@ -24,7 +24,7 @@ class WarehousePerformance(models.TransientModel):
     count_accuracy=fields.Char(readonly=True,string='نسبة مطابقة بنود الجرد المطبقة %')
     overdue=fields.Integer(readonly=True,string='الحركات المفتوحة المتأخرة الآن')
     calculated_at=fields.Datetime(readonly=True,string='وقت الاحتساب')
-    timezone=fields.Char(default=lambda s:s.env.user.tz or 'Asia/Aden',readonly=True,string='المنطقة الزمنية')
+    timezone=fields.Char(default=lambda s:s.env.context.get('tz') or s.env.user.tz or 'UTC',readonly=True,string='المنطقة الزمنية')
     @api.constrains('company_id','warehouse_id','date_from','date_to')
     def _check(self):
         for w in self:
@@ -33,7 +33,7 @@ class WarehousePerformance(models.TransientModel):
             if w.date_from>w.date_to or (w.date_to-w.date_from).days>366 or w.date_to>fields.Date.context_today(w):
                 raise ValidationError('حدد فترة صحيحة لا تتجاوز سنة.')
     def _bounds(self):
-        tz=pytz.timezone(self.timezone or 'Asia/Aden')
+        tz=pytz.timezone(self.timezone or 'UTC')
         return (tz.localize(datetime.combine(self.date_from,time.min)).astimezone(pytz.utc).replace(tzinfo=None),tz.localize(datetime.combine(self.date_to+timedelta(days=1),time.min)).astimezone(pytz.utc).replace(tzinfo=None))
     def _picking_domain(self):
         return [('company_id','=',self.company_id.id),('picking_type_id.warehouse_id','=',self.warehouse_id.id)]

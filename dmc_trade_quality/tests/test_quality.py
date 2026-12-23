@@ -529,3 +529,21 @@ class TestTradeQuality(TransactionCase):
         self.assertTrue(review.line_ids)
         self.assertEqual(set(review.line_ids.mapped('area')),{'inventory'})
         self.assertEqual(review.measured_count+review.blocked_count+review.restricted_count,len(review.line_ids))
+
+
+    def test_21_period_timezone_utc_and_aden_boundaries(self):
+        from datetime import date, datetime
+        day=date(2020,12,23)
+        self.env.user.tz=False
+        board=self.env['dmc.warehouse.performance'].with_context(tz=False).create({
+            'company_id':self.env.company.id,'warehouse_id':self.wh.id,
+            'date_from':day,'date_to':day})
+        self.assertEqual(board.timezone,'UTC')
+        self.assertEqual(board._bounds(),(datetime(2020,12,23),datetime(2020,12,24)))
+        local=self.env['dmc.warehouse.performance'].with_context(tz='Asia/Aden').create({
+            'company_id':self.env.company.id,'warehouse_id':self.wh.id,
+            'date_from':day,'date_to':day})
+        self.assertEqual(local.timezone,'Asia/Aden')
+        self.assertEqual(local._bounds(),(datetime(2020,12,22,21),datetime(2020,12,23,21)))
+        self.assertLess(datetime(2020,12,23,22,30),board._bounds()[1])
+        self.assertGreaterEqual(datetime(2020,12,23,22,30),local._bounds()[1])

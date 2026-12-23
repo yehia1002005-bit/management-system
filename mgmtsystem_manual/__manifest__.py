@@ -3,8 +3,9 @@
 
 {
     "name": "Management System - Manual",
-    "version": "19.0.1.0.3",
-    "author": "Savoir-faire Linux,Odoo Community Association (OCA)",
+    "version": "19.0.1.0.4",
+    "author": "Yahya alnajjar, Savoir-faire Linux,Odoo Community Association (OCA)",
+    "maintainer": "Yahya alnajjar <y.alnajjar@outlook.sa>",
     "website": "https://github.com/OCA/management-system",
     "license": "AGPL-3",
     "category": "Management System",
