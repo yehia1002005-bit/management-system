@@ -25,6 +25,8 @@ class TestCorporateAudit(TransactionCase):
         risk.with_user(cls.reviewer).action_approve()
         cls.program.write({'dmc_charter_id':charter.id,'dmc_risk_ids':[fields.Command.set(risk.ids)],'dmc_board_plan_ref':'QA board decision','dmc_board_plan_evidence':evidence,'dmc_resource_plan':'QA resources','dmc_independence':'QA independence declaration'})
         cls.audit=cls.env['mgmtsystem.audit'].create({'name':'QA inventory engagement','company_id':c.id,'dmc_program_id':cls.program.id,'dmc_process_id':cls.process.id,'date':fields.Datetime.now(),'dmc_planned_end':today+timedelta(days=15),'user_id':cls.reviewer.id,'auditor_user_ids':[fields.Command.set(cls.auditor.ids)],'auditee_user_ids':[fields.Command.set(cls.auditee.ids)],'dmc_reviewer_id':cls.reviewer.id,'dmc_objective':'QA audit objective','dmc_scope':'QA inventory sample','dmc_criteria':'Approved QA controls','dmc_likelihood':4,'dmc_impact':5})
+        cls.program.write({'dmc_staff_hours':100,'dmc_budget_ref':'QA approved zero external expense','dmc_competency_ref':'QA team skills','dmc_competency_evidence':evidence})
+        cls.audit.write({'dmc_planned_hours':20,'dmc_independence_ref':'QA team independence','dmc_conflict_check':'clear'})
         cls.audit.action_dmc_load()
     def _start(self):
         self.program.with_user(self.reviewer).action_approve()
@@ -32,9 +34,9 @@ class TestCorporateAudit(TransactionCase):
         audit.action_dmc_start()
         return audit
     def _results(self,a):
-        a.line_ids.write({'dmc_result':'pass','comments':'QA test actual outcome','dmc_population':10,'dmc_sample':3,'dmc_evidence_ref':'QA workpaper'})
+        a.line_ids.write({'dmc_result':'pass','comments':'QA test actual outcome','dmc_population':10,'dmc_sample':3,'dmc_evidence_ref':'QA workpaper','dmc_population_ref':'QA source','dmc_sample_method':'judgment','dmc_sample_refs':'QA items 1,2,3'})
         a.line_ids.filtered(lambda l:l.dmc_analysis_rule).write({'dmc_result':'na','comments':'QA scenario excludes targeted native analytic test; separate test covers analytical methods','dmc_evidence_ref':'QA documented test scope'})
-        a.write({'dmc_summary':'QA conclusion, limited scope'})
+        a.write({'dmc_summary':'QA conclusion, limited scope','dmc_actual_hours':18,'dmc_hours_evidence':'QA time record'})
     def test_01_catalog_and_plan(self):
         self.assertEqual(self.env['dmc.audit.process'].search_count([]),26)
         self.assertEqual(self.env['dmc.audit.control'].search_count([]),187)
@@ -71,6 +73,16 @@ class TestCorporateAudit(TransactionCase):
         self.assertEqual(audit.line_ids,original)
         self.assertEqual(line.audit_id,legacy)
 
+    def test_resource_plan_bounds_and_sample_provenance(self):
+        self.program.write({'dmc_staff_hours':1})
+        with self.assertRaises(ValidationError): self.program.with_user(self.reviewer).action_approve()
+        self.program.write({'dmc_staff_hours':100})
+        a=self._start();self._results(a)
+        manual=a.line_ids.filtered(lambda l:not l.dmc_analysis_rule)[:1]
+        manual.write({'dmc_population_ref':False})
+        with self.assertRaises(ValidationError):a.action_dmc_submit()
+        manual.write({'dmc_population_ref':'QA source'})
+        a.action_dmc_submit();self.assertEqual(a.dmc_stage,'review')
     def test_02_independent_review_and_locked_audit(self):
         a=self._start()
         with self.assertRaises(AccessError):a.write({'state':'done'})
@@ -102,6 +114,21 @@ class TestCorporateAudit(TransactionCase):
         with self.assertRaises(AccessError):nc.write({'description':'changed'})
         a.action_dmc_submit();a.with_user(self.reviewer).button_close()
         self.assertEqual(a.dmc_open_findings,1)
+    def test_audit_finding_provenance_and_confidentiality(self):
+        a=self._start(); self._results(a)
+        lm=self.env['mgmtsystem.verification.line']
+        self.assertFalse(lm.with_user(self.auditee).search([('audit_id','=',a.id)]))
+        self.assertTrue(lm.with_user(self.reviewer).search([('audit_id','=',a.id)]))
+        nc=self.env['mgmtsystem.nonconformity'].with_user(self.auditee)
+        vals={'name':'QA provenance','description':'QA ordinary NC','company_id':a.company_id.id,'partner_id':a.company_id.partner_id.id,'responsible_user_id':self.auditee.id}
+        with self.assertRaises(AccessError): nc.create(dict(vals,dmc_audit_due_date=fields.Date.today(),dmc_audit_severity='high'))
+        with self.assertRaises(AccessError): nc.with_context(default_dmc_audit_due_date=fields.Date.today()).create(vals)
+        ordinary=nc.create(vals); self.assertFalse(ordinary.dmc_audit_due_date)
+        line=a.line_ids[0]
+        line.write({'dmc_result':'fail','comments':'QA variance','dmc_cause':'QA cause','dmc_effect':'QA impact','dmc_recommendation':'QA reconcile','dmc_severity':'high','dmc_owner_id':self.auditee.id,'dmc_due_date':fields.Date.today()+timedelta(days=10)})
+        line.action_dmc_finding(); f=line.dmc_finding_id
+        self.assertTrue(f); self.assertEqual(f.state,'draft')
+        with self.assertRaises(AccessError): f.with_context(is_writing=True,dmc_audit_close_token='spoof').write({'closing_date':fields.Datetime.now()})
     def test_04_security_and_sample_validation(self):
         a=self._start()
         self.assertFalse(self.env['mgmtsystem.audit'].with_user(self.outsider).search([('id','=',a.id)]))
@@ -138,6 +165,8 @@ class TestCorporateAudit(TransactionCase):
         risk.with_user(self.reviewer).action_approve()
         p=self.env['dmc.audit.program'].create({'name':'QA financial programme','company_id':c.id,'date_from':today,'date_to':today+timedelta(days=30),'objective':'QA','risk_basis':'QA','exclusions':'QA','dmc_charter_id':self.program.dmc_charter_id.id,'dmc_risk_ids':[fields.Command.set(risk.ids)],'dmc_board_plan_ref':'QA decision','dmc_board_plan_evidence':self.program.dmc_board_plan_evidence,'dmc_resource_plan':'QA hours','dmc_independence':'QA no conflict'})
         a=self.env['mgmtsystem.audit'].create({'name':'QA financial engagement','company_id':c.id,'dmc_program_id':p.id,'dmc_process_id':process.id,'date':fields.Datetime.now(),'dmc_planned_end':today+timedelta(days=10),'user_id':self.reviewer.id,'auditor_user_ids':[fields.Command.set(auditor.ids)],'auditee_user_ids':[fields.Command.set(self.auditee.ids)],'dmc_reviewer_id':self.reviewer.id,'dmc_objective':'QA financial','dmc_scope':'QA test sample','dmc_criteria':'QA approved','dmc_likelihood':4,'dmc_impact':5})
+        p.write({'dmc_staff_hours':100,'dmc_budget_ref':'QA approved zero external expense','dmc_competency_ref':'QA team skills','dmc_competency_evidence':self.program.dmc_board_plan_evidence})
+        a.write({'dmc_planned_hours':20,'dmc_independence_ref':'QA team independence','dmc_conflict_check':'clear'})
         a.action_dmc_load();p.with_user(self.reviewer).action_approve()
         a=a.with_user(auditor);a.action_dmc_start()
         return a,today
@@ -225,8 +254,13 @@ class TestCorporateAudit(TransactionCase):
         c=self.env.company
         chair=new_test_user(self.env,login='dmc_review_chair',groups='base.group_user,mgmtsystem.group_mgmtsystem_manager',company_id=c.id)
         review=self.env['mgmtsystem.review'].create({'name':'QA management review','date':fields.Datetime.now(),'company_id':c.id,'dmc_managed':True,'dmc_period_from':today.replace(day=1),'dmc_period_to':today,'dmc_reviewer_id':chair.id,'user_ids':[fields.Command.set([chair.id,self.env.uid])],'dmc_audit_ids':[fields.Command.set(a.ids)],'dmc_risk_ids':[fields.Command.set(self.program.dmc_risk_ids.ids)],'dmc_input_notes':'QA actual inputs','dmc_board_ref':'QA minutes','dmc_board_file':base64.b64encode(b'QA only, no real governance approval'),'conclusion':'QA conclusion'})
+        review.write(dict({name:"QA synthetic evidence only" for name in review._structured_inputs},dmc_unscheduled_reason="QA unscheduled test"))
         review.action_dmc_snapshot()
-        self.assertEqual(len(review.dmc_snapshot_ids),72)
+        self.assertEqual(len(review.dmc_snapshot_ids),88)
+        snapshot_codes = review.dmc_snapshot_ids.mapped('code')
+        self.assertEqual(len(set(snapshot_codes)),88)
+        self.assertEqual(set(snapshot_codes),set(self.env['dmc.trade.kpi.definition'].search([]).mapped('code')))
+        self.assertTrue({f'QMS{i:02d}' for i in range(1,7)} | {f'CTL{i:02d}' for i in range(1,7)} <= set(snapshot_codes))
         result=review.dmc_snapshot_ids.filtered(lambda l:l.code=='GRC02')
         self.assertEqual(result.value,'1.00')
         self.assertEqual(result.status,'محتسب')
@@ -333,6 +367,7 @@ class TestCorporateAudit(TransactionCase):
         records=rmodel.browse()
         for index in range(2):
             record=rmodel.create({'name':'QA trend '+str(index),'date':fields.Datetime.now(),'company_id':c.id,'dmc_managed':True,'dmc_period_from':first,'dmc_period_to':last,'dmc_reviewer_id':chair.id,'user_ids':[fields.Command.set([chair.id,self.env.uid])],'dmc_input_notes':'QA source','dmc_board_ref':'QA minutes','dmc_board_file':base64.b64encode(b'QA only'),'conclusion':'QA trend'})
+            record.write(dict({name:"QA synthetic evidence only" for name in record._structured_inputs},dmc_unscheduled_reason="QA unscheduled test"))
             record.action_dmc_snapshot()
             record.line_ids.create({'name':'QA decision','review_id':record.id,'company_id':c.id,'decision':'QA decision no action','dmc_decision_kind':'no_action'})
             record.action_dmc_submit();record.with_user(chair).button_close()
@@ -341,9 +376,9 @@ class TestCorporateAudit(TransactionCase):
         result=wizard._eligible()
         self.assertEqual(len(result),1)
         self.assertEqual(result.review_id,records[-1])
-        self.assertTrue(result.numeric_valid)
-        self.assertEqual(result.numeric_value,0)
-        self.assertEqual(wizard.action_graph()['domain'],[('id','in',result.ids)])
+        self.assertFalse(result.numeric_valid)
+        self.assertEqual(result.value,'—')
+        self.assertEqual(wizard.action_graph()['domain'],[('id','in',[])])
 
     def test_15_arabic_report_pdf_real_renderer(self):
         # A transactional Odoo test cannot safely fetch its own uncommitted

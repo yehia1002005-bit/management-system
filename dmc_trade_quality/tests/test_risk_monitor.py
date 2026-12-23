@@ -154,6 +154,16 @@ class TestRiskMonitor(TransactionCase):
             self.assertIn(label,action['name'])
             self.assertEqual(w.dashboard_total,len(w.line_ids))
             self.assertLessEqual(w.dashboard_coverage,100)
+            import json
+            chart = json.loads(w.dashboard_chart_data)
+            self.assertEqual(chart['total'], w.dashboard_total)
+            self.assertEqual(sum(chart['coverage'].values()), chart['total'])
+            self.assertEqual(chart['coverage']['populated'], w.dashboard_populated)
+            self.assertEqual(chart['coverage']['empty'], w.dashboard_zero_sample)
+            self.assertEqual(chart['coverage']['blocked'], w.blocked_count)
+            self.assertEqual(chart['coverage']['restricted'], w.restricted_count)
+            self.assertEqual(chart['targets']['eligible'], w.dashboard_targets)
+            self.assertEqual(chart['targets']['eligible'] + chart['targets']['excluded'], chart['total'])
         self._entry(self.partner,100,100)
         w=R.with_user(self.manager).create({'area_filter':'collections'})
         w.action_calculate()
@@ -269,3 +279,112 @@ class TestRiskMonitor(TransactionCase):
             with self.subTest(model=name,context=context):
                 with self.assertRaises(AccessError):
                     self.env[name].with_user(self.manager).with_context(**context).create({})
+
+    def test_dashboard_chart_partition_guards(self):
+        import json
+        from types import SimpleNamespace
+        from ..models.executive_dashboard import dashboard_chart_payload
+        def line(status, sample_count=0, target_set=False, target_status='غير محدد'):
+            return SimpleNamespace(status=status, sample_count=sample_count,
+                                   target_set=target_set, target_status=target_status)
+        self.assertEqual(dashboard_chart_payload([]), {
+            'total': 0, 'coverage': {'populated': 0, 'empty': 0, 'blocked': 0, 'restricted': 0},
+            'targets': {'met': 0, 'missed': 0, 'eligible': 0, 'excluded': 0}})
+        rows = [
+            line('measured', 1, True, 'محقق'), line('verified', 7, True, 'دون الهدف'),
+            line('measured', 3, True, 'متابعة'), line('verified', 1, True, 'لا يقارن بتاريخ الفترة'),
+            line('measured', 8, False, 'محقق'), line('verified', 0, True, 'محقق'),
+            line('blocked', 1, True, 'محقق'), line('no_data'), line('restricted', 9, True, 'محقق'),
+        ]
+        payload = dashboard_chart_payload(rows)
+        self.assertEqual(payload['coverage'], {'populated': 5, 'empty': 1, 'blocked': 2, 'restricted': 1})
+        self.assertEqual(sum(payload['coverage'].values()), payload['total'])
+        self.assertEqual(payload['targets'], {'met': 1, 'missed': 1, 'eligible': 2, 'excluded': 7})
+        # Actual Odoo model data: no extra source access; restricted scope does not leak.
+        w = self.env['dmc.trade.kpi.review'].with_user(self.viewer).create({'area_filter': 'finance'})
+        self.assertEqual(json.loads(w.dashboard_chart_data)['total'], 0)
+        w.action_calculate()
+        data = json.loads(w.dashboard_chart_data)
+        self.assertEqual(data['total'], w.dashboard_total)
+        self.assertEqual(data['coverage']['restricted'], w.dashboard_total)
+        self.assertEqual(data['coverage']['populated'], 0)
+        self.assertEqual(data['targets']['eligible'], 0)
+
+    def test_workspace_auto_entry_and_source_permissions(self):
+        import json
+        from ..models.performance import WORKSPACES, AREAS, GROUPS
+        all_groups = set(GROUPS.values()) | {'base.group_user', 'mgmtsystem.group_mgmtsystem_manager'}
+        executive = new_test_user(self.env, login='qa_workspace_executive_1116',
+                                  groups=','.join(sorted(all_groups)), company_id=self.env.company.id)
+        model = self.env['dmc.trade.kpi.review'].with_user(executive)
+        for key, (label, group, codes) in WORKSPACES.items():
+            action = model.action_open_workspace(key)
+            wizard = model.browse(action['res_id'])
+            self.assertTrue(wizard.calculated_at)
+            self.assertEqual(wizard.department_scope, key)
+            self.assertEqual(set(wizard.line_ids.mapped('code')), set(codes))
+            self.assertIn(label, action['name'])
+            payload = json.loads(wizard.dashboard_chart_data)
+            self.assertEqual(len(payload['operations']), 2)
+            for plot in payload['operations']:
+                if not plot.get('unavailable'):
+                    self.assertEqual(sum(s['count'] for s in plot['segments']), plot['total'])
+        for area, label in AREAS:
+            action = model.action_open_workspace('area:' + area)
+            wizard = model.browse(action['res_id'])
+            self.assertTrue(wizard.calculated_at)
+            self.assertTrue(all(row.area == area for row in wizard.line_ids))
+        action = model.action_open_workspace('overview')
+        overview = model.browse(action['res_id'])
+        cards = json.loads(overview.dashboard_chart_data)['cards']
+        self.assertEqual(len({card['key'] for card in cards}), len(AREAS) + len(WORKSPACES))
+        self.assertEqual(len(set(overview.line_ids.mapped('code'))), len(overview.line_ids))
+        custom = model.create({'department_scope':'overview', 'date_from':self.today-timedelta(days=12),
+                               'date_to':self.today-timedelta(days=2)})
+        custom.action_calculate()
+        drill_action = custom.action_open_workspace_from_review('quality')
+        # The browser receives this dict directly from ORM RPC; the explicit
+        # serialized views array must exist for actionService.doAction.
+        serialized = json.loads(json.dumps(drill_action))
+        self.assertEqual(serialized['type'], 'ir.actions.act_window')
+        self.assertEqual(serialized['res_model'], 'dmc.trade.kpi.review')
+        self.assertEqual(serialized['views'], [[self.env.ref('dmc_trade_quality.trade_kpi_review_form').id, 'form']])
+        self.assertEqual(serialized['view_mode'], 'form')
+        self.assertEqual(serialized['target'], 'current')
+        drill = model.browse(serialized['res_id'])
+        self.assertEqual((drill.company_id, drill.date_from, drill.date_to),
+                         (custom.company_id, custom.date_from, custom.date_to))
+        with self.assertRaises(AccessError):
+            model.with_user(self.viewer).action_open_workspace('risk')
+        with self.assertRaises(AccessError):
+            model.with_user(self.viewer).action_open_workspace('control')
+        quality = model.with_user(self.viewer).action_open_workspace('quality')
+        q = model.with_user(self.viewer).browse(quality['res_id'])
+        self.assertEqual(set(q.line_ids.mapped('code')), set(WORKSPACES['quality'][2]))
+        restricted_master = model.with_user(self.viewer).action_open_workspace('overview')
+        restricted_master = model.with_user(self.viewer).browse(restricted_master['res_id'])
+        self.assertEqual(set(restricted_master.line_ids.mapped('code')), set(WORKSPACES['quality'][2]))
+        self.assertEqual([c['key'] for c in json.loads(restricted_master.dashboard_chart_data)['cards']], ['quality'])
+        restricted_master.write({'date_from': restricted_master.date_from - timedelta(days=1)})
+        self.assertFalse(restricted_master.calculated_at)
+        self.assertFalse(restricted_master.line_ids)
+
+    def test_workspace_financial_close_chart_native_scope(self):
+        import base64, json
+        self._entry(self.partner,100,10)
+        close = self.env['dmc.audit.financial.close'].with_user(self.manager).create({
+            'name':'QA workspace draft', 'category':'receivable', 'cutoff':self.today,
+            'account_id':self.ar.id, 'source_ref':'QA workspace native source',
+            'source_file':base64.b64encode(b'QA sample only'), 'source_amount':100,
+            'scope':'QA workspace control'})
+        review = self.env['dmc.trade.kpi.review'].with_user(self.manager)
+        action = review.action_open_workspace('control')
+        review = review.browse(action['res_id'])
+        line = review.line_ids.filtered(lambda r:r.code == 'CTL04')
+        self.assertEqual(line.status, 'measured')
+        self.assertGreaterEqual(line.value, 1)
+        source = line.action_open_source()
+        self.assertEqual(source['res_model'], 'dmc.audit.financial.close')
+        self.assertIn(close.id, self.env['dmc.audit.financial.close'].with_user(self.manager).search(source['domain']).ids)
+        ops = json.loads(review.dashboard_chart_data)['operations']
+        self.assertGreaterEqual(ops[1]['segments'][0]['count'], 1)

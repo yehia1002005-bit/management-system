@@ -68,7 +68,7 @@ class FollowupSignal(models.Model):
             items+=result('decision',actions,lambda r:r.date_deadline,lambda r:r.user_id,lambda r:False)
             checked.add('decision')
         if self.env.user.has_group('account.group_account_manager'):
-            items+=result('close',get('dmc.audit.financial.close',[('state','=','approved'),('match_state','=','difference'),('action_due','<',today)]),lambda r:r.action_due,lambda r:r.action_owner_id,lambda r:r.approved_by)
+            items+=result('close',get('dmc.audit.financial.close',[('state','=','approved'),('match_state','=','difference'),('retest_of_id','=',False),('remediation_closed_at','=',False),('action_due','<',today)]),lambda r:r.action_due,lambda r:r.action_owner_id,lambda r:r.approved_by)
             checked.add('close')
             items+=result('collection',get('dmc.collection.case',[('state','!=','closed'),('next_followup','<',today)]),lambda r:r.next_followup,lambda r:r.assigned_id,lambda r:False)
             items+=result('promise',get('dmc.collection.case',[('state','!=','closed'),('promise_date','<',today),('promise_amount','>',0)]),lambda r:r.promise_date,lambda r:r.assigned_id,lambda r:False)

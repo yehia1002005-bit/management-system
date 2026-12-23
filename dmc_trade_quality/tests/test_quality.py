@@ -35,6 +35,86 @@ class TestTradeQuality(TransactionCase):
             ins.line_ids[0].write({"result":"fail","note":"Defect recorded"})
         ins.action_submit()
 
+    def test_quality_policy_and_default_guard(self):
+        with self.assertRaises(AccessError):
+            self.env['stock.picking'].with_user(self.inspector).with_context(default_dmc_trade_quality_required=True).create({'picking_type_id':self.pick.picking_type_id.id})
+        with self.assertRaises(AccessError):
+            self.pick.with_user(self.approver).write({'dmc_trade_quality_required':False})
+        maker=new_test_user(self.env,login='dmc_qpolicy_maker',groups='base.group_user,mgmtsystem.group_mgmtsystem_manager,stock.group_stock_manager',company_id=self.env.company.id)
+        checker=new_test_user(self.env,login='dmc_qpolicy_checker',groups='base.group_user,mgmtsystem.group_mgmtsystem_manager,stock.group_stock_manager',company_id=self.env.company.id)
+        p=self.env['dmc.quality.policy'].with_user(maker).create({'name':'QA requirement','company_id':self.env.company.id,'operation':'incoming','product_id':self.product.id,'reason':'contract QA'})
+        with self.assertRaises(AccessError): p.action_approve()
+        p.with_user(checker).action_approve()
+        with self.assertRaises(AccessError): p.write({'reason':'changed'})
+        pick2=self.env['stock.picking'].create({'picking_type_id':self.wh.in_type_id.id,'location_id':self.pick.location_id.id,'location_dest_id':self.pick.location_dest_id.id,'partner_id':self.partner.id,'dmc_trade_quality_required':False})
+        move2=self.env['stock.move'].create({'picking_id':pick2.id,'product_id':self.product.id,'product_uom_qty':5,'product_uom':self.product.uom_id.id,'location_id':pick2.location_id.id,'location_dest_id':pick2.location_dest_id.id})
+        pick2.action_confirm()
+        line2=move2.move_line_ids[:1] or self.env['stock.move.line'].create({'picking_id':pick2.id,'move_id':move2.id,'product_id':self.product.id,'product_uom_id':self.product.uom_id.id,'quantity':5,'location_id':pick2.location_id.id,'location_dest_id':pick2.location_dest_id.id})
+        line2.quantity=5
+        self.assertFalse(pick2.dmc_trade_quality_required)
+        with self.assertRaises(ValidationError):pick2._dmc_check_quality_gate()
+
+    def test_quality_exception_independence_and_fingerprint(self):
+        ex=self.env['dmc.quality.exception'].with_user(self.inspector).create({'name':'QA concession','move_line_id':self.ml.id,'reason':'QA confirmed variance','evidence':b'cWE='})
+        with self.assertRaises(AccessError):ex.action_approve()
+        with self.assertRaises(AccessError):ex.write({'state':'approved'})
+        ex.with_user(self.approver).action_approve();self.pick._dmc_check_quality_gate()
+        self.ml.quantity+=1
+        with self.assertRaises(ValidationError):self.pick._dmc_check_quality_gate()
+
+    def test_quality_nc_link_and_close_integrity(self):
+        ins=self._inspection();self._submit(ins,True)
+        rev=ins.with_user(self.approver);rev.write({'rejection_reason':'QA defect'});rev.action_reject();nc=rev.nonconformity_id
+        with self.assertRaises(AccessError):nc.write({'dmc_trade_inspection_id':False})
+        with self.assertRaises(AccessError):nc.write({'closing_date':fields.Datetime.now()})
+        stage=self.env['mgmtsystem.nonconformity.stage'].search([('state','=','done')],limit=1)
+        with self.assertRaises(AccessError):nc.write({'stage_id':stage.id})
+        with self.assertRaises(AccessError):nc.with_user(self.approver).action_dmc_capa_close()
+
+    def test_quality_numeric_limits_and_calibration(self):
+        from datetime import timedelta
+        day=fields.Date.context_today(self.env['dmc.quality.calibration'])
+        self.template=self.env['dmc.trade.quality.template'].create({'name':'QA numeric template','material':'steel','phase':'receipt','company_id':self.env.company.id,'dmc_specification_ref':'QA contract','dmc_effective_date':day,'line_ids':[fields.Command.create({'name':'QA width','mandatory':True,'dmc_numeric':True,'dmc_unit':'mm','dmc_lower':8,'dmc_upper':12,'dmc_calibration_required':True})]})
+        rule=self.template.line_ids[0]
+        cert=self.env['dmc.quality.calibration'].with_user(self.inspector).create({'name':'QA gauge','company_id':self.env.company.id,'instrument_serial':'QA-SN','certificate_ref':'QA-CERT','calibrated_date':day-timedelta(days=2),'valid_until':day+timedelta(days=1),'lab':'QA lab','evidence':b'cWE='})
+        with self.assertRaises(AccessError):cert.action_approve()
+        cert.with_user(self.approver).action_approve()
+        ins=self._inspection();line=ins.line_ids.filtered(lambda l:l.dmc_template_line_id==rule);self.assertEqual(len(line),1)
+        ins.line_ids.write({'result':'pass'})
+        with self.assertRaises(ValidationError):ins.action_submit()
+        line.write({'dmc_numeric_recorded':True,'dmc_numeric_value':15,'dmc_calibration_id':cert.id})
+        with self.assertRaises(ValidationError):ins.action_submit()
+        line.dmc_numeric_value=10;ins.action_submit();ins.with_user(self.approver).action_accept()
+        with self.assertRaises(AccessError):rule.write({'dmc_upper':20})
+        with self.assertRaises(AccessError):cert.write({'valid_until':day+timedelta(days=10)})
+
+    def test_quality_supplier_confirmation_guard(self):
+        from datetime import timedelta
+        day=fields.Date.context_today(self.env['purchase.order'])
+        manager=new_test_user(self.env,login='dmc_qual_policy_manager',groups='base.group_user,base.group_system,mgmtsystem.group_mgmtsystem_manager',company_id=self.env.company.id)
+        self.env.company.with_user(manager).write({'dmc_quality_require_qualification':True})
+        p=self.env['purchase.order'].create({'partner_id':self.partner.id,'company_id':self.env.company.id,'order_line':[fields.Command.create({'product_id':self.product.id,'name':'QA','product_qty':3,'product_uom_id':self.product.uom_id.id,'price_unit':10,'date_planned':fields.Datetime.now()})]})
+        with self.assertRaises(ValidationError):p.button_confirm()
+        q=self.env['dmc.quality.supplier.qualification'].with_user(self.inspector).create({'name':'QA supplier approval','company_id':self.env.company.id,'partner_id':self.partner.id,'product_id':self.product.id,'valid_from':day-timedelta(days=1),'valid_until':day+timedelta(days=1),'assessment':'QA criteria verified','evidence':b'cWE='})
+        with self.assertRaises(AccessError):q.action_approve()
+        q.with_user(self.approver).action_approve();p.button_confirm();self.assertIn(p.state,('purchase','to approve'))
+
+    def test_quality_complaint_closure_requires_evidence(self):
+        day=fields.Date.context_today(self.env['dmc.quality.complaint'])
+        c=self.env['dmc.quality.complaint'].with_user(self.inspector).create({'name':'QA complaint','company_id':self.env.company.id,'partner_id':self.partner.id,'description':'QA defect','due_date':day})
+        c.action_create_nc();self.assertTrue(c.nonconformity_id);self.assertEqual(c.nonconformity_id.res_id,c.id)
+        with self.assertRaises(ValidationError):c.with_user(self.approver).action_approve()
+        with self.assertRaises(AccessError):c.write({'nonconformity_id':False})
+        with self.assertRaises(ValidationError):c.action_create_nc()
+
+    def test_quality_document_revision_snapshot(self):
+        day=fields.Date.context_today(self.env['dmc.quality.document.revision']);doc_user=new_test_user(self.env,login='dmc_qdoc_reviewer',groups='base.group_user,mgmtsystem.group_mgmtsystem_user_manager,document_knowledge.group_document_user',company_id=self.env.company.id)
+        page=self.env['document.page'].create({'name':'QA quality procedure','company_id':self.env.company.id,'type':'content','content':'<p>QA procedure rev 1</p>'})
+        history=page.history_head;self.assertTrue(history)
+        d=self.env['dmc.quality.document.revision'].create({'name':'QA controlled document','company_id':self.env.company.id,'page_id':page.id,'history_id':history.id,'revision':'1','effective_date':day,'change_reason':'QA initial'})
+        d.with_user(doc_user).action_approve();self.assertIn('QA procedure rev 1',d.approved_content);self.assertTrue(d.current)
+        with self.assertRaises(AccessError):d.write({'approved_content':'changed'})
+
     def test_01_template_and_missing_checks(self):
         ins=self._inspection()
         self.assertEqual(len(ins.line_ids),len(self.template.line_ids))
@@ -110,14 +190,23 @@ class TestTradeQuality(TransactionCase):
 
     def test_07_kpi_catalog_and_no_fictitious_results(self):
         catalog=self.env["dmc.trade.kpi.definition"].search([])
-        self.assertEqual(len(catalog),72)
+        self.assertEqual(len(catalog),88)
         self.assertEqual(len(catalog.filtered(lambda x:x.basis=="verified")),14)
+        quality_codes={f"QMS{i:02d}" for i in range(1,7)}
+        control_codes={f"CTL{i:02d}" for i in range(1,7)}
+        new_codes=quality_codes | control_codes
+        self.assertEqual(set(catalog.filtered(lambda d:d.code.startswith(("QMS","CTL"))).mapped("code")),new_codes)
+        self.assertTrue(all(d.basis in ("period","snapshot") for d in catalog.filtered(lambda d:d.code in new_codes)))
         review=self.env["dmc.trade.kpi.review"].with_user(self.inspector).create({})
         review.action_calculate()
-        self.assertEqual(len(review.line_ids),72)
-        fin=review.line_ids.filtered(lambda l:l.area=="finance")
+        self.assertEqual(len(review.line_ids),88)
+        self.assertEqual(set(review.line_ids.mapped("code")),set(catalog.mapped("code")))
+        fin=review.line_ids.filtered(lambda l:l.area=="finance" or l.code in control_codes)
         self.assertTrue(fin and all(l.status=="restricted" for l in fin))
         self.assertTrue(all(l.value_display=="—" for l in fin))
+        quality=review.line_ids.filtered(lambda l:l.code in quality_codes)
+        self.assertEqual(set(quality.mapped("code")),quality_codes)
+        self.assertTrue(all(l.status!="restricted" for l in quality.filtered(lambda l:l.code in {"QMS01","QMS02","QMS03"})))
 
     def test_08_kpi_source_calculation_and_target(self):
         from ..models.performance import MetricEngine

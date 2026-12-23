@@ -1,0 +1,67 @@
+<odoo>
+  <!-- Global rules intersect existing company rules. Normal risk officers may see only their assigned risk records. Broader roles deliberately remain broad. -->
+  <record id="dmc_erm_risk_owner_rule" model="ir.rule">
+    <field name="name">نطاق مسؤول المخاطر</field><field name="model_id" ref="model_dmc_audit_risk"/>
+    <field name="domain_force">[(1,'=',1)] if not user.has_group('dmc_trade_quality.group_dmc_risk_officer') or user.has_group('dmc_trade_quality.group_dmc_risk_reviewer') or user.has_group('mgmtsystem.group_mgmtsystem_auditor') or user.has_group('mgmtsystem.group_mgmtsystem_user_manager') else ['|',('owner_id','=',user.id),('create_uid','=',user.id)]</field>
+    <field name="global" eval="True"/>
+  </record>
+  <record id="dmc_erm_control_owner_rule" model="ir.rule">
+    <field name="name">نطاق ضوابط مسؤول المخاطر</field><field name="model_id" ref="model_dmc_audit_risk_control"/>
+    <field name="domain_force">[(1,'=',1)] if not user.has_group('dmc_trade_quality.group_dmc_risk_officer') or user.has_group('dmc_trade_quality.group_dmc_risk_reviewer') or user.has_group('mgmtsystem.group_mgmtsystem_auditor') or user.has_group('mgmtsystem.group_mgmtsystem_user_manager') else ['|',('risk_id.owner_id','=',user.id),('risk_id.create_uid','=',user.id)]</field>
+    <field name="global" eval="True"/>
+  </record>
+  <record id="dmc_erm_appetite_company_rule" model="ir.rule">
+    <field name="name">سياسات الشهية حسب الشركة</field><field name="model_id" ref="model_dmc_erm_appetite"/>
+    <field name="domain_force">[('company_id','in',company_ids)]</field><field name="global" eval="True"/>
+  </record>
+  <record id="dmc_erm_exception_company_rule" model="ir.rule">
+    <field name="name">استثناءات الشهية حسب الشركة والمالك</field><field name="model_id" ref="model_dmc_erm_exception"/>
+    <field name="domain_force">[('company_id','in',company_ids)] if user.has_group('dmc_trade_quality.group_dmc_risk_reviewer') or user.has_group('mgmtsystem.group_mgmtsystem_auditor') or user.has_group('mgmtsystem.group_mgmtsystem_user_manager') else [('company_id','in',company_ids),'|',('owner_id','=',user.id),('create_uid','=',user.id)]</field>
+    <field name="global" eval="True"/>
+  </record>
+  <record id="dmc_erm_treatment_company_rule" model="ir.rule">
+    <field name="name">معالجات المخاطر حسب الشركة والمالك</field><field name="model_id" ref="model_dmc_erm_treatment"/>
+    <field name="domain_force">[('company_id','in',company_ids)] if user.has_group('dmc_trade_quality.group_dmc_risk_reviewer') or user.has_group('mgmtsystem.group_mgmtsystem_auditor') or user.has_group('mgmtsystem.group_mgmtsystem_user_manager') else [('company_id','in',company_ids),'|',('owner_id','=',user.id),('create_uid','=',user.id)]</field>
+    <field name="global" eval="True"/>
+  </record>
+  <record id="dmc_erm_kri_company_rule" model="ir.rule">
+    <field name="name">نطاق الشركة والمالك: kri</field><field name="model_id" ref="model_dmc_erm_kri"/>
+    <field name="domain_force">[('company_id','in',company_ids)] if user.has_group('dmc_trade_quality.group_dmc_risk_reviewer') or user.has_group('mgmtsystem.group_mgmtsystem_auditor') or user.has_group('mgmtsystem.group_mgmtsystem_user_manager') else [('company_id','in',company_ids),'|',('owner_id','=',user.id),('create_uid','=',user.id)]</field>
+    <field name="global" eval="True"/>
+  </record>
+  <record id="dmc_erm_kri_reading_company_rule" model="ir.rule">
+    <field name="name">نطاق الشركة والمالك: kri_reading</field><field name="model_id" ref="model_dmc_erm_kri_reading"/>
+    <field name="domain_force">[('company_id','in',company_ids)] if user.has_group('dmc_trade_quality.group_dmc_risk_reviewer') or user.has_group('mgmtsystem.group_mgmtsystem_auditor') or user.has_group('mgmtsystem.group_mgmtsystem_user_manager') else [('company_id','in',company_ids),'|',('owner_id','=',user.id),('create_uid','=',user.id)]</field>
+    <field name="global" eval="True"/>
+  </record>
+  <record id="dmc_erm_obligation_company_rule" model="ir.rule">
+    <field name="name">نطاق الشركة والمالك: obligation</field><field name="model_id" ref="model_dmc_erm_obligation"/>
+    <field name="domain_force">[('company_id','in',company_ids)] if user.has_group('dmc_trade_quality.group_dmc_risk_reviewer') or user.has_group('mgmtsystem.group_mgmtsystem_auditor') or user.has_group('mgmtsystem.group_mgmtsystem_user_manager') else [('company_id','in',company_ids),'|',('owner_id','=',user.id),('create_uid','=',user.id)]</field>
+    <field name="global" eval="True"/>
+  </record>
+  <record id="dmc_erm_compliance_check_company_rule" model="ir.rule">
+    <field name="name">نطاق الشركة والمالك: compliance_check</field><field name="model_id" ref="model_dmc_erm_compliance_check"/>
+    <field name="domain_force">[('company_id','in',company_ids)] if user.has_group('dmc_trade_quality.group_dmc_risk_reviewer') or user.has_group('mgmtsystem.group_mgmtsystem_auditor') or user.has_group('mgmtsystem.group_mgmtsystem_user_manager') else [('company_id','in',company_ids),'|',('owner_id','=',user.id),('create_uid','=',user.id)]</field>
+    <field name="global" eval="True"/>
+  </record>
+  <record id="dmc_erm_incident_company_rule" model="ir.rule">
+    <field name="name">نطاق الشركة والمالك: incident</field><field name="model_id" ref="model_dmc_erm_incident"/>
+    <field name="domain_force">[('company_id','in',company_ids)] if user.has_group('dmc_trade_quality.group_dmc_risk_reviewer') or user.has_group('mgmtsystem.group_mgmtsystem_auditor') or user.has_group('mgmtsystem.group_mgmtsystem_user_manager') else [('company_id','in',company_ids),'|',('owner_id','=',user.id),('create_uid','=',user.id)]</field>
+    <field name="global" eval="True"/>
+  </record>
+  <record id="dmc_erm_continuity_plan_company_rule" model="ir.rule">
+    <field name="name">نطاق الشركة والمالك: continuity_plan</field><field name="model_id" ref="model_dmc_erm_continuity_plan"/>
+    <field name="domain_force">[('company_id','in',company_ids)] if user.has_group('dmc_trade_quality.group_dmc_risk_reviewer') or user.has_group('mgmtsystem.group_mgmtsystem_auditor') or user.has_group('mgmtsystem.group_mgmtsystem_user_manager') else [('company_id','in',company_ids),'|',('owner_id','=',user.id),('create_uid','=',user.id)]</field>
+    <field name="global" eval="True"/>
+  </record>
+  <record id="dmc_erm_continuity_test_company_rule" model="ir.rule">
+    <field name="name">نطاق الشركة والمالك: continuity_test</field><field name="model_id" ref="model_dmc_erm_continuity_test"/>
+    <field name="domain_force">[('company_id','in',company_ids)] if user.has_group('dmc_trade_quality.group_dmc_risk_reviewer') or user.has_group('mgmtsystem.group_mgmtsystem_auditor') or user.has_group('mgmtsystem.group_mgmtsystem_user_manager') else [('company_id','in',company_ids),'|',('owner_id','=',user.id),('create_uid','=',user.id)]</field>
+    <field name="global" eval="True"/>
+  </record>
+  <record id="dmc_erm_appetite_write_rule" model="ir.rule">
+    <field name="name">نطاق تعديل سياسة المخاطر</field><field name="model_id" ref="model_dmc_erm_appetite"/>
+    <field name="domain_force">[(1,'=',1)] if user.has_group('dmc_trade_quality.group_dmc_risk_reviewer') or user.has_group('mgmtsystem.group_mgmtsystem_user_manager') else ['|',('owner_id','=',user.id),('create_uid','=',user.id)]</field>
+    <field name="global" eval="True"/><field name="perm_read" eval="False"/>
+  </record>
+</odoo>

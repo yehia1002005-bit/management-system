@@ -1,0 +1,255 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<odoo>
+  <record id="qprof_template_numeric_form" model="ir.ui.view">
+    <field name="name">qprof_template_numeric_form</field>
+    <field name="model">dmc.trade.quality.template</field>
+    <field name="arch" type="xml">
+      <data>
+        <xpath expr="//field[@name='phase']" position="after">
+          <field name="dmc_revision"/>
+          <field name="dmc_specification_ref"/>
+          <field name="dmc_effective_date"/>
+        </xpath>
+        <xpath expr="//field[@name='line_ids']/list" position="inside">
+          <field name="dmc_numeric"/>
+          <field name="dmc_unit" optional="show"/>
+          <field name="dmc_lower" optional="show"/>
+          <field name="dmc_upper" optional="show"/>
+          <field name="dmc_calibration_required" optional="show"/>
+        </xpath>
+      </data>
+    </field>
+    <field name="inherit_id" ref="dmc_trade_quality.quality_template_form"/>
+  </record>
+  <record id="qprof_inspection_numeric_form" model="ir.ui.view">
+    <field name="name">qprof_inspection_numeric_form</field>
+    <field name="model">dmc.trade.quality.inspection</field>
+    <field name="arch" type="xml">
+      <data>
+        <xpath expr="//field[@name='line_ids']/list" position="inside">
+          <field name="dmc_template_line_id" optional="hide"/>
+          <field name="dmc_numeric" optional="show"/>
+          <field name="dmc_unit" optional="show"/>
+          <field name="dmc_lower" optional="show"/>
+          <field name="dmc_upper" optional="show"/>
+          <field name="dmc_numeric_recorded" optional="show"/>
+          <field name="dmc_numeric_value" optional="show"/>
+          <field name="dmc_calibration_id" optional="show"/>
+        </xpath>
+      </data>
+    </field>
+    <field name="inherit_id" ref="dmc_trade_quality.quality_inspection_form"/>
+  </record>
+  <record id="qprof_company_supplier_qualification" model="ir.ui.view">
+    <field name="name">qprof_company_supplier_qualification</field>
+    <field name="model">res.company</field>
+    <field name="arch" type="xml">
+      <data>
+        <xpath expr="//sheet" position="inside">
+          <group string="ضبط تأهيل الموردين" groups="mgmtsystem.group_mgmtsystem_manager">
+            <field name="dmc_quality_require_qualification"/>
+          </group>
+        </xpath>
+      </data>
+    </field>
+    <field name="inherit_id" ref="base.view_company_form"/>
+  </record>
+  <record id="qprof_calibration_list" model="ir.ui.view">
+    <field name="name">dmc.quality.calibration.list</field>
+    <field name="model">dmc.quality.calibration</field>
+    <field name="arch" type="xml">
+      <list>
+        <field name="name"/>
+        <field name="company_id"/>
+        <field name="instrument_serial"/>
+        <field name="valid_until"/>
+        <field name="state"/>
+        <field name="approved_by"/>
+      </list>
+    </field>
+  </record>
+  <record id="qprof_calibration_form" model="ir.ui.view">
+    <field name="name">dmc.quality.calibration.form</field>
+    <field name="model">dmc.quality.calibration</field>
+    <field name="arch" type="xml">
+      <form>
+        <header>
+          <button name="action_approve" type="object" string="اعتماد مستقل" groups="mgmtsystem.group_mgmtsystem_user_manager" invisible="state!='draft'" class="oe_highlight"/>
+          <field name="state" widget="statusbar"/>
+        </header>
+        <sheet>
+          <group>
+            <field name="name" readonly="state!='draft'"/>
+            <field name="company_id" readonly="state!='draft'"/>
+            <field name="instrument_serial" readonly="state!='draft'"/>
+            <field name="certificate_ref" readonly="state!='draft'"/>
+            <field name="calibrated_date" readonly="state!='draft'"/>
+            <field name="valid_until" readonly="state!='draft'"/>
+            <field name="lab" readonly="state!='draft'"/>
+            <field name="evidence" readonly="state!='draft'"/>
+            <field name="approved_by"/>
+            <field name="approved_at"/>
+          </group>
+        </sheet>
+        <chatter/>
+      </form>
+    </field>
+  </record>
+  <record id="qprof_calibration_action" model="ir.actions.act_window">
+    <field name="name">شهادات معايرة أدوات القياس</field>
+    <field name="res_model">dmc.quality.calibration</field>
+    <field name="view_mode">list,form</field>
+  </record>
+  <menuitem id="qprof_calibration_menu" name="شهادات معايرة أدوات القياس" parent="menu_dmc_workspace_quality_settings" action="qprof_calibration_action" sequence="60" groups="mgmtsystem.group_mgmtsystem_viewer"/>
+  <record id="qprof_supplier_list" model="ir.ui.view">
+    <field name="name">dmc.quality.supplier.qualification.list</field>
+    <field name="model">dmc.quality.supplier.qualification</field>
+    <field name="arch" type="xml">
+      <list>
+        <field name="name"/>
+        <field name="company_id"/>
+        <field name="partner_id"/>
+        <field name="product_id"/>
+        <field name="valid_until"/>
+        <field name="state"/>
+        <field name="approved_by"/>
+      </list>
+    </field>
+  </record>
+  <record id="qprof_supplier_form" model="ir.ui.view">
+    <field name="name">dmc.quality.supplier.qualification.form</field>
+    <field name="model">dmc.quality.supplier.qualification</field>
+    <field name="arch" type="xml">
+      <form>
+        <header>
+          <button name="action_approve" type="object" string="اعتماد مستقل" groups="mgmtsystem.group_mgmtsystem_user_manager" invisible="state!='draft'" class="oe_highlight"/>
+          <field name="state" widget="statusbar"/>
+        </header>
+        <sheet>
+          <group>
+            <field name="name" readonly="state!='draft'"/>
+            <field name="company_id" readonly="state!='draft'"/>
+            <field name="partner_id" readonly="state!='draft'"/>
+            <field name="product_id" readonly="state!='draft'"/>
+            <field name="valid_from" readonly="state!='draft'"/>
+            <field name="valid_until" readonly="state!='draft'"/>
+            <field name="assessment" readonly="state!='draft'"/>
+            <field name="evidence" readonly="state!='draft'"/>
+            <field name="approved_by"/>
+            <field name="approved_at"/>
+          </group>
+        </sheet>
+        <chatter/>
+      </form>
+    </field>
+  </record>
+  <record id="qprof_supplier_action" model="ir.actions.act_window">
+    <field name="name">تأهيل الموردين</field>
+    <field name="res_model">dmc.quality.supplier.qualification</field>
+    <field name="view_mode">list,form</field>
+  </record>
+  <menuitem id="qprof_supplier_menu" name="تأهيل الموردين" parent="menu_dmc_workspace_quality_settings" action="qprof_supplier_action" sequence="60" groups="mgmtsystem.group_mgmtsystem_viewer"/>
+  <record id="qprof_complaint_list" model="ir.ui.view">
+    <field name="name">dmc.quality.complaint.list</field>
+    <field name="model">dmc.quality.complaint</field>
+    <field name="arch" type="xml">
+      <list>
+        <field name="name"/>
+        <field name="company_id"/>
+        <field name="partner_id"/>
+        <field name="due_date"/>
+        <field name="nonconformity_id"/>
+        <field name="state"/>
+        <field name="approved_by"/>
+      </list>
+    </field>
+  </record>
+  <record id="qprof_complaint_form" model="ir.ui.view">
+    <field name="name">dmc.quality.complaint.form</field>
+    <field name="model">dmc.quality.complaint</field>
+    <field name="arch" type="xml">
+      <form>
+        <header>
+          <button name="action_approve" type="object" string="اعتماد مستقل" groups="mgmtsystem.group_mgmtsystem_user_manager" invisible="state!='draft'" class="oe_highlight"/>
+          <button name="action_create_nc" type="object" string="فتح عدم مطابقة" invisible="state!='draft' or nonconformity_id" groups="mgmtsystem.group_mgmtsystem_user"/>
+          <field name="state" widget="statusbar"/>
+        </header>
+        <sheet>
+          <group>
+            <field name="name" readonly="state!='draft'"/>
+            <field name="company_id" readonly="state!='draft'"/>
+            <field name="partner_id" readonly="state!='draft'"/>
+            <field name="sale_id" readonly="state!='draft'"/>
+            <field name="return_picking_id" readonly="state!='draft'"/>
+            <field name="received_date" readonly="state!='draft'"/>
+            <field name="due_date" readonly="state!='draft'"/>
+            <field name="description" readonly="state!='draft'"/>
+            <field name="nonconformity_id"/>
+            <field name="resolution" readonly="state!='draft'"/>
+            <field name="evidence" readonly="state!='draft'"/>
+            <field name="approved_by"/>
+            <field name="approved_at"/>
+          </group>
+        </sheet>
+        <chatter/>
+      </form>
+    </field>
+  </record>
+  <record id="qprof_complaint_action" model="ir.actions.act_window">
+    <field name="name">شكاوى الجودة</field>
+    <field name="res_model">dmc.quality.complaint</field>
+    <field name="view_mode">list,form</field>
+  </record>
+  <menuitem id="qprof_complaint_menu" name="شكاوى الجودة" parent="menu_dmc_workspace_quality" action="qprof_complaint_action" sequence="60" groups="mgmtsystem.group_mgmtsystem_viewer"/>
+  <record id="qprof_docrev_list" model="ir.ui.view">
+    <field name="name">dmc.quality.document.revision.list</field>
+    <field name="model">dmc.quality.document.revision</field>
+    <field name="arch" type="xml">
+      <list>
+        <field name="name"/>
+        <field name="company_id"/>
+        <field name="page_id"/>
+        <field name="revision"/>
+        <field name="effective_date"/>
+        <field name="current"/>
+        <field name="state"/>
+        <field name="approved_by"/>
+      </list>
+    </field>
+  </record>
+  <record id="qprof_docrev_form" model="ir.ui.view">
+    <field name="name">dmc.quality.document.revision.form</field>
+    <field name="model">dmc.quality.document.revision</field>
+    <field name="arch" type="xml">
+      <form>
+        <header>
+          <button name="action_approve" type="object" string="اعتماد مستقل" groups="mgmtsystem.group_mgmtsystem_user_manager" invisible="state!='draft'" class="oe_highlight"/>
+          <field name="state" widget="statusbar"/>
+        </header>
+        <sheet>
+          <group>
+            <field name="name" readonly="state!='draft'"/>
+            <field name="company_id" readonly="state!='draft'"/>
+            <field name="page_id" readonly="state!='draft'"/>
+            <field name="history_id" readonly="state!='draft'"/>
+            <field name="revision" readonly="state!='draft'"/>
+            <field name="effective_date" readonly="state!='draft'"/>
+            <field name="supersedes_id" readonly="state!='draft'"/>
+            <field name="change_reason" readonly="state!='draft'"/>
+            <field name="approved_content"/>
+            <field name="current"/>
+            <field name="approved_by"/>
+            <field name="approved_at"/>
+          </group>
+        </sheet>
+        <chatter/>
+      </form>
+    </field>
+  </record>
+  <record id="qprof_docrev_action" model="ir.actions.act_window">
+    <field name="name">إصدارات وثائق الجودة المعتمدة</field>
+    <field name="res_model">dmc.quality.document.revision</field>
+    <field name="view_mode">list,form</field>
+  </record>
+  <menuitem id="qprof_docrev_menu" name="إصدارات وثائق الجودة المعتمدة" parent="menu_dmc_workspace_quality_settings" action="qprof_docrev_action" sequence="60" groups="mgmtsystem.group_mgmtsystem_viewer"/>
+</odoo>

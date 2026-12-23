@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<odoo>
+  <record id="qprof_calibration_company" model="ir.rule">
+    <field name="name">شهادات معايرة أدوات القياس حسب الشركة</field>
+    <field name="model_id" ref="model_dmc_quality_calibration"/>
+    <field name="domain_force">[('company_id','in',company_ids)]</field>
+    <field name="global" eval="True"/>
+  </record>
+  <record id="qprof_supplier_company" model="ir.rule">
+    <field name="name">تأهيل الموردين حسب الشركة</field>
+    <field name="model_id" ref="model_dmc_quality_supplier_qualification"/>
+    <field name="domain_force">[('company_id','in',company_ids)]</field>
+    <field name="global" eval="True"/>
+  </record>
+  <record id="qprof_complaint_company" model="ir.rule">
+    <field name="name">شكاوى الجودة حسب الشركة</field>
+    <field name="model_id" ref="model_dmc_quality_complaint"/>
+    <field name="domain_force">[('company_id','in',company_ids)]</field>
+    <field name="global" eval="True"/>
+  </record>
+  <record id="qprof_docrev_company" model="ir.rule">
+    <field name="name">إصدارات وثائق الجودة المعتمدة حسب الشركة</field>
+    <field name="model_id" ref="model_dmc_quality_document_revision"/>
+    <field name="domain_force">[('company_id','in',company_ids)]</field>
+    <field name="global" eval="True"/>
+  </record>
+</odoo>

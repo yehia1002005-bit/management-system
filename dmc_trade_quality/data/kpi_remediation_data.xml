@@ -1,0 +1,125 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+  <data noupdate="1">
+    <record id="kpi_grc14" model="dmc.trade.kpi.definition">
+      <field name="code">GRC14</field>
+      <field name="name">نسبة المخاطر المتبقية المرتفعة</field>
+      <field name="unit">pct</field>
+      <field name="basis">snapshot</field>
+      <field name="direction">low</field>
+      <field name="formula">المخاطر المعتمدة بدرجة متبقية 15 فأعلى ÷ جميع المخاطر المعتمدة × 100</field>
+      <field name="source">سجل المخاطر</field>
+      <field name="reference">ISO 31000 / COSO</field>
+      <field name="limitation">حد تصنيفي وليس شهية مخاطر معتمدة.</field>
+      <field name="area">grc</field>
+    </record>
+    <record id="kpi_grc15" model="dmc.trade.kpi.definition">
+      <field name="code">GRC15</field>
+      <field name="name">نسبة الضوابط المختبرة</field>
+      <field name="unit">pct</field>
+      <field name="basis">snapshot</field>
+      <field name="direction">high</field>
+      <field name="formula">الضوابط التي سجلت نتيجة اختبار ÷ ضوابط المخاطر المعتمدة × 100</field>
+      <field name="source">dmc.audit.risk.control</field>
+      <field name="reference">COSO / IIA</field>
+      <field name="limitation">لا يعني فعالية كل الضوابط المختبرة.</field>
+      <field name="area">grc</field>
+    </record>
+    <record id="kpi_grc16" model="dmc.trade.kpi.definition">
+      <field name="code">GRC16</field>
+      <field name="name">نسبة الملاحظات المستحقة المغلقة في موعدها</field>
+      <field name="unit">pct</field>
+      <field name="basis">period</field>
+      <field name="direction">high</field>
+      <field name="formula">الملاحظات المستحقة خلال الفترة والمغلقة حتى الموعد ÷ جميع المستحقة حتى اليوم × 100</field>
+      <field name="source">mgmtsystem.nonconformity</field>
+      <field name="reference">IIA</field>
+      <field name="limitation">يشمل الملاحظات المفتوحة والمتأخرة ويستبعد المواعيد المستقبلية.</field>
+      <field name="area">grc</field>
+    </record>
+    <record id="kpi_grc17" model="dmc.trade.kpi.definition">
+      <field name="code">GRC17</field>
+      <field name="name">نسبة قرارات المراجعة ذات الإجراءات المنجزة</field>
+      <field name="unit">pct</field>
+      <field name="basis">snapshot</field>
+      <field name="direction">high</field>
+      <field name="formula">القرارات ذات الإجراء المغلق ÷ القرارات التنفيذية في المراجعات المعتمدة × 100</field>
+      <field name="source">mgmtsystem.review.line</field>
+      <field name="reference">ISO 9001 / COSO</field>
+      <field name="limitation">إغلاق الإجراء لا يثبت فعاليته.</field>
+      <field name="area">grc</field>
+    </record>
+    <record id="kpi_qms06" model="dmc.trade.kpi.definition">
+      <field name="code">QMS06</field>
+      <field name="name">متوسط زمن اعتماد قرار الفحص</field>
+      <field name="unit">hour</field>
+      <field name="basis">period</field>
+      <field name="direction">low</field>
+      <field name="formula">متوسط الساعات من التقديم إلى القرار للفحوصات الصادرة خلال الفترة</field>
+      <field name="source">dmc.trade.quality.inspection</field>
+      <field name="reference">ISO 9001</field>
+      <field name="limitation">يستبعد السجلات ذات التوقيت الناقص أو غير الصحيح.</field>
+      <field name="area">grc</field>
+    </record>
+    <record id="kpi_ctl06" model="dmc.trade.kpi.definition">
+      <field name="code">CTL06</field>
+      <field name="name">فروق الإقفال المعتمدة غير المسواة</field>
+      <field name="unit">count</field>
+      <field name="basis">snapshot</field>
+      <field name="direction">low</field>
+      <field name="formula">عدد المصادقات المعتمدة بفروق دون إقفال معالجة مثبت بإعادة الاختبار</field>
+      <field name="source">dmc.audit.financial.close</field>
+      <field name="reference">COSO</field>
+      <field name="limitation">لقطة حالية لمجتمع المصادقات المعتمدة بفروق وليست مبلغ الفروق.</field>
+      <field name="area">grc</field>
+    </record>
+  </data>
+  <function model="dmc.trade.kpi.definition" name="write">
+    <value eval="[ref('dmc_trade_quality.kpi_grc09')]" />
+    <value eval="{'name': 'تشغيلات التحليل المالي ذات الإشارات', 'formula': 'عدد تشغيلات قواعد الرقابة المالية التي انتهت بإشارات ضمن الفترة', 'limitation': 'مجتمع القياس: تشغيلات القواعد المالية المنتهية بلا إشارات أو بإشارات؛ تستبعد غياب البيانات. الإشارة لا تعني ثبوت المخالفة.'}" />
+  </function>
+  <function model="dmc.trade.kpi.definition" name="write">
+    <value eval="[ref('dmc_trade_quality.kpi_ctl05')]" />
+    <value eval="{'name': 'مصادقات مسودة محتسبة دون قيود مرحلة', 'basis': 'snapshot', 'formula': 'عدد المسودات ذات نتيجة غياب القيود ضمن المصادقات المسودة المحتسبة بتواريخ القطع المختارة', 'limitation': 'لقطة للحالة الحالية؛ لا يجوز اعتماد مصادقة غياب القيود ولا تعتبر مطابقة.'}" />
+  </function>
+  <function model="dmc.trade.kpi.definition" name="write">
+    <value eval="[ref('dmc_trade_quality.kpi_grc04')]" />
+    <value eval="{'limitation': 'مجتمع القياس جميع تقييمات المخاطر المعتمدة؛ حد 15 تصنيفي وليس شهية مخاطر معتمدة.'}" />
+  </function>
+  <function model="dmc.trade.kpi.definition" name="write">
+    <value eval="[ref('dmc_trade_quality.kpi_grc05')]" />
+    <value eval="{'limitation': 'مجتمع القياس جميع تقييمات المخاطر المعتمدة؛ يقيس تجاوز موعد المراجعة الحالي.'}" />
+  </function>
+  <function model="dmc.trade.kpi.definition" name="write">
+    <value eval="[ref('dmc_trade_quality.kpi_grc06')]" />
+    <value eval="{'limitation': 'مجتمع القياس جميع الملاحظات ذات موعد معالجة محدد.'}" />
+  </function>
+  <function model="dmc.trade.kpi.definition" name="write">
+    <value eval="[ref('dmc_trade_quality.kpi_grc12')]" />
+    <value eval="{'limitation': 'مجتمع القياس ضوابط المخاطر المعتمدة؛ غياب الضوابط لا يثبت السلامة.'}" />
+  </function>
+  <function model="dmc.trade.kpi.definition" name="write">
+    <value eval="[ref('dmc_trade_quality.kpi_risk_grc13')]" />
+    <value eval="{'limitation': 'مجتمع القياس المخاطر البيئية المعتمدة فقط؛ لا يمثل جميع المخاطر.'}" />
+  </function>
+  <function model="dmc.trade.kpi.definition" name="write">
+    <value eval="[ref('dmc_trade_quality.kpi_risk_col07')]" />
+    <value eval="{'limitation': 'مجتمع القياس جميع حالات متابعة التحصيل غير المغلقة.'}" />
+  </function>
+  <function model="dmc.trade.kpi.definition" name="write">
+    <value eval="[ref('dmc_trade_quality.kpi_risk_col08')]" />
+    <value eval="{'limitation': 'مجتمع القياس حالات التحصيل غير المغلقة ذات وعد إيجابي وتاريخ محدد.'}" />
+  </function>
+  <function model="dmc.trade.kpi.definition" name="write">
+    <value eval="[ref('dmc_trade_quality.kpi_risk_inv07')]" />
+    <value eval="{'limitation': 'مجتمع القياس سجلات الكميات الداخلية المملوكة للشركة؛ عدد السجلات السالبة وليس كمية المخزون.'}" />
+  </function>
+  <function model="dmc.trade.kpi.definition" name="write">
+    <value eval="[ref('dmc_trade_quality.kpi_risk_hr06')]" />
+    <value eval="{'limitation': 'مجتمع القياس الحضور المفتوح للموظفين بالشركة؛ أكثر من 24 ساعة دون خروج.'}" />
+  </function>
+  <function model="dmc.trade.kpi.definition" name="write">
+    <value eval="[ref('dmc_trade_quality.kpi_col02')]" />
+    <value eval="{'limitation': 'مجتمع القياس جميع بنود الذمم المدينة المفتوحة الموجبة حتى اليوم. المبلغ بعملة الشركة.'}" />
+  </function>
+</odoo>

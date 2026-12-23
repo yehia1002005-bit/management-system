@@ -1,0 +1,1 @@
+<odoo><record id="audit_qaip_company_rule" model="ir.rule"><field name="name">تقييم الجودة حسب الشركة</field><field name="model_id" ref="model_dmc_audit_quality_assessment"/><field name="domain_force">[('company_id','in',company_ids)]</field><field name="global" eval="True"/></record></odoo>

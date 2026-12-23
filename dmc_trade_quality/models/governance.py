@@ -119,7 +119,7 @@ class CorporateRisk(models.Model):
         return super().write(vals)
     def action_approve(self):
         self.ensure_one();self.check_access('write');lock(self)
-        if self.state!='draft' or self.owner_id==self.env.user or self.create_uid==self.env.user or not self.env.user.has_group(MANAGER):
+        if self.state!='draft' or self.owner_id==self.env.user or self.create_uid==self.env.user or not (self.env.user.has_group(MANAGER) or self.env.user.has_group('dmc_trade_quality.group_dmc_risk_reviewer')):
             raise AccessError('يتطلب تقييم الخطر اعتمادًا مستقلًا عن المعدّ المسجل ومالك الخطر.')
         if self.response=='reduce' and not self.control_ids:
             raise ValidationError('تخفيض الخطر يتطلب رقابة محددة ومالكًا وأدلة.')
@@ -136,7 +136,7 @@ class CorporateRisk(models.Model):
         return super().write({'state':'approved','approved_by':self.env.uid,'approved_at':fields.Datetime.now()})
     def action_revision(self):
         self.ensure_one();self.check_access('read')
-        if not self.env.user.has_group(MANAGER) or self.state!='approved':
+        if not (self.env.user.has_group(MANAGER) or self.env.user.has_group('dmc_trade_quality.group_dmc_risk_reviewer')) or self.state!='approved':
             raise AccessError('إعادة التقييم تحتاج صلاحية اعتماد.')
         copy=self.copy({'state':'draft','approved_by':False,'approved_at':False,'name':self.name+' / إعادة تقييم'})
         super(CorporateRisk,copy).write({'supersedes_id':self.id})
