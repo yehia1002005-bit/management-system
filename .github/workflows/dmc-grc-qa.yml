@@ -2,7 +2,7 @@ name: DMC GRC 19 Quality Gate
 
 on:
   push:
-    branches: ["dmc/grc-19.0.1.11.7-qa", "dmc/grc-19.0.1.11.8-ui-qa"]
+    branches: ["dmc/grc-19.0.1.11.7-qa", "dmc/grc-19.0.1.11.8-ui-qa", "dmc/grc-19.0.1.11.9-staging-qa"]
   workflow_dispatch:
 
 permissions:
@@ -19,7 +19,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        scenario: [clean, upgrade]
+        scenario: [clean, upgrade, full_settings]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -65,6 +65,9 @@ jobs:
           if test "$SCENARIO" = upgrade; then
             run_odoo "$RUNNER_TEMP/grc-old" -i dmc_trade_quality --load-language=ar_001 2>&1 | tee qa-logs/baseline.log
             run_odoo "$GITHUB_WORKSPACE" -u dmc_trade_quality --test-enable --test-tags=/dmc_trade_quality 2>&1 | tee qa-logs/result.log
+          elif test "$SCENARIO" = full_settings; then
+            FULL=dmc_trade_quality,document_page_approval,document_page_environment_manual,document_page_environmental_aspect,document_page_health_safety_manual,document_page_work_instruction,mgmtsystem_environment,mgmtsystem_hazard,mgmtsystem_health_safety,mgmtsystem_info_security_manual,mgmtsystem_information_security,mgmtsystem_kpi,mgmtsystem_security_event,mgmtsystem_partner,mgmtsystem_nonconformity_repair,mgmtsystem_survey
+            run_odoo "$GITHUB_WORKSPACE" -i "$FULL" --load-language=ar_001 --test-enable --test-tags=/dmc_trade_quality,/document_page_approval 2>&1 | tee qa-logs/result.log
           else
             run_odoo "$GITHUB_WORKSPACE" -i dmc_trade_quality --load-language=ar_001 --test-enable --test-tags=/dmc_trade_quality 2>&1 | tee qa-logs/result.log
           fi
@@ -77,6 +80,22 @@ jobs:
           failed, errors, ran = map(int,matches[-1])
           assert failed == errors == 0 and ran >= 83, (failed,errors,ran)
           print(f"Verified Odoo tests: {ran}, failures: {failed}, errors: {errors}")
+          PYCODE
+      - name: Verify actual installed configuration modules
+        if: matrix.scenario == 'full_settings'
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker run --rm -i --network grcqa -e HOST=grcqa-db -e USER=odoo -e PASSWORD=odoo \
+            -v "$GITHUB_WORKSPACE:/mnt/extra-addons:ro" -v "$RUNNER_TEMP/grc-deps:/mnt/qa-deps:ro" \
+            odoo:19.0 odoo shell --addons-path=/mnt/extra-addons,/mnt/qa-deps/knowledge,/mnt/qa-deps/reporting-engine,/mnt/qa-deps/server-backend,/usr/lib/python3/dist-packages/odoo/addons -d grcqa_db --no-http <<'PYCODE'
+          names = "document_page_approval document_page_environment_manual document_page_environmental_aspect document_page_health_safety_manual document_page_procedure document_page_quality_manual document_page_work_instruction mgmtsystem_action mgmtsystem_audit mgmtsystem_environment mgmtsystem_hazard mgmtsystem_health_safety mgmtsystem_info_security_manual mgmtsystem_information_security mgmtsystem_kpi mgmtsystem_nonconformity mgmtsystem_quality mgmtsystem_review mgmtsystem_security_event".split()
+          registry = {m.name:m.state for m in env['ir.module.module'].search([('name','in',names)])}
+          assert len(registry)==len(names) and all(registry[n]=='installed' for n in names), registry
+          values=env['res.config.settings'].default_get(['module_'+n for n in names])
+          assert all(values.get('module_'+n) for n in names), values
+          assert 'Yahya alnajjar' in env['ir.module.module'].search([('name','=','mgmtsystem')]).author
+          print("SETTINGS MODULES VERIFIED:",len(names), "installed and enabled")
           PYCODE
       - uses: actions/upload-artifact@v4
         if: always()

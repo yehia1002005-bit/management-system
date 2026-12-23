@@ -3,8 +3,9 @@
 
 {
     "name": "Feared Events",
-    "version": "19.0.2.0.0",
-    "author": "Savoir-faire Linux, Gray Matter Logic, Odoo Community Association (OCA)",
+    "version": "19.0.2.0.1",
+    "author": "Yahya alnajjar, Savoir-faire Linux, Gray Matter Logic, Odoo Community Association (OCA)",
+    "maintainer": "Yahya alnajjar <y.alnajjar@outlook.sa>",
     "website": "https://github.com/OCA/management-system",
     "license": "AGPL-3",
     "category": "Management Systems",

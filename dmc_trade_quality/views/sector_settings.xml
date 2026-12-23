@@ -19,6 +19,13 @@
             <field name="dmc_sector_manufacturing"/>
           </setting>
         </block>
+        <block title="بيانات الإصدار والدعم الفني" name="dmc_release_support">
+          <setting string="التطوير والتعريب" help="نظام الإدارة المؤسسية — تطوير وتجهيز النسخة العربية مع حفظ حقوق المطورين الأصليين.">
+            <div class="text-muted" dir="ltr">Yahya alnajjar</div>
+            <div dir="ltr">y.alnajjar@outlook.sa</div>
+            <div class="text-muted" dir="ltr">19.0.1.11.9</div>
+          </setting>
+        </block>
       </xpath>
       <xpath expr="//setting[field[@name='module_mgmtsystem_health_safety']]" position="attributes">
         <attribute name="help">إدارة الصحة والسلامة المهنية وفق إطار ISO 45001؛ راجع القوانين المحلية والالتزامات.</attribute>
