@@ -120,7 +120,7 @@ class TestCorporateAudit(TransactionCase):
         self.assertFalse(lm.with_user(self.auditee).search([('audit_id','=',a.id)]))
         self.assertTrue(lm.with_user(self.reviewer).search([('audit_id','=',a.id)]))
         nc=self.env['mgmtsystem.nonconformity'].with_user(self.auditee)
-        vals={'name':'QA provenance','description':'QA ordinary NC','company_id':a.company_id.id,'partner_id':a.company_id.partner_id.id,'responsible_user_id':self.auditee.id}
+        vals={'name':'QA provenance','description':'QA ordinary NC','company_id':a.company_id.id,'partner_id':a.company_id.partner_id.id,'responsible_user_id':self.auditee.id,'manager_user_id':self.reviewer.id}
         with self.assertRaises(AccessError): nc.create(dict(vals,dmc_audit_due_date=fields.Date.today(),dmc_audit_severity='high'))
         with self.assertRaises(AccessError): nc.with_context(default_dmc_audit_due_date=fields.Date.today()).create(vals)
         ordinary=nc.create(vals); self.assertFalse(ordinary.dmc_audit_due_date)

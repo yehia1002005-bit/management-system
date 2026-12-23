@@ -102,7 +102,13 @@ class TestTradeQuality(TransactionCase):
     def test_quality_complaint_closure_requires_evidence(self):
         day=fields.Date.context_today(self.env['dmc.quality.complaint'])
         c=self.env['dmc.quality.complaint'].with_user(self.inspector).create({'name':'QA complaint','company_id':self.env.company.id,'partner_id':self.partner.id,'description':'QA defect','due_date':day})
+        with self.assertRaises(ValidationError):c.action_create_nc()
+        c.write({'manager_id':self.inspector.id})
+        with self.assertRaises(ValidationError):c.action_create_nc()
+        c.write({'manager_id':self.approver.id})
         c.action_create_nc();self.assertTrue(c.nonconformity_id);self.assertEqual(c.nonconformity_id.res_id,c.id)
+        self.assertEqual(c.nonconformity_id.manager_user_id,self.approver)
+        with self.assertRaises(AccessError):c.write({'manager_id':self.inspector.id})
         with self.assertRaises(ValidationError):c.with_user(self.approver).action_approve()
         with self.assertRaises(AccessError):c.write({'nonconformity_id':False})
         with self.assertRaises(ValidationError):c.action_create_nc()

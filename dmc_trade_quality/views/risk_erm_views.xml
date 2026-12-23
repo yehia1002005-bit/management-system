@@ -19,7 +19,7 @@
     <xpath expr="//field[@name='appetite']" position="after"><field name="dmc_erm_appetite_id" domain="[('company_id','=',company_id),('category','=',dmc_risk_category)]" readonly="state != 'draft'"/><field name="dmc_erm_appetite_status" widget="badge"/></xpath>
     <xpath expr="//field[@name='control_ids']" position="after"><separator string="متابعة إجراءات المعالجة"/><field name="dmc_erm_treatment_ids" readonly="1"><list><field name="name"/><field name="owner_id"/><field name="date_due"/><field name="target_score"/><field name="outcome"/><field name="state"/></list></field></xpath>
   </field></record>
-  <record id="menu_dmc_risk" model="ir.ui.menu"><field name="groups_id" eval="[(4,ref('group_dmc_risk_officer'))]"/></record>
+  <record id="menu_dmc_risk" model="ir.ui.menu"><field name="group_ids" eval="[(4,ref('group_dmc_risk_officer'))]"/></record>
   <menuitem id="menu_dmc_erm_appetite" parent="menu_dmc_workspace_risk_settings" name="شهية المخاطر وحدود التقبل" action="dmc_erm_appetite_action" groups="group_dmc_risk_officer,mgmtsystem.group_mgmtsystem_user_manager" sequence="35"/>
   <menuitem id="menu_dmc_erm_exception" parent="menu_dmc_workspace_risk" name="استثناءات الشهية المعتمدة" action="dmc_erm_exception_action" groups="group_dmc_risk_officer,mgmtsystem.group_mgmtsystem_user_manager" sequence="22"/>
   <menuitem id="menu_dmc_erm_treatment" parent="menu_dmc_workspace_risk" name="خطط معالجة المخاطر ونتائجها" action="dmc_erm_treatment_action" groups="group_dmc_risk_officer,mgmtsystem.group_mgmtsystem_user_manager" sequence="24"/>

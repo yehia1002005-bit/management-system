@@ -158,6 +158,7 @@
         <field name="company_id"/>
         <field name="partner_id"/>
         <field name="due_date"/>
+        <field name="manager_id"/>
         <field name="nonconformity_id"/>
         <field name="state"/>
         <field name="approved_by"/>
@@ -184,6 +185,7 @@
             <field name="received_date" readonly="state!='draft'"/>
             <field name="due_date" readonly="state!='draft'"/>
             <field name="description" readonly="state!='draft'"/>
+            <field name="manager_id" readonly="state!='draft' or nonconformity_id" domain="[('active','=',True),('company_ids','in',[company_id])]"/>
             <field name="nonconformity_id"/>
             <field name="resolution" readonly="state!='draft'"/>
             <field name="evidence" readonly="state!='draft'"/>

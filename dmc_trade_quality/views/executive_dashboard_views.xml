@@ -5,24 +5,34 @@
    <xpath expr="//header" position="inside"><button name="action_open_trend" type="object" string="اتجاهات ومقارنات الفترات" groups="mgmtsystem.group_mgmtsystem_manager"/></xpath>
    <xpath expr="//sheet" position="replace">
     <sheet>
-      <div class="dmc_exec_hub">
+      <div class="dmc_exec_hub dmc_exec_v2">
         <div class="dmc_exec_hero">
           <div class="dmc_exec_kicker"><i class="fa fa-shield" aria-hidden="true"/> الحوكمة والرقابة والأداء المؤسسي</div>
           <h1><field name="dashboard_title" nolabel="1" readonly="1"/></h1>
           <p>قرارات مبنية على مؤشرات موثقة، ونتائج قابلة للتتبع من المعاملات الأصلية.</p>
         </div>
-        <group><group string="نطاق القياس"><field name="company_id"/><field name="department_scope" invisible="1"/><field name="area_filter" invisible="department_scope"/><field name="date_from"/><field name="date_to"/></group><group string="مصدر التحقق"><field name="currency_id"/><field name="timezone"/><field name="calculated_at"/></group></group>
+        <div class="dmc_exec_filter_shell" aria-label="نطاق القياس ومصدر التحقق">
+          <div class="dmc_filter_caption"><i class="fa fa-sliders" aria-hidden="true"/><strong>نطاق القياس</strong><span>الشركة والفترة المحاسبية</span></div>
+          <field name="department_scope" invisible="1"/>
+          <div class="dmc_filter_grid">
+            <div class="dmc_filter_item"><label for="company_id"/><field name="company_id" nolabel="1"/></div>
+            <div class="dmc_filter_item" invisible="department_scope"><label for="area_filter"/><field name="area_filter" nolabel="1"/></div>
+            <div class="dmc_filter_item"><label for="date_from"/><field name="date_from" nolabel="1"/></div>
+            <div class="dmc_filter_item"><label for="date_to"/><field name="date_to" nolabel="1"/></div>
+          </div>
+          <div class="dmc_filter_meta"><span><i class="fa fa-clock-o" aria-hidden="true"/> آخر احتساب: <field name="calculated_at" nolabel="1" readonly="1"/></span><span>المنطقة الزمنية: <field name="timezone" nolabel="1" readonly="1"/></span><span>عملة الشركة: <field name="currency_id" nolabel="1" readonly="1"/></span></div>
+        </div>
         <div class="dmc_exec_intro" invisible="calculated_at"><i class="fa fa-info-circle" aria-hidden="true"/> تفتح اللوحة آليًا؛ بعد تغيير الفترة أو الشركة اضغط تحديث المؤشرات. لا تعرض اللوحة قيمًا نموذجية أو افتراضية.</div>
         <div invisible="not calculated_at">
-          <div class="dmc_exec_section_heading"><span>01</span><h3>ملخص أداء الإدارة</h3></div>
+          <div class="dmc_exec_section_heading"><span>01</span><h3>ملخص المؤشرات</h3></div>
           <div class="dmc_exec_grid">
-            <div class="dmc_exec_stat dmc_stat_neutral"><i class="fa fa-th-large" aria-hidden="true"/><span>إجمالي المؤشرات</span><field name="dashboard_total" nolabel="1"/></div>
-            <div class="dmc_exec_stat dmc_stat_good"><i class="fa fa-check-circle" aria-hidden="true"/><span>لها سجلات فعلية</span><field name="dashboard_populated" nolabel="1"/></div>
-            <div class="dmc_exec_stat dmc_stat_warn"><i class="fa fa-folder-open-o" aria-hidden="true"/><span>مصدر قابل للاحتساب دون سجلات</span><field name="dashboard_zero_sample" nolabel="1"/></div><div class="dmc_exec_stat dmc_stat_warn"><i class="fa fa-database" aria-hidden="true"/><span>بيانات غير مكتملة</span><field name="blocked_count" nolabel="1"/></div>
-            <div class="dmc_exec_stat dmc_stat_neutral"><i class="fa fa-lock" aria-hidden="true"/><span>مصدر غير مصرح</span><field name="restricted_count" nolabel="1"/></div>
-            <div class="dmc_exec_stat dmc_stat_good"><i class="fa fa-bullseye" aria-hidden="true"/><span>أهداف محققة</span><field name="met_count" nolabel="1"/></div>
-            <div class="dmc_exec_stat dmc_stat_danger"><i class="fa fa-exclamation-circle" aria-hidden="true"/><span>دون المستهدف</span><field name="missed_count" nolabel="1"/></div>
-            <div class="dmc_exec_stat dmc_stat_warn"><i class="fa fa-flag-o" aria-hidden="true"/><span>قابلة للقياس بلا هدف</span><field name="dashboard_without_target" nolabel="1"/></div>
+            <div class="dmc_exec_stat dmc_stat_neutral"><div class="dmc_stat_head"><span class="dmc_stat_label">إجمالي المؤشرات</span><i class="fa fa-th-large" aria-hidden="true"/></div><div class="dmc_stat_value"><field name="dashboard_total" nolabel="1" readonly="1"/></div></div>
+            <div class="dmc_exec_stat dmc_stat_good"><div class="dmc_stat_head"><span class="dmc_stat_label">لها سجلات فعلية</span><i class="fa fa-check-circle" aria-hidden="true"/></div><div class="dmc_stat_value"><field name="dashboard_populated" nolabel="1" readonly="1"/></div></div>
+            <div class="dmc_exec_stat dmc_stat_warn"><div class="dmc_stat_head"><span class="dmc_stat_label">مصدر قابل للاحتساب دون سجلات</span><i class="fa fa-folder-open-o" aria-hidden="true"/></div><div class="dmc_stat_value"><field name="dashboard_zero_sample" nolabel="1" readonly="1"/></div></div><div class="dmc_exec_stat dmc_stat_warn"><div class="dmc_stat_head"><span class="dmc_stat_label">بيانات غير مكتملة</span><i class="fa fa-database" aria-hidden="true"/></div><div class="dmc_stat_value"><field name="blocked_count" nolabel="1" readonly="1"/></div></div>
+            <div class="dmc_exec_stat dmc_stat_neutral"><div class="dmc_stat_head"><span class="dmc_stat_label">مصدر غير مصرح</span><i class="fa fa-lock" aria-hidden="true"/></div><div class="dmc_stat_value"><field name="restricted_count" nolabel="1" readonly="1"/></div></div>
+            <div class="dmc_exec_stat dmc_stat_good"><div class="dmc_stat_head"><span class="dmc_stat_label">أهداف محققة</span><i class="fa fa-bullseye" aria-hidden="true"/></div><div class="dmc_stat_value"><field name="met_count" nolabel="1" readonly="1"/></div></div>
+            <div class="dmc_exec_stat dmc_stat_danger"><div class="dmc_stat_head"><span class="dmc_stat_label">أهداف دون المستهدف</span><i class="fa fa-exclamation-circle" aria-hidden="true"/></div><div class="dmc_stat_value"><field name="missed_count" nolabel="1" readonly="1"/></div></div>
+            <div class="dmc_exec_stat dmc_stat_warn"><div class="dmc_stat_head"><span class="dmc_stat_label">قابلة للقياس بلا هدف</span><i class="fa fa-flag-o" aria-hidden="true"/></div><div class="dmc_stat_value"><field name="dashboard_without_target" nolabel="1" readonly="1"/></div></div>
           </div>
           <field name="dashboard_chart_data" widget="dmc_dashboard_charts" readonly="1" nolabel="1"/>
           <div class="dmc_exec_rates">
@@ -33,9 +43,9 @@
           <div invisible="not dashboard_risk_available">
             <div class="dmc_exec_section_heading"><span>02</span><h3>الرقابة والمخاطر في نطاق الإدارة</h3></div>
             <div class="dmc_exec_grid dmc_exec_risk_grid">
-              <div class="dmc_exec_stat dmc_stat_danger"><i class="fa fa-warning" aria-hidden="true"/><span>مخاطر متبقية مرتفعة معتمدة</span><field name="dashboard_high_risk_label" nolabel="1"/></div>
-              <div class="dmc_exec_stat dmc_stat_warn"><i class="fa fa-clipboard" aria-hidden="true"/><span>ملاحظات تدقيق مفتوحة</span><field name="dashboard_open_findings_label" nolabel="1"/></div>
-              <div class="dmc_exec_stat dmc_stat_danger"><i class="fa fa-clock-o" aria-hidden="true"/><span>ملاحظات متأخرة</span><field name="dashboard_overdue_findings_label" nolabel="1"/></div>
+              <div class="dmc_exec_stat dmc_stat_danger"><div class="dmc_stat_head"><span class="dmc_stat_label">مخاطر متبقية مرتفعة معتمدة</span><i class="fa fa-warning" aria-hidden="true"/></div><div class="dmc_stat_value"><field name="dashboard_high_risk_label" nolabel="1" readonly="1"/></div></div>
+              <div class="dmc_exec_stat dmc_stat_warn"><div class="dmc_stat_head"><span class="dmc_stat_label">ملاحظات تدقيق مفتوحة</span><i class="fa fa-clipboard" aria-hidden="true"/></div><div class="dmc_stat_value"><field name="dashboard_open_findings_label" nolabel="1" readonly="1"/></div></div>
+              <div class="dmc_exec_stat dmc_stat_danger"><div class="dmc_stat_head"><span class="dmc_stat_label">ملاحظات متأخرة</span><i class="fa fa-clock-o" aria-hidden="true"/></div><div class="dmc_stat_value"><field name="dashboard_overdue_findings_label" nolabel="1" readonly="1"/></div></div>
             </div>
             <p class="dmc_exec_muted">لقطة من سجل المخاطر المعتمدة والملاحظات المرتبطة بمجالات التدقيق؛ شرطة (—) عند غياب مجتمع القياس، ولا تعد شهادة مطابقة.</p>
           </div>
