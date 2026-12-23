@@ -50,12 +50,12 @@ class StockQuant(models.Model):
 class NativeKPIEvidence(models.Model):
     _inherit='dmc.trade.kpi.evidence'
     operational_native=fields.Boolean(string='احتساب من السجلات التشغيلية الأصلية',default=False)
-    operational_timezone=fields.Char(readonly=True,default=lambda s:s.env.user.tz or 'Asia/Aden',copy=False,string='المنطقة الزمنية للمصدر')
+    operational_timezone=fields.Char(readonly=True,default=lambda s:s.env.context.get('tz') or s.env.user.tz or 'UTC',copy=False,string='المنطقة الزمنية للمصدر')
     native_available=fields.Boolean(compute='_compute_native_available')
     @api.model_create_multi
     def create(self,vals_list):
         for vals in vals_list:
-            vals['operational_timezone']=self.env.user.tz or 'Asia/Aden'
+            vals['operational_timezone']=self.env.context.get('tz') or self.env.user.tz or 'UTC'
         return super().create(vals_list)
     def write(self,vals):
         if 'operational_timezone' in vals:
@@ -80,7 +80,7 @@ class NativeKPIEvidence(models.Model):
             from datetime import datetime,time,timedelta
             import pytz
             # Timestamp based on actual application, not a retro-dated stock move.
-            tz=pytz.timezone(self.operational_timezone or 'Asia/Aden')
+            tz=pytz.timezone(self.operational_timezone or 'UTC')
             start=tz.localize(datetime.combine(self.date_from,time.min)).astimezone(pytz.utc).replace(tzinfo=None)
             end=tz.localize(datetime.combine(self.date_to+timedelta(days=1),time.min)).astimezone(pytz.utc).replace(tzinfo=None)
             m=self.env['dmc.kpi.inventory.count'].with_company(self.company_id)
@@ -93,7 +93,7 @@ class NativeKPIEvidence(models.Model):
             import pytz
             if not self.env.user.has_group('hr_attendance.group_hr_attendance_manager'):
                 raise AccessError('صلاحية مدير الحضور والانصراف مطلوبة.')
-            tz=pytz.timezone(self.operational_timezone or 'Asia/Aden')
+            tz=pytz.timezone(self.operational_timezone or 'UTC')
             today=fields.Datetime.now().replace(tzinfo=pytz.utc).astimezone(tz).date()
             if self.date_to>=today:
                 raise ValidationError('انتظر نهاية يوم العمل الأخير قبل احتساب الغياب.')
@@ -167,7 +167,7 @@ class NativeKPIEvidence(models.Model):
                 raise AccessError('صلاحية قراءة المخزون الأصلية مطلوبة.')
             from datetime import datetime,time,timedelta
             import pytz
-            tz=pytz.timezone(self.operational_timezone or 'Asia/Aden')
+            tz=pytz.timezone(self.operational_timezone or 'UTC')
             start=tz.localize(datetime.combine(self.date_from,time.min)).astimezone(pytz.utc).replace(tzinfo=None)
             end=tz.localize(datetime.combine(self.date_to+timedelta(days=1),time.min)).astimezone(pytz.utc).replace(tzinfo=None)
             po=self.env['purchase.order.line'].with_company(self.company_id)

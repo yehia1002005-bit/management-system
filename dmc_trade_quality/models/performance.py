@@ -179,7 +179,7 @@ class KPIReview(models.TransientModel):
     currency_id=fields.Many2one(related="company_id.currency_id",string="عملة الشركة")
     date_from=fields.Date(required=True,default=lambda s:fields.Date.context_today(s).replace(day=1),string="من تاريخ")
     date_to=fields.Date(required=True,default=fields.Date.context_today,string="إلى تاريخ")
-    timezone=fields.Char(readonly=True,default=lambda s:s.env.user.tz or "Asia/Aden",string="المنطقة الزمنية")
+    timezone=fields.Char(readonly=True,default=lambda s:s.env.context.get("tz") or s.env.user.tz or "UTC",string="المنطقة الزمنية")
     calculated_at=fields.Datetime(readonly=True,string="وقت الاحتساب")
     area_filter=fields.Selection(AREAS,string="لوحة الإدارة / المجال")
 
@@ -394,7 +394,7 @@ class MetricEngine:
     """Company-scoped native ORM; no sudo, no arbitrary SQL."""
     def __init__(self,r):
         self.r=r;self.env=r.env;self.c=r.company_id.id;self.cache={}
-        tz=pytz.timezone(r.timezone or "Asia/Aden")
+        tz=pytz.timezone(r.timezone or "UTC")
         self.start=tz.localize(datetime.combine(r.date_from,time.min)).astimezone(pytz.utc).replace(tzinfo=None)
         self.end=tz.localize(datetime.combine(r.date_to+timedelta(days=1),time.min)).astimezone(pytz.utc).replace(tzinfo=None)
         self.today=datetime.now(tz).date()
