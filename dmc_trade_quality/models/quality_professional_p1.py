@@ -168,6 +168,7 @@ class QualityComplaint(models.Model):
     _inherit=['dmc.quality.controlled.record','mail.thread']
     _check_company_auto=True
     partner_id=fields.Many2one('res.partner',required=True,check_company=True,string='العميل')
+    manager_id=fields.Many2one('res.users',string='مدير معالجة عدم المطابقة',tracking=True)
     sale_id=fields.Many2one('sale.order',check_company=True,string='أمر البيع')
     return_picking_id=fields.Many2one('stock.picking',check_company=True,string='مرتجع أو حركة التسليم المرتبطة')
     received_date=fields.Date(required=True,default=fields.Date.context_today,string='تاريخ البلاغ')
@@ -181,10 +182,17 @@ class QualityComplaint(models.Model):
     def _dmc_links(self):
         for r in self:
             if r.received_date>r.due_date or r.sale_id and r.sale_id.partner_id.commercial_partner_id!=r.partner_id.commercial_partner_id or r.return_picking_id and r.return_picking_id.partner_id.commercial_partner_id!=r.partner_id.commercial_partner_id:raise ValidationError('العميل أو مهمة المعالجة غير متطابقة مع المعاملة.')
+    def write(self,vals):
+        if 'manager_id' in vals and any(r.nonconformity_id and r.manager_id.id!=vals['manager_id'] for r in self):
+            raise AccessError('لا يجوز تغيير مدير الشكوى بعد فتح حالة عدم المطابقة.')
+        return super().write(vals)
     def action_create_nc(self):
         self.ensure_one();self.check_access('write');lock(self)
         if self.state!='draft' or self.nonconformity_id:raise ValidationError('إما أن الحالة موجودة أو الشكوى معتمدة.')
-        nc=self.env['mgmtsystem.nonconformity'].with_context({k:v for k,v in self.env.context.items() if not k.startswith('default_') and k!='is_writing'}).create({'name':'شكوى جودة - '+self.name,'company_id':self.company_id.id,'partner_id':self.partner_id.id,'description':self.description,'reference':self.name,'res_model':self._name,'res_id':self.id,'responsible_user_id':self.env.uid})
+        manager=self.manager_id
+        if not manager or not manager.active or manager==self.env.user or manager==self.create_uid or self.company_id not in manager.company_ids or not manager.with_user(manager).has_group(APPROVER):
+            raise ValidationError('حدد مدير جودة مستقلًا ومخولًا في شركة الشكوى قبل فتح حالة عدم المطابقة.')
+        nc=self.env['mgmtsystem.nonconformity'].with_context({k:v for k,v in self.env.context.items() if not k.startswith('default_') and k!='is_writing'}).create({'name':'شكوى جودة - '+self.name,'company_id':self.company_id.id,'partner_id':self.partner_id.id,'description':self.description,'reference':self.name,'res_model':self._name,'res_id':self.id,'responsible_user_id':self.env.uid,'manager_user_id':manager.id})
         return super(ControlledQualityRecord,self).write({'nonconformity_id':nc.id})
     def _dmc_validate_approval(self):
         nc=self.nonconformity_id
