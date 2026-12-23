@@ -29,6 +29,14 @@ export function buildSegments(keys, values, total) {
 }
 
 const workspaceKeys = new Set(["area:inventory","area:hr","area:sales","area:purchase","area:logistics","area:transport","area:collections","area:finance","area:grc","area:construction","area:assets","area:manufacturing","audit","review","risk","quality","control"]);
+const workspaceIcons = Object.freeze({
+    "area:inventory":"fa-cubes", "area:hr":"fa-users", "area:sales":"fa-line-chart",
+    "area:purchase":"fa-shopping-basket", "area:logistics":"fa-exchange", "area:transport":"fa-truck",
+    "area:collections":"fa-credit-card", "area:finance":"fa-calculator", "area:grc":"fa-shield",
+    "area:construction":"fa-building", "area:assets":"fa-wrench", "area:manufacturing":"fa-industry",
+    audit:"fa-check-square-o", review:"fa-calendar-check-o", risk:"fa-exclamation-triangle",
+    quality:"fa-certificate", control:"fa-balance-scale",
+});
 const tones = new Set(["neutral", "teal", "amber", "green", "red"]);
 function parseOperations(values) {
     if (!Array.isArray(values)) return [];
@@ -49,6 +57,9 @@ function parseCards(values) {
         key: v.key, title: v.title, total: count(v.total),
         populated: count(v.coverage.populated), met: count(v.targets.met), eligible: count(v.targets.eligible),
         blocked: count(v.coverage.blocked) + count(v.coverage.restricted),
+        icon: workspaceIcons[v.key],
+        coveragePercent: count(v.total) ? (100 * count(v.coverage.populated) / count(v.total)).toFixed(0) + "%" : "—",
+        coverageWidth: "width:" + (count(v.total) ? 100 * count(v.coverage.populated) / count(v.total) : 0) + "%",
     })).filter(v => v.populated <= v.total && v.met <= v.eligible && v.eligible <= v.populated);
 }
 

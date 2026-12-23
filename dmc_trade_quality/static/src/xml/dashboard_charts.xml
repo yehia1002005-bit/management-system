@@ -3,6 +3,30 @@
     <t t-name="dmc_trade_quality.DashboardCharts">
         <div class="dmc_chart_grid" dir="rtl">
             <t t-set="chart" t-value="chartData"/>
+            <section t-if="chart &amp;&amp; chart.operations.length" class="dmc_chart_panel dmc_workspace_operations" aria-label="الرسومات التشغيلية">
+                <header><div><span class="dmc_chart_overline">من سجلات العمليات الأصلية</span><h4>حالة العمليات والرقابة</h4></div></header>
+                <div class="dmc_workspace_visual_grid">
+                    <div t-foreach="chart.operations" t-as="operation" t-key="operation.key" class="dmc_workspace_visual">
+                        <h5 t-esc="operation.title"/>
+                        <small t-esc="operation.basis"/>
+                        <div t-if="operation.unavailable" class="dmc_chart_empty"><strong>المصدر غير متاح أو تغيرت البيانات أثناء الاحتساب</strong></div>
+                        <div t-elif="!operation.total" class="dmc_chart_empty"><strong>لا سجلات مطابقة للنطاق</strong></div>
+                        <t t-else="">
+                            <div class="dmc_workspace_visual_total"><strong t-esc="operation.total"/><span>سجلًا</span></div>
+                            <div class="dmc_chart_target_bar" aria-hidden="true">
+                                <div t-foreach="operation.segments" t-as="segment" t-key="segment.key" t-attf-class="dmc_chart_bar_part dmc_workspace_tone_#{segment.tone}" t-att-style="segment.width"/>
+                            </div>
+                            <ul class="dmc_chart_legend">
+                                <li t-foreach="operation.segments" t-as="segment" t-key="segment.key">
+                                    <span t-attf-class="dmc_chart_dot dmc_workspace_tone_#{segment.tone}" aria-hidden="true"/>
+                                    <span class="dmc_chart_legend_name" t-esc="segment.label"/><strong t-esc="segment.count"/>
+                                </li>
+                            </ul>
+                        </t>
+                    </div>
+                </div>
+                <p>توزيع سجلات متجانسة داخل كل رسم؛ لا تجمع نتائج الرسوم المختلفة. المصدر الأصلي في قوائم مساحة العمل وبطاقات المؤشرات.</p>
+            </section>
             <t t-if="chart &amp;&amp; chart.total">
                 <section class="dmc_chart_panel" aria-label="تحليل تغطية المؤشرات">
                     <header><div><span class="dmc_chart_overline">موثوقية البيانات</span><h4>خريطة تغطية المؤشرات</h4></div><span class="dmc_chart_badge"><t t-esc="chart.total"/> مؤشرًا</span></header>
@@ -56,37 +80,15 @@
                 <header><div><span class="dmc_chart_overline">مساحات العمل المتاحة</span><h4>لوحات جميع الإدارات</h4></div></header>
                 <div class="dmc_workspace_card_grid">
                     <button type="button" t-foreach="chart.cards" t-as="card" t-key="card.key" class="dmc_workspace_card" t-on-click="() => this.openDepartment(card.key)">
-                        <div class="dmc_workspace_card_title"><span t-esc="card.title"/><i class="fa fa-external-link" aria-hidden="true"/></div>
-                        <div class="dmc_workspace_card_counts"><strong t-esc="card.populated"/><span>من <t t-esc="card.total"/> لها مصدر فعلي</span></div>
+                        <div class="dmc_workspace_card_title"><span class="dmc_workspace_icon"><i t-attf-class="fa #{card.icon}" aria-hidden="true"/></span><span class="dmc_workspace_name" t-esc="card.title"/><i class="fa fa-angle-left dmc_workspace_arrow" aria-hidden="true"/></div>
+                        <div class="dmc_workspace_card_counts"><strong t-esc="card.populated"/><span>من <t t-esc="card.total"/> لها مصدر فعلي</span><bdi class="dmc_workspace_percent" t-esc="card.coveragePercent"/></div>
+                        <div class="dmc_workspace_meter" aria-hidden="true"><div t-att-style="card.coverageWidth"/></div>
                         <div class="dmc_workspace_card_meta"><span>محققة: <t t-esc="card.met"/> / <t t-esc="card.eligible"/></span><span>ناقصة/مقيدة: <t t-esc="card.blocked"/></span></div>
                     </button>
                 </div>
                 <p>قد تظهر المؤشرات نفسها في لوحة الحوكمة ومساحات العمل الفرعية؛ الملخص العام يحسب كل تعريف مرة واحدة. النقر يفتح لوحة الإدارة بالصلاحيات الحالية.</p>
             </section>
-            <section t-if="chart &amp;&amp; chart.operations.length" class="dmc_chart_panel dmc_workspace_operations" aria-label="الرسومات التشغيلية">
-                <header><div><span class="dmc_chart_overline">من سجلات العمليات الأصلية</span><h4>حالة العمليات والرقابة</h4></div></header>
-                <div class="dmc_workspace_visual_grid">
-                    <div t-foreach="chart.operations" t-as="operation" t-key="operation.key" class="dmc_workspace_visual">
-                        <h5 t-esc="operation.title"/>
-                        <small t-esc="operation.basis"/>
-                        <div t-if="operation.unavailable" class="dmc_chart_empty"><strong>المصدر غير متاح أو تغيرت البيانات أثناء الاحتساب</strong></div>
-                        <div t-elif="!operation.total" class="dmc_chart_empty"><strong>لا سجلات مطابقة للنطاق</strong></div>
-                        <t t-else="">
-                            <div class="dmc_workspace_visual_total"><strong t-esc="operation.total"/><span>سجلًا</span></div>
-                            <div class="dmc_chart_target_bar" aria-hidden="true">
-                                <div t-foreach="operation.segments" t-as="segment" t-key="segment.key" t-attf-class="dmc_chart_bar_part dmc_workspace_tone_#{segment.tone}" t-att-style="segment.width"/>
-                            </div>
-                            <ul class="dmc_chart_legend">
-                                <li t-foreach="operation.segments" t-as="segment" t-key="segment.key">
-                                    <span t-attf-class="dmc_chart_dot dmc_workspace_tone_#{segment.tone}" aria-hidden="true"/>
-                                    <span class="dmc_chart_legend_name" t-esc="segment.label"/><strong t-esc="segment.count"/>
-                                </li>
-                            </ul>
-                        </t>
-                    </div>
-                </div>
-                <p>توزيع سجلات متجانسة داخل كل رسم؛ لا تجمع نتائج الرسوم المختلفة. المصدر الأصلي في قوائم مساحة العمل وبطاقات المؤشرات.</p>
-            </section>
+
 
         </div>
     </t>

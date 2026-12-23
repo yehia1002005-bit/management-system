@@ -1,6 +1,6 @@
 {'name': 'إدارة الجودة والأداء والتدقيق المؤسسي',
  'summary': 'إدارة الجودة والأداء والرقابة والتدقيق المبني على المخاطر',
- 'version': '19.0.1.11.7',
+ 'version': '19.0.1.11.8',
  'author': 'Yahya alnajjar',
  'maintainer': 'Yahya alnajjar <y.alnajjar@outlook.sa>',
  'category': 'Management Systems',

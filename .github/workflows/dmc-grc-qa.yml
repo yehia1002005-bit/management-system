@@ -2,7 +2,7 @@ name: DMC GRC 19 Quality Gate
 
 on:
   push:
-    branches: ["dmc/grc-19.0.1.11.7-qa"]
+    branches: ["dmc/grc-19.0.1.11.7-qa", "dmc/grc-19.0.1.11.8-ui-qa"]
   workflow_dispatch:
 
 permissions:
