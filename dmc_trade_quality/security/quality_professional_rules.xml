@@ -1,0 +1,4 @@
+<odoo>
+<record id="quality_policy_company" model="ir.rule"><field name="name">سياسات الجودة حسب الشركة</field><field name="model_id" ref="model_dmc_quality_policy"/><field name="domain_force">[('company_id','in',company_ids)]</field><field name="global" eval="True"/></record>
+<record id="quality_exception_company" model="ir.rule"><field name="name">استثناءات الجودة حسب الشركة</field><field name="model_id" ref="model_dmc_quality_exception"/><field name="domain_force">[('company_id','in',company_ids)]</field><field name="global" eval="True"/></record>
+</odoo>

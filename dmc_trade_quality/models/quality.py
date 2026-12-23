@@ -115,6 +115,7 @@ class TradeQualityInspection(models.Model):
     def _lock_records(self):
         if not self:
             return
+        self.mapped('picking_id')._dmc_quality_serial_lock()
         self.flush_recordset()
         self.env.cr.execute("SELECT id FROM dmc_trade_quality_inspection WHERE id IN %s ORDER BY id FOR UPDATE", [tuple(self.ids)])
         self.invalidate_recordset()
@@ -182,7 +183,7 @@ class TradeQualityInspection(models.Model):
         self.template_id.check_access("read")
         if self.line_ids:
             raise UserError("تمت إضافة بنود سابقًا. احذف البنود من المسودة إذا أردت تغيير القالب.")
-        self.write({"line_ids":[fields.Command.create({"name":l.name,"mandatory":l.mandatory,"sequence":l.sequence}) for l in self.template_id.line_ids]})
+        self.write({"line_ids":[fields.Command.create({"name":l.name,"mandatory":l.mandatory,"sequence":l.sequence,"dmc_template_line_id":l.id}) for l in self.template_id.line_ids]})
 
     def action_submit(self):
         self.ensure_one()
@@ -236,7 +237,7 @@ class TradeQualityInspection(models.Model):
         if not self.rejection_reason:
             raise ValidationError("وثّق سبب الرفض قبل إصدار القرار.")
         origin = self.env.ref("dmc_trade_quality.origin_trade_inspection")
-        nc=self.env["mgmtsystem.nonconformity"].create({
+        nc=self.env["mgmtsystem.nonconformity"]._dmc_create_from_inspection(self,{
             "name":"عدم مطابقة - "+self.name,
             "company_id":self.company_id.id,"partner_id":self.partner_id.id,
             "responsible_user_id":self.submitted_by.id,"manager_user_id":self.env.user.id,
@@ -305,7 +306,8 @@ class StockPicking(models.Model):
 
     @api.model_create_multi
     def create(self,vals_list):
-        if any(v.get("dmc_trade_quality_required") for v in vals_list) and not self.env.user.has_group(APPROVER):
+        default=self.default_get(["dmc_trade_quality_required"]).get("dmc_trade_quality_required",False)
+        if any(v.get("dmc_trade_quality_required",default) for v in vals_list) and not self.env.user.has_group(APPROVER):
             raise AccessError("تفعيل شرط فحص الجودة يتطلب صلاحية اعتماد نظام الإدارة.")
         return super().create(vals_list)
 
@@ -313,6 +315,8 @@ class StockPicking(models.Model):
         if "dmc_trade_quality_required" in vals and any(bool(vals["dmc_trade_quality_required"])!=p.dmc_trade_quality_required for p in self):
             if not self.env.user.has_group(APPROVER):
                 raise AccessError("تغيير شرط فحص الجودة يتطلب صلاحية اعتماد نظام الإدارة.")
+            if not vals["dmc_trade_quality_required"] and any(self.mapped("dmc_trade_quality_required")):
+                raise AccessError("لا يجوز إلغاء شرط الفحص؛ استخدم استثناءً معتمدًا ومستقلًا لسطر الحركة.")
             if any(p.state in ("done","cancel") for p in self):
                 raise ValidationError("لا يجوز تعديل شرط الفحص على حركة مكتملة أو ملغاة.")
         return super().write(vals)

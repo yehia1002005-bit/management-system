@@ -3,7 +3,7 @@
 from calendar import monthrange
 from odoo import fields,models
 from odoo.exceptions import AccessError,ValidationError
-from .performance import GROUPS
+from .performance import kpi_has_source_access
 
 class KPITrend(models.TransientModel):
     _name='dmc.grc.kpi.trend'
@@ -15,7 +15,7 @@ class KPITrend(models.TransientModel):
     period_type=fields.Selection([('month','شهر تقويمي كامل'),('year','سنة تقويمية كاملة')],required=True,default='month',string='أساس المقارنة')
     def _eligible(self):
         self.ensure_one()
-        if self.company_id not in self.env.companies or not self.env.user.has_group(GROUPS[self.definition_id.area]):
+        if self.company_id not in self.env.companies or not kpi_has_source_access(self.env.user,self.definition_id):
             raise AccessError('صلاحية مدير التطبيق المصدر والشركة مطلوبة.')
         if self.date_from>self.date_to or (self.date_to-self.date_from).days>366*5:
             raise ValidationError('حدد فترة لا تتجاوز خمس سنوات.')
@@ -23,6 +23,10 @@ class KPITrend(models.TransientModel):
             raise ValidationError('هذا مؤشر لحظي؛ لا يمثل رصيد نهاية الفترة. راجع اللقطات المعتمدة وفق وقت الاحتساب، ولا تعرضها كمقارنة تاريخية للفترات.')
         m=self.env['dmc.grc.review.kpi'].with_company(self.company_id)
         records=m.search([('company_id','=',self.company_id.id),('definition_id','=',self.definition_id.id),('review_id.dmc_stage','=','issued'),('period_from','>=',self.date_from),('period_to','<=',self.date_to)],order='issued_at desc,id desc')
+        # GRC09 scope is narrower in the new dictionary; preserve old snapshots,
+        # but never silently compare values calculated with a different definition.
+        if self.definition_id.code=='GRC09':
+            records=records.filtered(lambda r:r.definition_revision=='2026-12-23-v2')
         seen=set();valid=m.browse()
         for r in records:
             a,b=r.period_from,r.period_to
@@ -34,5 +38,5 @@ class KPITrend(models.TransientModel):
         records=self._eligible()
         return {'type':'ir.actions.act_window','name':'اتجاه الأداء المعتمد: '+self.definition_id.name,'res_model':'dmc.grc.review.kpi','view_mode':'list','views':[(self.env.ref('dmc_trade_quality.dmc_kpi_trend_list').id,'list')],'domain':[('id','in',records.ids)],'target':'current'}
     def action_graph(self):
-        records=self._eligible().filtered('numeric_valid')
+        records=self._eligible().filtered(lambda r:r.numeric_valid and r.sample>0)
         return {'type':'ir.actions.act_window','name':'اتجاه الأداء المعتمد: '+self.definition_id.name,'res_model':'dmc.grc.review.kpi','view_mode':'graph,list,pivot','views':[(self.env.ref('dmc_trade_quality.dmc_kpi_trend_graph').id,'graph'),(self.env.ref('dmc_trade_quality.dmc_kpi_trend_list').id,'list'),(self.env.ref('dmc_trade_quality.dmc_kpi_trend_pivot').id,'pivot')],'domain':[('id','in',records.ids)],'target':'current'}

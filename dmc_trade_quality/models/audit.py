@@ -8,6 +8,8 @@ MANAGER='mgmtsystem.group_mgmtsystem_user_manager'
 CONFIG='mgmtsystem.group_mgmtsystem_manager'
 RESULTS=[('pending','لم يختبر'),('pass','مطابق / فعال'),('partial','قصور جزئي'),('fail','غير مطابق / غير فعال'),('na','غير منطبق')]
 SEVERITY=[('low','منخفضة'),('medium','متوسطة'),('high','مرتفعة'),('critical','حرجة')]
+_AUDIT_NC_CLOSE_TOKEN = object()
+
 def lock(rs):
     if rs:
         rs.flush_recordset()
@@ -144,7 +146,7 @@ class Audit(models.Model):
     dmc_open_findings=fields.Integer(compute='_compute_progress',string='ملاحظات لم تغلق')
     dmc_overdue_findings=fields.Integer(compute='_compute_progress',string='ملاحظات متأخرة')
     _dmc_protected={'dmc_stage','dmc_submitted_by','dmc_issued_by','state','closing_date'}
-    _dmc_plan_fields={'name','dmc_program_id','dmc_process_id','dmc_objective','dmc_scope','dmc_criteria','dmc_likelihood','dmc_impact','dmc_planned_end','date','company_id','system_id','user_id','auditor_user_ids','auditee_user_ids','dmc_reviewer_id'}
+    _dmc_plan_fields={'name','dmc_program_id','dmc_process_id','dmc_objective','dmc_scope','dmc_criteria','dmc_likelihood','dmc_impact','dmc_planned_end','date','company_id','system_id','user_id','auditor_user_ids','auditee_user_ids','dmc_reviewer_id','dmc_planned_hours','dmc_independence_ref','dmc_conflict_check'}
     @api.depends('dmc_likelihood','dmc_impact')
     def _compute_risk(self):
         for a in self:
@@ -175,6 +177,9 @@ class Audit(models.Model):
                 raise ValidationError('تاريخ نهاية المهمة يسبق بدايتها.')
     def _dmc_validate_plan(self):
         self.ensure_one(); self._dmc_constraints()
+        people=self.auditor_user_ids|self.auditee_user_ids|self.dmc_reviewer_id|self.user_id
+        if any(self.company_id not in u.company_ids for u in people):
+            raise ValidationError('يجب أن ينتمي جميع المشاركين إلى شركة المهمة.')
         if self.dmc_process_id.dmc_sector not in self.company_id.dmc_active_sectors():
             raise ValidationError('فعّل قطاع النشاط في إعدادات الشركة قبل اعتماد المهمة.')
         if not all([self.dmc_program_id,self.dmc_process_id,self.dmc_objective,self.dmc_scope,self.dmc_criteria,self.date,self.dmc_planned_end,self.auditor_user_ids,self.auditee_user_ids,self.dmc_reviewer_id,self.user_id]):
@@ -352,6 +357,8 @@ class VerificationLine(models.Model):
         if self.dmc_result in ['partial','fail']:
             if not all([self.dmc_cause,self.dmc_effect,self.dmc_recommendation,self.dmc_severity,self.dmc_owner_id,self.dmc_due_date]):
                 raise ValidationError('وثّق السبب والأثر والأهمية والتوصية والمسؤول والموعد.')
+            if self.audit_id.company_id not in self.dmc_owner_id.company_ids:
+                raise ValidationError('مسؤول المعالجة يجب أن ينتمي إلى شركة المهمة.')
             if require_finding and not self.dmc_finding_id:
                 raise ValidationError('أنشئ حالة عدم مطابقة مرتبطة لكل ملاحظة.')
     def action_dmc_finding(self):
@@ -360,7 +367,7 @@ class VerificationLine(models.Model):
             raise ValidationError('الملاحظة تتطلب نتيجة قصور أو عدم مطابقة غير مرتبطة سابقًا.')
         self._dmc_validate_result(False)
         a=self.audit_id
-        nc=self.env['mgmtsystem.nonconformity'].create({'name':self.dmc_control_code+' - '+self.name,'company_id':a.company_id.id,'partner_id':a.company_id.partner_id.id,'responsible_user_id':self.dmc_owner_id.id,'manager_user_id':a.dmc_reviewer_id.id,'origin_ids':[fields.Command.link(self.env.ref('dmc_trade_quality.audit_finding_origin').id)],'description':self.comments+'\nالسبب: '+self.dmc_cause+'\nالأثر: '+self.dmc_effect+'\nالتوصية: '+self.dmc_recommendation,'reference':a.reference,'res_model':a._name,'res_id':a.id,'audit_ids':[fields.Command.link(a.id)],'dmc_audit_due_date':self.dmc_due_date,'dmc_audit_severity':self.dmc_severity})
+        nc=self.env['mgmtsystem.nonconformity']._dmc_create_from_workpaper(self,{'name':self.dmc_control_code+' - '+self.name,'company_id':a.company_id.id,'partner_id':a.company_id.partner_id.id,'responsible_user_id':self.dmc_owner_id.id,'manager_user_id':a.dmc_reviewer_id.id,'origin_ids':[fields.Command.link(self.env.ref('dmc_trade_quality.audit_finding_origin').id)],'description':self.comments+'\nالسبب: '+self.dmc_cause+'\nالأثر: '+self.dmc_effect+'\nالتوصية: '+self.dmc_recommendation,'reference':a.reference,'res_model':a._name,'res_id':a.id,'audit_ids':[fields.Command.link(a.id)],'dmc_audit_due_date':self.dmc_due_date,'dmc_audit_severity':self.dmc_severity})
         super(VerificationLine,self).write({'dmc_finding_id':nc.id})
         super(Audit,a).write({'nonconformity_ids':[fields.Command.link(nc.id)]})
         return {'type':'ir.actions.act_window','name':'حالة عدم المطابقة','res_model':'mgmtsystem.nonconformity','res_id':nc.id,'view_mode':'form','target':'current'}
@@ -370,15 +377,90 @@ class AuditFinding(models.Model):
     dmc_audit_due_date=fields.Date(string='موعد معالجة ملاحظة التدقيق',index=True,tracking=True)
     dmc_audit_severity=fields.Selection(SEVERITY,string='أهمية ملاحظة التدقيق',tracking=True,index=True)
 
+    dmc_response_position=fields.Selection([('agree','موافق'),('disagree','معترض')],string='موقف الإدارة',tracking=True)
+    dmc_management_response=fields.Text(string='رد الإدارة',tracking=True)
+    dmc_response_by=fields.Many2one('res.users',readonly=True,copy=False,string='مسؤول الرد')
+    dmc_response_at=fields.Datetime(readonly=True,copy=False,string='وقت الرد')
+    dmc_retest_ref=fields.Text(tracking=True,string='أدلة إعادة الاختبار')
+    dmc_retest_result=fields.Selection([('effective','فعال'),('ineffective','غير فعال')],tracking=True,string='نتيجة إعادة الاختبار')
+    dmc_retested_by=fields.Many2one('res.users',readonly=True,copy=False,string='المراجع')
+    dmc_retested_at=fields.Datetime(readonly=True,copy=False,string='تاريخ إعادة الاختبار')
+    dmc_escalation_ref=fields.Char(tracking=True,string='مرجع رفع الخلاف للمجلس أو لجنة التدقيق')
+    dmc_escalated_by=fields.Many2one('res.users',readonly=True,copy=False,string='موثق التصعيد')
+    dmc_escalated_at=fields.Datetime(readonly=True,copy=False,string='تاريخ التصعيد')
+    _dmc_response_protected={'dmc_response_by','dmc_response_at','dmc_retested_by','dmc_retested_at','dmc_escalated_by','dmc_escalated_at'}
+    @api.model_create_multi
+    def create(self, vals_list):
+        guard_initial_defaults(self, vals_list, dict.fromkeys(self._dmc_response_protected|{'dmc_audit_due_date','dmc_audit_severity','dmc_response_position','dmc_management_response','dmc_retest_ref','dmc_retest_result','dmc_escalation_ref'},False))
+        return super().create(vals_list)
+
+    @api.model
+    def _dmc_create_from_workpaper(self, line, vals):
+        line.ensure_one(); line.check_access('write'); line._dmc_guard()
+        if not line.audit_id.dmc_process_id or line.audit_id.dmc_stage!='fieldwork' or line.dmc_finding_id or line.dmc_result not in ('fail','partial'):
+            raise ValidationError('إنشاء ملاحظة التدقيق من ورقة العمل المؤهلة فقط.')
+        line._dmc_validate_result(False)
+        ctx={k:v for k,v in self.env.context.items() if not k.startswith('default_') and k!='is_writing'}
+        clean=self.with_context(ctx)
+        draft=clean._default_stage()
+        if not draft or draft.state!='draft':
+            raise ValidationError('تهيئة مرحلة مسودة عدم المطابقة مطلوبة.')
+        return super(AuditFinding,clean).create(dict(vals,stage_id=draft.id,dmc_audit_due_date=line.dmc_due_date,dmc_audit_severity=line.dmc_severity,closing_date=False,analysis=False,action_comments=False,evaluation_comments=False,immediate_action_id=False,action_ids=[fields.Command.clear()],cause_ids=[fields.Command.clear()]))
+
     def write(self, vals):
+        self.check_access('write'); lock(self)
         audit=self.filtered('dmc_audit_due_date')
-        if audit and {'name','description','reference','dmc_audit_due_date','dmc_audit_severity','audit_ids','company_id','res_model','res_id','responsible_user_id','manager_user_id'}.intersection(vals):
-            raise AccessError('الملاحظة الصادرة محمية. سجل المعالجة والسبب والإجراءات في حقولها المخصصة.')
-        if not audit and {'dmc_audit_due_date','dmc_audit_severity'}.intersection(vals):
+        if {'dmc_audit_due_date','dmc_audit_severity'}.intersection(vals):
             raise AccessError('تُنشأ ملاحظات التدقيق من ورقة العمل المرتبطة.')
-        result=super().write(vals)
-        if 'stage_id' in vals or 'state' in vals:
-            for nc in audit.filtered(lambda n:n.state=='done'):
-                if not self.env.user.has_group(AUDITOR) or self.env.user==nc.responsible_user_id or not nc.analysis or not nc.action_ids or not nc.evaluation_comments:
-                    raise ValidationError('إغلاق ملاحظة التدقيق يتطلب تحققًا مستقلاً وتحليل السبب وإجراءات التصحيح وأدلة الفعالية.')
-        return result
+        if self._dmc_response_protected.intersection(vals):
+            raise AccessError('توثيق الرد وإعادة الاختبار والتصعيد يتم من سير العمل.')
+        if audit:
+            for r in audit:
+                if {'dmc_response_position','dmc_management_response'}.intersection(vals) and (self.env.user!=r.responsible_user_id or r.dmc_response_by or r.state in ('done','cancel')):
+                    raise AccessError('رد الإدارة من مسؤول المعالجة قبل تثبيته فقط.')
+                if {'dmc_retest_ref','dmc_retest_result'}.intersection(vals) and (self.env.user!=r.manager_user_id or not self.env.user.has_group(AUDITOR) or self.env.user==r.responsible_user_id or r.dmc_retested_by or r.state in ('done','cancel')):
+                    raise AccessError('إعادة الاختبار من المراجع المستقل المعين فقط.')
+                if 'dmc_escalation_ref' in vals and (not self.env.user.has_group(MANAGER) or self.env.user==r.responsible_user_id or r.dmc_escalated_by or r.state in ('done','cancel')):
+                    raise AccessError('توثيق التصعيد من مدير التدقيق المستقل فقط.')
+        protected={'name','description','reference','audit_ids','company_id','res_model','res_id','responsible_user_id','manager_user_id','state','ref','origin_ids'}
+        if audit and protected.intersection(vals):
+            raise AccessError('الملاحظة الصادرة محمية.')
+        if audit and 'closing_date' in vals:
+            if self.env.context.get('dmc_audit_close_token') is not _AUDIT_NC_CLOSE_TOKEN or set(vals)!={'closing_date'}:
+                raise AccessError('تاريخ الإغلاق ينشأ من سير عمل التحقق ولا يعدل يدويًا.')
+        if audit and any(n.state=='done' for n in audit) and {'stage_id','analysis','action_ids','immediate_action_id','action_comments','evaluation_comments','cause_ids','severity_id'}.intersection(vals):
+            raise AccessError('تاريخ الملاحظة المغلقة وأدلة التحقق محمية؛ سجل متابعة جديدة للتصحيح.')
+        if audit and 'stage_id' in vals:
+            stage=self.env['mgmtsystem.nonconformity.stage'].browse(vals['stage_id'])
+            if stage.state=='done':
+                for nc in audit:
+                    if not self.env.user.has_group(AUDITOR) or self.env.user==nc.responsible_user_id or not nc.analysis or not nc.action_ids or not nc.evaluation_comments or not nc.dmc_response_by or not nc.dmc_retested_by or nc.dmc_retest_result!='effective' or (nc.dmc_response_position=='disagree' and not nc.dmc_escalated_by):
+                        raise ValidationError('إغلاق ملاحظة التدقيق يتطلب تحققًا مستقلاً وتحليل السبب وإجراءات التصحيح وأدلة الفعالية.')
+            return super(AuditFinding,self.with_context(is_writing=False,dmc_audit_close_token=_AUDIT_NC_CLOSE_TOKEN)).write(vals)
+        return super().write(vals)
+
+    def _dmc_require_open(self):
+        self.ensure_one(); self.check_access('write'); lock(self)
+        if not self.dmc_audit_due_date or self.state in ('done','cancel'):
+            raise AccessError('تتطلب العملية ملاحظة تدقيق مفتوحة.')
+    def action_dmc_submit_management_response(self):
+        self._dmc_require_open()
+        if self.env.user!=self.responsible_user_id or self.dmc_response_by or not self.dmc_response_position or not self.dmc_management_response:
+            raise ValidationError('مسؤول المعالجة يوثق موقفه ورد الإدارة مرة واحدة.')
+        return super(AuditFinding,self).write({'dmc_response_by':self.env.uid,'dmc_response_at':fields.Datetime.now()})
+    def action_dmc_confirm_escalation(self):
+        self._dmc_require_open()
+        if not self.env.user.has_group(MANAGER) or self.env.user==self.responsible_user_id or not self.dmc_response_by or not self.dmc_escalation_ref or self.dmc_escalated_by:
+            raise AccessError('يتطلب توثيق التصعيد مدير تدقيق مستقلاً ودليل الرفع.')
+        return super(AuditFinding,self).write({'dmc_escalated_by':self.env.uid,'dmc_escalated_at':fields.Datetime.now()})
+    def action_dmc_confirm_retest(self):
+        self._dmc_require_open()
+        if not self.env.user.has_group(AUDITOR) or self.env.user!=self.manager_user_id or self.env.user==self.responsible_user_id or not self.dmc_response_by or not self.dmc_retest_ref or not self.dmc_retest_result or self.dmc_retested_by:
+            raise ValidationError('المراجع المعين المستقل يوثق إعادة الاختبار بعد رد الإدارة.')
+        if self.dmc_response_position=='disagree' and not self.dmc_escalated_by: raise ValidationError('وثق تصعيد الخلاف قبل إعادة الاختبار.')
+        return super(AuditFinding,self).write({'dmc_retested_by':self.env.uid,'dmc_retested_at':fields.Datetime.now()})
+    def action_dmc_retry_retest(self):
+        self._dmc_require_open()
+        if self.env.user!=self.manager_user_id or not self.env.user.has_group(AUDITOR) or self.env.user==self.responsible_user_id or not self.dmc_retested_by or self.dmc_retest_result!='ineffective': raise AccessError('إعادة الاختبار بعد نتيجة غير فعالة وبواسطة المراجع المستقل فقط.')
+        self.message_post(body='إعادة اختبار بعد نتيجة غير فعالة؛ تاريخ الاختبار السابق: %s. المرجع: %s' % (self.dmc_retested_at,self.dmc_retest_ref))
+        return super(AuditFinding,self).write({'dmc_retested_by':False,'dmc_retested_at':False,'dmc_retest_ref':False,'dmc_retest_result':False})

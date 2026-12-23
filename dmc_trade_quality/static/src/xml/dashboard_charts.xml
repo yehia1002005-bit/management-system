@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="dmc_trade_quality.DashboardCharts">
+        <div class="dmc_chart_grid" dir="rtl">
+            <t t-set="chart" t-value="chartData"/>
+            <t t-if="chart &amp;&amp; chart.total">
+                <section class="dmc_chart_panel" aria-label="تحليل تغطية المؤشرات">
+                    <header><div><span class="dmc_chart_overline">موثوقية البيانات</span><h4>خريطة تغطية المؤشرات</h4></div><span class="dmc_chart_badge"><t t-esc="chart.total"/> مؤشرًا</span></header>
+                    <div class="dmc_chart_coverage">
+                        <div class="dmc_chart_ring">
+                            <svg viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+                                <circle class="dmc_chart_track" cx="60" cy="60" r="49" fill="none" stroke-width="12"/>
+                                <t t-foreach="chart.coverageSegments" t-as="segment" t-key="segment.key">
+                                    <circle t-if="segment.count" t-attf-class="dmc_chart_arc dmc_chart_#{segment.key}" cx="60" cy="60" r="49" fill="none" stroke-width="12" pathLength="100" transform="rotate(-90 60 60)" t-att-stroke-dasharray="segment.dash" t-att-stroke-dashoffset="segment.offset"/>
+                                </t>
+                            </svg>
+                            <div class="dmc_chart_ring_label"><strong dir="ltr" t-esc="chart.coveragePercent"/><small>تغطية فعلية</small><span><t t-esc="chart.populated"/> من <t t-esc="chart.total"/></span></div>
+                        </div>
+                        <ul class="dmc_chart_legend">
+                            <li t-foreach="chart.coverageSegments" t-as="segment" t-key="segment.key">
+                                <span t-attf-class="dmc_chart_dot dmc_chart_#{segment.key}" aria-hidden="true"/>
+                                <span class="dmc_chart_legend_name">
+                                    <t t-if="segment.key === 'populated'">سجلات فعلية</t>
+                                    <t t-elif="segment.key === 'empty'">مصدر بلا سجلات</t>
+                                    <t t-elif="segment.key === 'blocked'">بيانات غير كافية</t>
+                                    <t t-else="">مصدر غير مصرح</t>
+                                </span>
+                                <strong t-esc="segment.count"/><small dir="ltr" t-esc="segment.percent"/>
+                            </li>
+                        </ul>
+                    </div>
+                    <p>التوزيع حسب حالة بيانات المؤشر، وليس قيمة المعاملة أو وزن الأثر المالي.</p>
+                </section>
+                <section class="dmc_chart_panel" aria-label="تحليل تحقيق المستهدفات">
+                    <header><div><span class="dmc_chart_overline">نتائج الأداء</span><h4>تحقيق الأهداف المعتمدة</h4></div><span class="dmc_chart_badge"><t t-esc="chart.eligible"/> قابلة للتقييم</span></header>
+                    <t t-if="chart.eligible">
+                        <div class="dmc_chart_target_value"><strong dir="ltr" t-esc="chart.targetPercent"/><span>من المستهدفات القابلة للتقييم</span></div>
+                        <div class="dmc_chart_target_bar" aria-hidden="true">
+                            <div t-foreach="chart.targetSegments" t-as="segment" t-key="segment.key" t-attf-class="dmc_chart_bar_part dmc_chart_#{segment.key}" t-att-style="segment.width"/>
+                        </div>
+                        <ul class="dmc_chart_legend dmc_chart_target_legend">
+                            <li t-foreach="chart.targetSegments" t-as="segment" t-key="segment.key">
+                                <span t-attf-class="dmc_chart_dot dmc_chart_#{segment.key}" aria-hidden="true"/>
+                                <span class="dmc_chart_legend_name"><t t-if="segment.key === 'met'">محقق</t><t t-else="">دون المستهدف</t></span>
+                                <strong t-esc="segment.count"/><small dir="ltr" t-esc="segment.percent"/>
+                            </li>
+                        </ul>
+                    </t>
+                    <div t-else="" class="dmc_chart_empty"><i class="fa fa-bullseye" aria-hidden="true"/><strong>لا أهداف قابلة للتقييم</strong><span>تحتاج سجلات فعلية ومستهدفات معتمدة وقابلة للمقارنة.</span></div>
+                    <p><strong t-esc="chart.excluded"/> مؤشر خارج المقارنة؛ لا تدخل المؤشرات المحايدة أو غير المتاحة أو اللقطات غير المقارنة في المقام.</p>
+                </section>
+            </t>
+            <div t-else="" class="dmc_chart_panel dmc_chart_empty"><i class="fa fa-pie-chart" aria-hidden="true"/><strong>لا توجد مؤشرات متاحة للرسم</strong><span>حدد نطاقًا يحتوي مؤشرات، ثم نفّذ الاحتساب.</span></div>
+
+            <section t-if="chart &amp;&amp; chart.cards.length" class="dmc_chart_panel dmc_workspace_cards" aria-label="لوحات الإدارات">
+                <header><div><span class="dmc_chart_overline">مساحات العمل المتاحة</span><h4>لوحات جميع الإدارات</h4></div></header>
+                <div class="dmc_workspace_card_grid">
+                    <button type="button" t-foreach="chart.cards" t-as="card" t-key="card.key" class="dmc_workspace_card" t-on-click="() => this.openDepartment(card.key)">
+                        <div class="dmc_workspace_card_title"><span t-esc="card.title"/><i class="fa fa-external-link" aria-hidden="true"/></div>
+                        <div class="dmc_workspace_card_counts"><strong t-esc="card.populated"/><span>من <t t-esc="card.total"/> لها مصدر فعلي</span></div>
+                        <div class="dmc_workspace_card_meta"><span>محققة: <t t-esc="card.met"/> / <t t-esc="card.eligible"/></span><span>ناقصة/مقيدة: <t t-esc="card.blocked"/></span></div>
+                    </button>
+                </div>
+                <p>قد تظهر المؤشرات نفسها في لوحة الحوكمة ومساحات العمل الفرعية؛ الملخص العام يحسب كل تعريف مرة واحدة. النقر يفتح لوحة الإدارة بالصلاحيات الحالية.</p>
+            </section>
+            <section t-if="chart &amp;&amp; chart.operations.length" class="dmc_chart_panel dmc_workspace_operations" aria-label="الرسومات التشغيلية">
+                <header><div><span class="dmc_chart_overline">من سجلات العمليات الأصلية</span><h4>حالة العمليات والرقابة</h4></div></header>
+                <div class="dmc_workspace_visual_grid">
+                    <div t-foreach="chart.operations" t-as="operation" t-key="operation.key" class="dmc_workspace_visual">
+                        <h5 t-esc="operation.title"/>
+                        <small t-esc="operation.basis"/>
+                        <div t-if="operation.unavailable" class="dmc_chart_empty"><strong>المصدر غير متاح أو تغيرت البيانات أثناء الاحتساب</strong></div>
+                        <div t-elif="!operation.total" class="dmc_chart_empty"><strong>لا سجلات مطابقة للنطاق</strong></div>
+                        <t t-else="">
+                            <div class="dmc_workspace_visual_total"><strong t-esc="operation.total"/><span>سجلًا</span></div>
+                            <div class="dmc_chart_target_bar" aria-hidden="true">
+                                <div t-foreach="operation.segments" t-as="segment" t-key="segment.key" t-attf-class="dmc_chart_bar_part dmc_workspace_tone_#{segment.tone}" t-att-style="segment.width"/>
+                            </div>
+                            <ul class="dmc_chart_legend">
+                                <li t-foreach="operation.segments" t-as="segment" t-key="segment.key">
+                                    <span t-attf-class="dmc_chart_dot dmc_workspace_tone_#{segment.tone}" aria-hidden="true"/>
+                                    <span class="dmc_chart_legend_name" t-esc="segment.label"/><strong t-esc="segment.count"/>
+                                </li>
+                            </ul>
+                        </t>
+                    </div>
+                </div>
+                <p>توزيع سجلات متجانسة داخل كل رسم؛ لا تجمع نتائج الرسوم المختلفة. المصدر الأصلي في قوائم مساحة العمل وبطاقات المؤشرات.</p>
+            </section>
+
+        </div>
+    </t>
+</templates>

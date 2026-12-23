@@ -10,6 +10,62 @@ AREAS=[("inventory","المخزون"),("hr","الموارد البشرية"),("s
 GROUPS=dict(inventory="stock.group_stock_manager",hr="hr.group_hr_manager",sales="sales_team.group_sale_manager",purchase="purchase.group_purchase_manager",logistics="stock.group_stock_manager",transport="fleet.fleet_group_manager",collections="account.group_account_manager",finance="account.group_account_manager",grc="mgmtsystem.group_mgmtsystem_user_manager",construction="mgmtsystem.group_mgmtsystem_user_manager",assets="mgmtsystem.group_mgmtsystem_user_manager",manufacturing="mgmtsystem.group_mgmtsystem_user_manager")
 UNITS=[("count","عدد"),("pct","%"),("hour","ساعة"),("day","يوم"),("money","عملة الشركة"),("ratio","مرة"),("money_ton","عملة الشركة/طن"),("money_m3","عملة الشركة/م³")]
 
+WORKSPACES = {"audit":["التدقيق الداخلي","mgmtsystem.group_mgmtsystem_user_manager",["GRC01","GRC02","GRC03","GRC06","GRC08","GRC16"]],"review":["المراجعة الإدارية","mgmtsystem.group_mgmtsystem_manager",["GRC10","GRC11","GRC17"]],"risk":["المخاطر والامتثال","mgmtsystem.group_mgmtsystem_user_manager",["GRC04","GRC05","GRC07","GRC12","GRC13","GRC14","GRC15"]],"quality":["إدارة الجودة","mgmtsystem.group_mgmtsystem_viewer",["QMS01","QMS02","QMS03","QMS04","QMS05","QMS06"]],"control":["الرقابة المالية","account.group_account_manager",["GRC09","CTL01","CTL02","CTL03","CTL04","CTL05","CTL06"]]}
+WORKSPACE_SELECTION = [('overview', 'القيادة التنفيذية الشاملة')] + [(key, value[0]) for key, value in WORKSPACES.items()]
+VIEWER = 'mgmtsystem.group_mgmtsystem_viewer'
+
+def kpi_group(definition):
+    if definition.code.startswith('QMS'):
+        return VIEWER
+    if definition.code.startswith('CTL') or definition.code == 'GRC09':
+        return 'account.group_account_manager'
+    if definition.code in ('GRC10', 'GRC11', 'GRC17'):
+        return 'mgmtsystem.group_mgmtsystem_manager'
+    return GROUPS[definition.area]
+
+
+# These requirements apply to source access, not just menu visibility.
+EXTRA_KPI_GROUPS = {
+    'GRC09': 'mgmtsystem.group_mgmtsystem_user_manager',
+    **dict.fromkeys(('INV05','INV06','COL05','FIN07','SAL02','PUR02'), 'account.group_account_manager'),
+    **dict.fromkeys(('SAL03','SAL04','PUR03','PUR04'), 'stock.group_stock_manager'),
+    **dict.fromkeys(('HR02','HR06'), 'hr_attendance.group_hr_attendance_manager'),
+    'HR03': 'hr_holidays.group_hr_holidays_manager',
+    'PUR05': VIEWER,
+    **dict.fromkeys(('CON01','CON02'), 'project.group_project_manager'),
+    **dict.fromkeys(('AST01','AST02'), 'maintenance.group_equipment_manager'),
+    **dict.fromkeys(('MFG01','MFG02','MFG03'), 'mrp.group_mrp_manager'),
+}
+
+def risk_reviewer(user):
+    group = 'dmc_trade_quality.group_dmc_risk_reviewer'
+    return bool(user.env.ref(group, raise_if_not_found=False) and user.has_group(group))
+
+
+def workspace_allowed(user, key):
+    return user.has_group(WORKSPACES[key][1]) or (key == 'risk' and risk_reviewer(user))
+
+
+def kpi_has_source_access(user, definition):
+    groups = [kpi_group(definition)]
+    if definition.code in WORKSPACES["risk"][2] and risk_reviewer(user):
+        groups = []
+    extra = EXTRA_KPI_GROUPS.get(definition.code)
+    if extra:
+        groups.append(extra)
+    for group in groups:
+        found = user.env.ref(group, raise_if_not_found=False)
+        if not found:
+            # Optional modules missing from the registry are a source gap,
+            # not evidence that an authorised dashboard owner lacks access.
+            if group in {'project.group_project_manager','maintenance.group_equipment_manager','mrp.group_mrp_manager'}:
+                continue
+            return False
+        if not user.has_group(group):
+            return False
+    return True
+
+
 class SourceUnavailable(Exception):
     pass
 
@@ -60,7 +116,7 @@ class KPITarget(models.Model):
 
     def _authorize(self,approver=False):
         for r in self:
-            if r.company_id not in self.env.companies or not self.env.user.has_group(GROUPS[r.definition_id.area]):
+            if r.company_id not in self.env.companies or not kpi_has_source_access(self.env.user, r.definition_id):
                 raise AccessError("صلاحية الشركة ومدير التطبيق المصدر مطلوبة.")
             if approver and not self.env.user.has_group("mgmtsystem.group_mgmtsystem_user_manager"):
                 raise AccessError("يلزم صلاحية اعتماد أهداف الأداء.")
@@ -126,6 +182,102 @@ class KPIReview(models.TransientModel):
     timezone=fields.Char(readonly=True,default=lambda s:s.env.user.tz or "Asia/Aden",string="المنطقة الزمنية")
     calculated_at=fields.Datetime(readonly=True,string="وقت الاحتساب")
     area_filter=fields.Selection(AREAS,string="لوحة الإدارة / المجال")
+
+    department_scope = fields.Selection(WORKSPACE_SELECTION, readonly=True, string='مساحة العمل')
+    @api.model
+    def action_open_workspace(self, key):
+        """Menu entry point; calculate in caller's company and permissions."""
+        return self._open_workspace(key, self.env.company.id)
+
+    def action_open_workspace_from_review(self, key):
+        """Drill through a saved master review, with identical authorised scope."""
+        self.ensure_one()
+        self.check_access('read')
+        self._check_workspace()
+        if self.department_scope != 'overview' or not self.calculated_at:
+            raise AccessError('افتح اللوحة الشاملة وحدّث النطاق أولاً.')
+        return self._open_workspace(key, self.company_id.id, self.date_from, self.date_to)
+
+    def _open_workspace(self, key, company_id, date_from=False, date_to=False):
+        if company_id not in self.env.companies.ids:
+            raise AccessError('الشركة غير مصرح بها.')
+        if not isinstance(key, str):
+            raise ValidationError('مساحة عمل غير معروفة.')
+        if not self.env.user.has_group(VIEWER):
+            raise AccessError('يلزم تصريح أنظمة الإدارة.')
+        if key == 'overview':
+            vals = {'department_scope': 'overview'}
+        elif key in WORKSPACES:
+            if not workspace_allowed(self.env.user, key):
+                raise AccessError('لا تملك صلاحية مساحة العمل.')
+            vals = {'department_scope': key}
+        elif isinstance(key, str) and key.startswith('area:') and key[5:] in GROUPS:
+            area = key[5:]
+            if not self.env.user.has_group(GROUPS[area]):
+                raise AccessError('لا تملك صلاحية لوحة الإدارة.')
+            vals = {'area_filter': area}
+        else:
+            raise ValidationError('مساحة عمل غير معروفة.')
+        vals['company_id'] = company_id
+        if date_from and date_to:
+            vals.update(date_from=date_from, date_to=date_to)
+        review = self.create(vals)
+        return review.action_calculate()
+
+    def _check_workspace(self):
+        self.ensure_one()
+        if not self.env.user.has_group(VIEWER) or self.company_id not in self.env.companies:
+            raise AccessError('الشركة أو صلاحية أنظمة الإدارة غير متاحة.')
+        if self.department_scope in WORKSPACES and not workspace_allowed(self.env.user,self.department_scope):
+            raise AccessError('لا تملك صلاحية مساحة العمل.')
+
+    def _definitions_for_review(self):
+        self.ensure_one()
+        self._check_workspace()
+        model = self.env['dmc.trade.kpi.definition']
+        if self.department_scope in WORKSPACES:
+            return model.search([('code', 'in', WORKSPACES[self.department_scope][2])])
+        if self.area_filter and not self.department_scope:
+            return model.search([('area', '=', self.area_filter)])
+        # Preserve the legacy unfiltered dictionary review: inaccessible
+        # source values are explicitly masked by action_calculate().
+        # Only the new master panel omits inaccessible department definitions.
+        catalog = model.search([])
+        if self.department_scope == 'overview':
+            return catalog.filtered(lambda d: kpi_has_source_access(self.env.user, d))
+        return catalog
+
+    @api.onchange('company_id', 'date_from', 'date_to', 'area_filter')
+    def _onchange_dashboard_filter(self):
+        if self.calculated_at:
+            self.calculated_at = False
+            self.line_ids = [fields.Command.clear()]
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        # A client must not inject calculated results via nested commands or defaults.
+        from .audit import guard_initial_defaults
+        guard_initial_defaults(self, vals_list, {'calculated_at': False, 'line_ids': False})
+        if any(vals.get('calculated_at') or vals.get('line_ids') for vals in vals_list):
+            raise AccessError('تُحتسب النتائج من مصادرها فقط.')
+        records = super().create(vals_list)
+        for record in records:
+            record._check_workspace()
+        return records
+
+    def write(self, vals):
+        if {'calculated_at', 'line_ids'}.intersection(vals):
+            raise AccessError('تُحتسب النتائج من مصادرها فقط.')
+        if {'company_id', 'date_from', 'date_to', 'area_filter', 'department_scope', 'timezone'}.intersection(vals):
+            self.check_access('write')
+            super(KPIResult, self.line_ids).unlink()
+            vals = dict(vals, calculated_at=False)
+        result = super().write(vals)
+        for record in self:
+            record._check_workspace()
+        return result
+
+
     measured_count=fields.Integer(compute="_compute_summary",string="مؤشرات قابلة للقياس")
     blocked_count=fields.Integer(compute="_compute_summary",string="مصدر ناقص أو لا بيانات")
     restricted_count=fields.Integer(compute="_compute_summary",string="غير مصرح")
@@ -140,18 +292,19 @@ class KPIReview(models.TransientModel):
             r.met_count=len(r.line_ids.filtered(lambda l:l.target_status=="محقق"))
             r.missed_count=len(r.line_ids.filtered(lambda l:l.target_status=="دون الهدف"))
     line_ids=fields.One2many("dmc.trade.kpi.result","review_id",readonly=True,string="نتائج الأداء")
-    @api.constrains("company_id","date_from","date_to")
+    @api.constrains("company_id","date_from","date_to","timezone")
     def _check_period(self):
         for r in self:
             if r.company_id not in self.env.companies:raise AccessError("الشركة غير مصرح بها.")
             if r.date_to<r.date_from or (r.date_to-r.date_from).days>366:raise ValidationError("اختر فترة صحيحة لا تتجاوز سنة.")
+            if r.timezone not in pytz.all_timezones_set:raise ValidationError("المنطقة الزمنية غير صحيحة.")
     def action_calculate(self):
-        self.ensure_one();self._check_period()
+        self.ensure_one();self._check_period();self._check_workspace()
         targets={t.definition_id.id:t for t in self.env["dmc.trade.kpi.target"].search([("company_id","=",self.company_id.id),("date_from","=",self.date_from),("date_to","=",self.date_to),("state","=","approved")])}
         engine=MetricEngine(self);vals=[]
-        for d in self.env["dmc.trade.kpi.definition"].search([("area","=",self.area_filter)] if self.area_filter else []):
+        for d in self._definitions_for_review():
             status="no_data";v=0.0;n=0;detail=d.limitation or ""
-            if not self.env.user.has_group(GROUPS[d.area]):status="restricted";detail="صلاحية مدير التطبيق المصدر مطلوبة."
+            if not kpi_has_source_access(self.env.user,d):status="restricted";detail="صلاحية مدير التطبيق المصدر مطلوبة."
             elif d.basis=="blocked":status="blocked"
             elif d.basis=="verified":
                 from .kpi_evidence import FINANCE_CODES
@@ -169,16 +322,28 @@ class KPIReview(models.TransientModel):
             else:
                 try:
                     result=engine.compute(d.code)
-                    if result is not None:v,n=result;status="measured"
+                    if result is not None:
+                        v,n=result
+                        if not isfinite(v) or not isinstance(n,int) or isinstance(n,bool) or n<0:
+                            raise SourceUnavailable()
+                        status="measured"
                 except AccessError:status="restricted";detail="السجلات المصدرية غير متاحة للصلاحية الحالية."
                 except SourceUnavailable:status="blocked";detail="التطبيق المصدر أو القطاع غير مفعّل. "+(d.limitation or "")
             t=targets.get(d.id) if status!="restricted" else False;has=bool(t and status in ("measured","verified"));assessable=has and n>0 and (d.basis!="snapshot" or self.date_to==engine.today)
             if d.basis=="snapshot":detail="لقطة وقت الاحتساب ("+str(engine.today)+")، وليست رصيد نهاية الفترة المختارة. "+detail
             if has and d.basis=="snapshot" and self.date_to!=engine.today:detail="لا يقارن الرصيد اللحظي بهدف فترة تاريخية أو مستقبلية. "+detail
-            if status=="measured" and not n:detail="لا توجد سجلات مطابقة للنطاق؛ الصفر ليس دليل تحقق الأداء. "+detail
-            vals.append(fields.Command.create({"definition_id":d.id,"status":status,"value":v,"sample_count":n,"detail":detail,"target_set":bool(t),"target":t.value if t else 0.0,"variance":v-t.value if assessable else 0.0,"target_status":("متابعة" if d.direction=="neutral" else "محقق" if (v>=t.value if d.direction=="high" else v<=t.value) else "دون الهدف") if assessable else "لا يقارن بتاريخ الفترة" if has and d.basis=="snapshot" and self.date_to!=engine.today else "لا مجتمع قياس" if has else "غير محدد"}))
-        self.line_ids.unlink();self.write({"calculated_at":fields.Datetime.now(),"line_ids":vals})
-        return {"type":"ir.actions.act_window","name":"لوحة الأداء التنفيذية","res_model":self._name,"res_id":self.id,"view_mode":"form","target":"current"}
+            if status in ("measured","verified") and not n:detail="لا يوجد مجتمع قياس مثبت في النطاق؛ لا يمكن اعتبار ذلك صفراً محققاً. "+detail
+            if n==0:v=0.0
+            vals.append({"review_id":self.id,"definition_id":d.id,"status":status,"value":v,"sample_count":n,"detail":detail,"target_set":bool(t),"target":t.value if t else 0.0,"variance":v-t.value if assessable else 0.0,"target_status":("متابعة" if d.direction=="neutral" else "محقق" if (v>=t.value if d.direction=="high" else v<=t.value) else "دون الهدف") if assessable else "لا يقارن بتاريخ الفترة" if has and d.basis=="snapshot" and self.date_to!=engine.today else "لا مجتمع قياس" if has else "غير محدد"})
+        # Bypass only the public write prohibition, without elevating the caller.
+        super(KPIResult, self.line_ids).unlink()
+        if vals:
+            super(KPIResult, self.env["dmc.trade.kpi.result"]).create(vals)
+        super(KPIReview, self).write({"calculated_at":fields.Datetime.now()})
+        # Explicit views are required for an action returned directly over
+        # ORM RPC to actionService.doAction (unlike a normalized menu action).
+        view = self.env.ref("dmc_trade_quality.trade_kpi_review_form")
+        return {"type":"ir.actions.act_window","name":"لوحة الأداء التنفيذية","res_model":self._name,"res_id":self.id,"view_mode":"form","views":[(view.id,"form")],"target":"current"}
 
 class KPIResult(models.TransientModel):
     _name="dmc.trade.kpi.result"
@@ -198,16 +363,30 @@ class KPIResult(models.TransientModel):
     target_set=fields.Boolean(readonly=True,string="هدف معتمد")
     target=fields.Float(readonly=True,digits=(16,4),string="الهدف")
     variance=fields.Float(readonly=True,digits=(16,4),string="الانحراف")
-    sample_count=fields.Integer(readonly=True,string="عدد السجلات")
+    sample_count=fields.Integer(readonly=True,string="سجلات مجتمع القياس")
     detail=fields.Text(readonly=True,string="ملاحظة")
     value_display=fields.Char(compute="_compute_labels",string="النتيجة")
     target_display=fields.Char(compute="_compute_labels",string="الهدف")
     variance_display=fields.Char(compute="_compute_labels",string="الانحراف")
     target_status=fields.Char(readonly=True,string="تحقيق الهدف")
+    @api.model_create_multi
+    def create(self, vals_list):
+        raise AccessError("تُنشأ نتيجة المؤشر من الاحتساب الأصلي فقط.")
+
+    def write(self, vals):
+        raise AccessError("نتيجة المؤشر محسوبة ولا تعدّل مباشرة.")
+
+    def unlink(self):
+        # Odoo transient vacuum uses a privileged environment; business callers
+        # cannot drop measured lines to misrepresent a dashboard.
+        if not self.env.su:
+            raise AccessError("نتيجة المؤشر تحذف عند إعادة الاحتساب فقط.")
+        return super().unlink()
+
     @api.depends("status","value","target_set","target","variance","sample_count","target_status")
     def _compute_labels(self):
         for r in self:
-            r.value_display=f"{r.value:,.2f}" if r.status in ("measured","verified") else "—"
+            r.value_display=f"{r.value:,.2f}" if r.status in ("measured","verified") and r.sample_count>0 else "—"
             r.target_display=f"{r.target:,.2f}" if r.target_set else "—"
             r.variance_display=f"{r.variance:+,.2f}" if r.target_set and r.sample_count>0 and r.target_status in ("محقق","دون الهدف","متابعة") and r.status in ("measured","verified") else "—"
 
@@ -219,11 +398,62 @@ class MetricEngine:
         self.start=tz.localize(datetime.combine(r.date_from,time.min)).astimezone(pytz.utc).replace(tzinfo=None)
         self.end=tz.localize(datetime.combine(r.date_to+timedelta(days=1),time.min)).astimezone(pytz.utc).replace(tzinfo=None)
         self.today=datetime.now(tz).date()
+        self.now=fields.Datetime.now()
     def model(self,n):return self.env[n].with_company(self.r.company_id)
     def dates(self,f,dt=False):return [(f,">=",self.start if dt else self.r.date_from),(f,"<",self.end) if dt else (f,"<=",self.r.date_to)]
     def company(self):return [("company_id","=",self.c)]
     def count(self,n,d):
         x=self.model(n).search_count(d);return x,x
+    def population_count(self, name, base, matched=(), ratio=False):
+        # Numerator and measured community are distinct; zero exceptions in
+        # an observed community are real zero, not a missing source.
+        model = self.model(name)
+        population = model.search_count(base)
+        count = model.search_count(base + list(matched)) if matched else population
+        if count > population:
+            raise SourceUnavailable()
+        if ratio:
+            return (100 * count / population, population) if population else None
+        return count, population
+
+    def exception_metric_spec(self, code):
+        company = self.company()
+        risks = company + [('state','=','approved')]
+        controls = company + [('risk_id.state','=','approved')]
+        findings = company + [('dmc_audit_due_date','!=',False)]
+        decisions = company + [('review_id.dmc_managed','=',True),('review_id.state','=','done'),
+                               ('dmc_decision_kind','=','action'),('action_id','!=',False)]
+        # A closed action still contributes to the observed decision population.
+        deadlines = decisions + [('action_id.date_deadline','!=',False)]
+        environment = risks + [('dmc_risk_category','=','environment')]
+        case = company + [('state','!=','closed')]
+        quant = company + [('location_id.usage','=','internal'),('owner_id','=',False)]
+        attend = [('employee_id.company_id','=',self.c),('check_out','=',False)]
+        table = {
+            'GRC04': ('dmc.audit.risk', risks, [('residual_score','>=',15)], False),
+            'GRC05': ('dmc.audit.risk', risks, [('review_due','<',self.today)], False),
+            'GRC06': ('mgmtsystem.nonconformity', findings, [('dmc_audit_due_date','<',self.today),('state','!=','done')],False),
+            'GRC10': ('mgmtsystem.review.line', deadlines, [('action_id.date_deadline','<',self.today),('action_id.stage_id.is_ending','=',False)],False),
+            'GRC12': ('dmc.audit.risk.control', controls, [('effectiveness','=','not_tested')],False),
+            'GRC13': ('dmc.audit.risk', environment, [('residual_score','>=',15)],False),
+            'GRC14': ('dmc.audit.risk', risks, [('residual_score','>=',15)],True),
+            'GRC15': ('dmc.audit.risk.control', controls, [('effectiveness','!=','not_tested')],True),
+            'GRC17': ('mgmtsystem.review.line', decisions, [('action_id.stage_id.is_ending','=',True)],True),
+            'COL07': ('dmc.collection.case', case, [('next_followup','!=',False),('next_followup','<',self.today)],False),
+            'COL08': ('dmc.collection.case', case + [('promise_date','!=',False),('promise_amount','>',0)], [('promise_date','<',self.today)],False),
+            'INV07': ('stock.quant', quant, [('quantity','<',0)],False),
+            'HR06': ('hr.attendance', attend, [('check_in','<',self.now-timedelta(hours=24))],False),
+        }
+        if code == 'GRC09':
+            from .financial_audit import FINANCE_RULES
+            financial = sorted(FINANCE_RULES | {'bill_vs_receipt','collection_overdue'})
+            return ('dmc.audit.analysis', company + [('rule','in',financial),('analysis_status','in',['clean','signals'])] + self.dates('run_at',True),
+                    [('analysis_status','=','signals')], False)
+        if code in ('INV03','SAL04','PUR04'):
+            kind = {'INV03':'internal','SAL04':'outgoing','PUR04':'incoming'}[code]
+            return ('stock.picking', company+[('picking_type_code','=',kind),('state','not in',['done','cancel'])],
+                    [('scheduled_date','!=',False),('scheduled_date','<',self.now)], False)
+        return table.get(code)
     def total(self,n,d,f):
         val,num=self.model(n)._read_group(d,[],[f+":sum","__count"])[0]
         return val or 0.0,num
@@ -255,9 +485,64 @@ class MetricEngine:
             raise SourceUnavailable()
         self.require(group)
         return self.model(name)
+
+    def workspace_metric_spec(self, code):
+        company = self.company()
+        quality = 'dmc.trade.quality.inspection'
+        nc = 'mgmtsystem.nonconformity'
+        close = 'dmc.audit.financial.close'
+        decisions = company + [('state', 'in', ['accepted', 'rejected'])] + self.dates('reviewed_at', True)
+        linked = company + [('dmc_trade_inspection_id', '!=', False)]
+        approved = company + [('state', '=', 'approved')] + self.dates('cutoff')
+        comparable = approved + [('match_state', 'in', ['matched', 'difference'])]
+        draft_checked = company + [('state','=','draft'),('computed_at','!=',False)] + self.dates('cutoff')
+        table = {
+            'QMS01': (quality, decisions, [], False),
+            'QMS02': (quality, decisions, [('state', '=', 'accepted')], True),
+            'QMS03': (quality, company, [('state', '=', 'review')], False),
+            'QMS04': (nc, linked, [('state', '!=', 'done')], False),
+            'QMS05': (nc, linked + [('state', '=', 'done')] + self.dates('closing_date', True), [], False),
+            'CTL01': (close, approved, [('match_state', '=', 'matched')], False),
+            'CTL02': (close, approved, [('match_state', '=', 'difference')], False),
+            'CTL03': (close, comparable, [('match_state', '=', 'matched')], True),
+            'CTL04': (close, company, [('state', 'in', ['draft', 'review'])], False),
+            'QMS06': (quality, decisions + [('submitted_at','!=',False)], [], False),
+            'CTL05': (close, draft_checked, [('match_state', '=', 'no_data')], False),
+            'CTL06': (close, company + [('state','=','approved'),('match_state','=','difference'),('retest_of_id','=',False)], [('remediation_closed_at','=',False)], False),
+        }
+        return table.get(code)
+
+    def _workspace_metric(self, code):
+        self.require(VIEWER if code.startswith('QMS') else 'account.group_account_manager')
+        spec = self.workspace_metric_spec(code)
+        if not spec:
+            raise ValidationError("رمز مؤشر غير معرّف.")
+        model, base, numerator, ratio = spec
+        if code == 'CTL06' and not {'remediation_closed_at','retest_of_id'} <= set(self.model(model)._fields):
+            raise SourceUnavailable()
+        if code == 'QMS06':
+            rows = self.model(model).search_fetch(base, ['submitted_at','reviewed_at'], limit=10001)
+            if len(rows) > 10000:
+                raise SourceUnavailable()
+            durations = [(row.reviewed_at-row.submitted_at).total_seconds()/3600
+                         for row in rows if row.reviewed_at and row.reviewed_at >= row.submitted_at]
+            return (sum(durations)/len(durations),len(durations)) if durations else None
+        return self.population_count(model, base, numerator, ratio)
+
+
     def compute(self,k):
+        # Direct engine calls are protected too; the dashboard filters are not ACLs.
+        definition = self.env['dmc.trade.kpi.definition'].search([('code','=',k)], limit=1)
+        if not definition:
+            raise ValidationError("رمز مؤشر غير معرّف.")
+        if not kpi_has_source_access(self.env.user, definition):
+            raise AccessError('صلاحية مصدر المؤشر مطلوبة.')
+        if k.startswith(("QMS","CTL")):
+            return self._workspace_metric(k)
+        exception = self.exception_metric_spec(k)
+        if exception:
+            return self.population_count(*exception)
         if k.startswith("GRC"):
-            self.require("mgmtsystem.group_mgmtsystem_user_manager")
             company=self.company()
             if k=="GRC01":
                 a=self.model("mgmtsystem.audit").search(company+[("dmc_process_id","!=",False)]+self.dates("dmc_planned_end"))
@@ -267,26 +552,33 @@ class MetricEngine:
                 total=self.model("dmc.audit.process").search([("dmc_sector","in",self.r.company_id.dmc_active_sectors())])
                 a=self.model("mgmtsystem.audit").search(company+[("dmc_stage","=","issued")]+self.dates("closing_date",True))
                 return (100*len(a.dmc_process_id & total)/len(total),len(total)) if total else None
-            if k=="GRC04":return self.count("dmc.audit.risk",company+[("state","=","approved"),("residual_score",">=",15)])
-            if k=="GRC05":return self.count("dmc.audit.risk",company+[("state","=","approved"),("review_due","<",self.today)])
-            if k=="GRC06":return self.count("mgmtsystem.nonconformity",company+[("dmc_audit_due_date","!=",False),("dmc_audit_due_date","<",self.today),("state","!=","done")])
             if k=="GRC07":
                 risk=self.model("dmc.audit.risk.control").search(company+[("risk_id.state","=","approved"),("effectiveness","!=","not_tested")])
                 return (100*len(risk.filtered(lambda r:r.effectiveness=="effective"))/len(risk),len(risk)) if risk else None
             if k=="GRC08":
                 a=self.model("mgmtsystem.nonconformity").search(company+[("dmc_audit_due_date","!=",False),("state","=","done")]+self.dates("closing_date",True))
                 return (100*len(a.filtered(lambda r:r.closing_date and fields.Datetime.context_timestamp(self.r,r.closing_date).date()<=r.dmc_audit_due_date))/len(a),len(a)) if a else None
-            if k=="GRC09":return self.count("dmc.audit.analysis",company+[("analysis_status","=","signals")]+self.dates("run_at",True))
-            if k=="GRC10":return self.count("mgmtsystem.review.line",company+[("review_id.dmc_managed","=",True),("review_id.state","=","done"),("dmc_decision_kind","=","action"),("action_id.date_deadline","<",self.today),("action_id.stage_id.is_ending","=",False)])
             if k=="GRC11":return self.count("mgmtsystem.review",company+[("dmc_stage","=","issued")]+self.dates("dmc_approved_at",True))
-            if k=="GRC12":return self.count("dmc.audit.risk.control",company+[("risk_id.state","=","approved"),("effectiveness","=","not_tested")])
+            if k=="GRC16":
+                # Due-cohort rate includes unresolved and late findings; do not
+                # count not-yet-due future dates in an ongoing period.
+                domain=company+[('dmc_audit_due_date','>=',self.r.date_from),
+                                ('dmc_audit_due_date','<=',min(self.r.date_to,self.today))]
+                a=self.model('mgmtsystem.nonconformity').search_fetch(domain,['state','closing_date','dmc_audit_due_date'],limit=10001)
+                if len(a)>10000:raise SourceUnavailable()
+                n=len(a)
+                on_time=sum(bool(r.state=='done' and r.closing_date and
+                              fields.Datetime.context_timestamp(self.r,r.closing_date).date()<=r.dmc_audit_due_date) for r in a)
+                return (100*on_time/n,n) if n else None
         if k in ("CON01","CON02"):
             m=self.optional_model("project.task","project.group_project_manager","construction")
             d=[("company_id","=",self.c),("project_id","!=",False)]
             if k=="CON01":
                 d += [("state","=","1_done")]+self.dates("date_end",True)
             else:
-                d += [("state","not in",["1_done","1_canceled"]),("date_deadline","<",fields.Datetime.now())]
+                d += [("state","not in",["1_done","1_canceled"])]
+                n=m.search_count(d)
+                return m.search_count(d+[("date_deadline","!=",False),("date_deadline","<",self.now)]),n
             n=m.search_count(d);return n,n
         if k in ("AST01","AST02"):
             m=self.optional_model("maintenance.equipment" if k=="AST01" else "maintenance.request","maintenance.group_equipment_manager","assets")
@@ -309,8 +601,8 @@ class MetricEngine:
         if k=="INV01":
             rows=self.model("stock.quant")._read_group(self.company()+[("location_id.usage","=","internal")],["product_id"],["quantity:sum"])
             return sum(bool(p) and qty>0 for p,qty in rows),len(rows)
-        if k in ("INV02","INV03"):
-            n=len(self.picks("internal",k=="INV02"));return n,n
+        if k=="INV02":
+            n=len(self.picks("internal"));return n,n
         if k=="HR01":return self.count("hr.employee",self.company()+[("active","=",True)])
         if k=="HR02":
             self.require("hr_attendance.group_hr_attendance_manager")
@@ -323,15 +615,11 @@ class MetricEngine:
             self.require("account.group_account_manager");return self.invoices(["out_invoice","out_refund"])
         if k=="SAL03":
             self.require("stock.group_stock_manager");return self.ontime("outgoing")
-        if k=="SAL04":
-            self.require("stock.group_stock_manager");n=len(self.picks("outgoing",False));return n,n
         if k=="PUR01":return self.count("purchase.order",self.company()+[("state","=","purchase")]+self.dates("date_approve",True))
         if k=="PUR02":
             self.require("account.group_account_manager");a,n=self.invoices(["in_invoice","in_refund"]);return -a,n
         if k=="PUR03":
             self.require("stock.group_stock_manager");return self.ontime("incoming")
-        if k=="PUR04":
-            self.require("stock.group_stock_manager");n=len(self.picks("incoming",False));return n,n
         if k=="PUR05":
             self.require("mgmtsystem.group_mgmtsystem_viewer")
             d=self.company()+[("phase","=","receipt"),("purchase_id","!=",False),("state","in",["accepted","rejected"])]+self.dates("reviewed_at",True)
@@ -348,7 +636,7 @@ class MetricEngine:
         if k=="TRA01":return self.count("fleet.vehicle",self.company()+[("active","=",True)])
         if k=="TRA02":return self.total("fleet.vehicle.log.services",self.company()+[("state","=","done")]+self.dates("date"),"amount")
         if k=="TRA03":return self.count("fleet.vehicle.log.services",self.company()+[("state","=","done")]+self.dates("date"))
-        if k in ("COL09","COL06","COL07","COL08"):
+        if k in ("COL09","COL06"):
             self.require("account.group_account_manager")
             d=self.company()+[("parent_state","=","posted"),("account_id.account_type","=","asset_receivable"),("amount_residual",">",0),("date","<=",self.today)]
             if k=="COL09":
@@ -365,22 +653,15 @@ class MetricEngine:
                     amounts[key]=amounts.get(key,0)+l.amount_residual
                 total=sum(amounts.values())
                 return (100*max(amounts.values())/total,len(amounts)) if total else None
-            if k=="COL07":
-                return self.count("dmc.collection.case",self.company()+[("state","!=","closed"),("next_followup","<",self.today)])
-            return self.count("dmc.collection.case",self.company()+[("state","!=","closed"),("promise_date","<",self.today),("promise_amount",">",0)])
-        if k=="INV07":
-            return self.count("stock.quant",self.company()+[("location_id.usage","=","internal"),("owner_id","=",False),("quantity","<",0)])
-        if k=="HR06":
-            self.require("hr_attendance.group_hr_attendance_manager")
-            return self.count("hr.attendance",[("employee_id.company_id","=",self.c),("check_out","=",False),("check_in","<",fields.Datetime.now()-timedelta(hours=24))])
         if k=="SAL06":
             rows=self.model("sale.order.line").search(self.company()+[("order_id.state","=","sale"),("display_type","=",False),("product_id","!=",False),("product_uom_qty",">",0)]+self.dates("order_id.date_order",True),limit=10001)
             if len(rows)>10000:raise SourceUnavailable()
             return (sum(rows.mapped("discount"))/len(rows),len(rows)) if rows else None
-        if k=="GRC13":
-            return self.count("dmc.audit.risk",self.company()+[("state","=","approved"),("dmc_risk_category","=","environment"),("residual_score",">=",15)])
         if k=="COL01":return self.receivables()
-        if k=="COL02":return self.receivables(True)
+        if k=="COL02":
+            _,population=self.receivables()
+            overdue,_=self.receivables(True)
+            return overdue,population
         if k=="COL03":
             v,n=self.receivables();over,_=self.receivables(True);return (100*over/v,n) if v>0 else None
         if k=="COL04":return self.total("account.payment",self.company()+[("state","=","paid"),("payment_type","=","inbound"),("partner_type","=","customer")]+self.dates("date"),"amount_company_currency_signed")
