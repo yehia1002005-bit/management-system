@@ -9,3 +9,5 @@ from . import test_risk_erm
 from . import test_kpi_remediation
 
 from . import test_management_review_schedule
+
+from . import test_end_to_end
