@@ -2,7 +2,7 @@ name: DMC GRC 19 Quality Gate
 
 on:
   push:
-    branches: ["dmc/grc-19.0.1.11.7-qa", "dmc/grc-19.0.1.11.8-ui-qa", "dmc/grc-19.0.1.11.9-staging-qa"]
+    branches: ["dmc/grc-19.0.1.11.7-qa", "dmc/grc-19.0.1.11.8-ui-qa", "dmc/grc-19.0.1.11.9-staging-qa", "deploy/grc-19.0.1.11.9-standalone"]
   workflow_dispatch:
 
 permissions:
@@ -59,9 +59,11 @@ jobs:
           RPATH=/mnt/extra-addons,/mnt/qa-deps/knowledge,/mnt/qa-deps/reporting-engine,/mnt/qa-deps/server-backend,/usr/lib/python3/dist-packages/odoo/addons
           run_odoo() {
             local root="$1"; shift
+            local addons="$RPATH"
+            if test "$root" = "$GITHUB_WORKSPACE"; then addons=/mnt/extra-addons,/usr/lib/python3/dist-packages/odoo/addons; fi
             docker run --rm --network grcqa -e HOST=grcqa-db -e USER=odoo -e PASSWORD=odoo \
               -v grcqa-data:/var/lib/odoo -v "$root:/mnt/extra-addons:ro" -v "$RUNNER_TEMP/grc-deps:/mnt/qa-deps:ro" \
-              odoo:19.0 --addons-path="$RPATH" -d grcqa_db --without-demo=all --workers=0 --no-http --stop-after-init "$@"
+              odoo:19.0 --addons-path="$addons" -d grcqa_db --without-demo=all --workers=0 --no-http --stop-after-init "$@"
           }
           if test "$SCENARIO" = upgrade; then
             run_odoo "$RUNNER_TEMP/grc-old" -i dmc_trade_quality --load-language=ar_001 2>&1 | tee qa-logs/baseline.log
@@ -89,13 +91,14 @@ jobs:
           set -euo pipefail
           docker run --rm -i --network grcqa -e HOST=grcqa-db -e USER=odoo -e PASSWORD=odoo \
             -v grcqa-data:/var/lib/odoo -v "$GITHUB_WORKSPACE:/mnt/extra-addons:ro" -v "$RUNNER_TEMP/grc-deps:/mnt/qa-deps:ro" \
-            odoo:19.0 odoo shell --addons-path=/mnt/extra-addons,/mnt/qa-deps/knowledge,/mnt/qa-deps/reporting-engine,/mnt/qa-deps/server-backend,/usr/lib/python3/dist-packages/odoo/addons -d grcqa_db --no-http <<'PYCODE'
+            odoo:19.0 odoo shell --addons-path=/mnt/extra-addons,/usr/lib/python3/dist-packages/odoo/addons -d grcqa_db --no-http <<'PYCODE'
           names = "document_page_approval document_page_environment_manual document_page_environmental_aspect document_page_health_safety_manual document_page_procedure document_page_quality_manual document_page_work_instruction mgmtsystem_action mgmtsystem_audit mgmtsystem_environment mgmtsystem_hazard mgmtsystem_health_safety mgmtsystem_info_security_manual mgmtsystem_information_security mgmtsystem_kpi mgmtsystem_nonconformity mgmtsystem_quality mgmtsystem_review mgmtsystem_security_event".split()
           registry = {m.name:m.state for m in env['ir.module.module'].search([('name','in',names)])}
           assert len(registry)==len(names) and all(registry[n]=='installed' for n in names), registry
           values=env['res.config.settings'].default_get(['module_'+n for n in names])
           assert all(values.get('module_'+n) for n in names), values
           assert 'Yahya alnajjar' in env['ir.module.module'].search([('name','=','mgmtsystem')]).author
+          assert env['ir.module.module'].search([('name','=','document_page_approval')]).latest_version == '19.0.1.0.1'
           print("SETTINGS MODULES VERIFIED:",len(names), "installed and enabled")
           PYCODE
       - uses: actions/upload-artifact@v4

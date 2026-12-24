@@ -1,0 +1,627 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# * kpi
+#
+# Translators:
+# OCA Transbot <transbot@odoo-community.org>, 2016
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 9.0c\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2018-02-23 18:00+0000\n"
+"PO-Revision-Date: 2018-02-23 18:00+0000\n"
+"Last-Translator: OCA Transbot <transbot@odoo-community.org>, 2016\n"
+"Language-Team: Arabic (https://www.transifex.com/oca/teams/23907/ar/)\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+#. module: kpi
+#: model:ir.model.fields,field_description:kpi.field_kpi__message_needaction
+msgid "Action Needed"
+msgstr "إجراء مطلوب"
+
+#. module: kpi
+#: model:ir.model.fields,field_description:kpi.field_kpi__active
+#: model_terms:ir.ui.view,arch_db:kpi.view_kpi_filter
+msgid "Active"
+msgstr "نشط"
+
+#. module: kpi
+#: model:ir.model.fields,field_description:kpi.field_kpi__activity_ids
+msgid "Activities"
+msgstr "الأنشطة"
+
+#. module: kpi
+#: model:ir.model.fields,field_description:kpi.field_kpi__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "تمييز استثناء النشاط"
+
+#. module: kpi
+#: model:ir.model.fields,field_description:kpi.field_kpi__activity_state
+msgid "Activity State"
+msgstr "حالة النشاط"
+
+#. module: kpi
+#: model:ir.model.fields,field_description:kpi.field_kpi__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "أيقونة نوع النشاط"
+
+#. module: kpi
+#: model:ir.model.fields,field_description:kpi.field_kpi__message_attachment_count
+msgid "Attachment Count"
+msgstr "عدد المرفقات"
+
+#. module: kpi
+#: model:ir.actions.act_window,name:kpi.open_category_list
+#: model:ir.ui.menu,name:kpi.menu_configuration_kpi_category
+msgid "Categories"
+msgstr "الفئات"
+
+#. module: kpi
+#: model:ir.model.fields,field_description:kpi.field_kpi__category_id
+#: model_terms:ir.ui.view,arch_db:kpi.view_kpi_category_form
+msgid "Category"
+msgstr "الفئة"
+
+#. module: kpi
+#: model:ir.model.fields,help:kpi.field_kpi_threshold_range__color
+msgid "Choose your color"
+msgstr "اختر اللون"
+
+#. module: kpi
+#: model:ir.model.fields,field_description:kpi.field_kpi__color
+#: model:ir.model.fields,field_description:kpi.field_kpi_history__color
+#: model:ir.model.fields,field_description:kpi.field_kpi_threshold_range__color
+msgid "Color"
+msgstr "اللون"
+
+#. module: kpi
+#: model:ir.model.fields,field_description:kpi.field_kpi__company_id
+#: model:ir.model.fields,field_description:kpi.field_kpi_history__company_id
+#: model:ir.model.fields,field_description:kpi.field_kpi_threshold__company_id
+#: model:ir.model.fields,field_description:kpi.field_kpi_threshold_range__company_id
+msgid "Company"
+msgstr "الشركة"
+
+#. module: kpi
+#: model_terms:ir.ui.view,arch_db:kpi.view_kpi_form
+msgid "Computation"
+msgstr "الحساب"
+
+#. module: kpi
+#: model_terms:ir.ui.view,arch_db:kpi.view_kpi_form
+msgid "Compute KPI Now"
+msgstr "احسب مؤشر الأداء الآن"
+
+#. module: kpi
+#: model:ir.model.fields,field_description:kpi.field_kpi__create_uid
+#: model:ir.model.fields,field_description:kpi.field_kpi_category__create_uid
+#: model:ir.model.fields,field_description:kpi.field_kpi_history__create_uid
+#: model:ir.model.fields,field_description:kpi.field_kpi_threshold__create_uid
+#: model:ir.model.fields,field_description:kpi.field_kpi_threshold_range__create_uid
+msgid "Created by"
+msgstr "أنشأه"
+
+#. module: kpi
+#: model:ir.model.fields,field_description:kpi.field_kpi__create_date
+#: model:ir.model.fields,field_description:kpi.field_kpi_category__create_date
+#: model:ir.model.fields,field_description:kpi.field_kpi_history__create_date
+#: model:ir.model.fields,field_description:kpi.field_kpi_threshold__create_date
+#: model:ir.model.fields,field_description:kpi.field_kpi_threshold_range__create_date
+msgid "Created on"
+msgstr "تاريخ الإنشاء"
+
+#. module: kpi
+#: model:ir.ui.menu,name:kpi.menu_configuration_kpi_dbsource
+msgid "Data Sources"
+msgstr "مصادر البيانات"
+
+#. module: kpi
+#: model:ir.model.fields.selection,name:kpi.selection__kpi__periodicity_uom__day
+msgid "Day"
+msgstr "يوم"
+
+#. module: kpi
+#: model:ir.model.fields,field_description:kpi.field_kpi__description
+#: model:ir.model.fields,field_description:kpi.field_kpi_category__description
+#: model_terms:ir.ui.view,arch_db:kpi.view_kpi_form
+msgid "Description"
+msgstr "الوصف"
+
+#. module: kpi
+#: model:ir.model.fields,field_description:kpi.field_kpi__display_name
+#: model:ir.model.fields,field_description:kpi.field_kpi_category__display_name
+#: model:ir.model.fields,field_description:kpi.field_kpi_history__display_name
+#: model:ir.model.fields,field_description:kpi.field_kpi_threshold__display_name
+#: model:ir.model.fields,field_description:kpi.field_kpi_threshold_range__display_name
+msgid "Display Name"
+msgstr "اسم العرض"
+
+#. module: kpi
+#: model_terms:ir.ui.view,arch_db:kpi.view_kpi_threshold_form
+#: model_terms:ir.ui.view,arch_db:kpi.view_kpi_threshold_range_form
+msgid "Errors"
+msgstr "الأخطاء"
+
+#. module: kpi
+#: model:ir.model.fields,field_description:kpi.field_kpi_history__date
+msgid "Execution Date"
+msgstr "تاريخ التنفيذ"
+
+#. module: kpi
+#: model:ir.model.fields,field_description:kpi.field_kpi__dbsource_id
+msgid "External DB Source"
+msgstr "مصدر قاعدة بيانات خارجي"
+
+#. module: kpi
+#: model:ir.model.fields,field_description:kpi.field_kpi_threshold_range__max_dbsource_id
+msgid "External DB Source Maximum"
+msgstr "الحد الأعلى لمصدر قاعدة البيانات الخارجي"
+
+#. module: kpi
+#: model:ir.model.fields,field_description:kpi.field_kpi_threshold_range__min_dbsource_id
+msgid "External DB Source Minimum"
+msgstr "الحد الأدنى لمصدر قاعدة البيانات الخارجي"
+
+#. module: kpi
+#: model:ir.model.fields,field_description:kpi.field_kpi__message_follower_ids
+msgid "Followers"
+msgstr "المتابعون"
+
+#. module: kpi
+#: model:ir.model.fields,field_description:kpi.field_kpi__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "المتابعون (جهات الاتصال)"
+
+#. module: kpi
+#: model:ir.model.fields,help:kpi.field_kpi__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "أيقونة Font Awesome مثل fa-tasks"
+
+#. module: kpi
+#: model:ir.model.fields,field_description:kpi.field_kpi__has_message
+msgid "Has Message"
+msgstr "توجد رسالة"
+
+#. module: kpi
+#: model:ir.model.fields,field_description:kpi.field_kpi__history_ids
+#: model_terms:ir.ui.view,arch_db:kpi.view_kpi_form
+msgid "History"
+msgstr "السجل التاريخي"
+
+#. module: kpi
+#: model:ir.model,name:kpi.model_kpi_history
+msgid "History of the KPI"
+msgstr "السجل التاريخي لمؤشر الأداء"
+
+#. module: kpi
+#: model:ir.model.fields.selection,name:kpi.selection__kpi__periodicity_uom__hour
+msgid "Hour"
+msgstr "ساعة"
+
+#. module: kpi
+#: model:ir.model.fields,field_description:kpi.field_kpi__id
+#: model:ir.model.fields,field_description:kpi.field_kpi_category__id
+#: model:ir.model.fields,field_description:kpi.field_kpi_history__id
+#: model:ir.model.fields,field_description:kpi.field_kpi_threshold__id
+#: model:ir.model.fields,field_description:kpi.field_kpi_threshold_range__id
+msgid "ID"
+msgstr "المعرّف"
+
+#. module: kpi
+#: model:ir.model.fields,field_description:kpi.field_kpi__activity_exception_icon
+msgid "Icon"
+msgstr "أيقونة"
+
+#. module: kpi
+#: model:ir.model.fields,help:kpi.field_kpi__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "أيقونة تدل على استثناء في النشاط."
+
+#. module: kpi
+#: model:ir.model.fields,help:kpi.field_kpi__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "عند التحديد، تتطلب الرسائل الجديدة انتباهك."
+
+#. module: kpi
+#: model:ir.model.fields,help:kpi.field_kpi__message_has_error
+msgid "If checked, some messages have a delivery error."
+msgstr "عند التحديد، يوجد خطأ في تسليم بعض الرسائل."
+
+#. module: kpi
+#: model:ir.model.fields,field_description:kpi.field_kpi__message_is_follower
+msgid "Is Follower"
+msgstr "متابع"
+
+#. module: kpi
+#: model:ir.actions.act_window,name:kpi.open_kpi_list
+#: model:ir.model.fields,field_description:kpi.field_kpi_history__kpi_id
+#: model_terms:ir.ui.view,arch_db:kpi.view_kpi_filter
+msgid "KPI"
+msgstr "مؤشر الأداء الرئيسي"
+
+#. module: kpi
+#: model:ir.model,name:kpi.model_kpi_category
+msgid "KPI Category"
+msgstr "فئة مؤشر الأداء"
+
+#. module: kpi
+#: model:ir.model.fields,field_description:kpi.field_kpi__kpi_code
+msgid "KPI Code"
+msgstr "رمز مؤشر الأداء"
+
+#. module: kpi
+#: model_terms:ir.ui.view,arch_db:kpi.view_kpi_form
+msgid "KPI Computation"
+msgstr "حساب مؤشر الأداء"
+
+#. module: kpi
+#: model:ir.model.fields,field_description:kpi.field_kpi__kpi_type
+msgid "KPI Computation Type"
+msgstr "نوع حساب مؤشر الأداء"
+
+#. module: kpi
+#: model:ir.actions.act_window,name:kpi.open_kpi_dashboard
+msgid "KPI Dashboard"
+msgstr "لوحة مؤشرات الأداء"
+
+#. module: kpi
+#: model_terms:ir.ui.view,arch_db:kpi.view_kpi_history_form
+msgid "KPI History"
+msgstr "سجل مؤشر الأداء"
+
+#. module: kpi
+#: model:ir.model,name:kpi.model_kpi_threshold
+msgid "KPI Threshold"
+msgstr "عتبة مؤشر الأداء"
+
+#. module: kpi
+#: model:ir.model,name:kpi.model_kpi_threshold_range
+msgid "KPI Threshold Range"
+msgstr "نطاق عتبة مؤشر الأداء"
+
+#. module: kpi
+#: model:ir.model.fields,field_description:kpi.field_kpi_threshold__kpi_ids
+#: model_terms:ir.ui.view,arch_db:kpi.view_kpi_threshold_form
+msgid "KPIs"
+msgstr "مؤشرات الأداء الرئيسية"
+
+#. module: kpi
+#: model:ir.model,name:kpi.model_kpi
+#: model_terms:ir.ui.view,arch_db:kpi.view_kpi_form
+msgid "Key Performance Indicator"
+msgstr "مؤشر الأداء الرئيسي"
+
+#. module: kpi
+#: model:ir.ui.menu,name:kpi.menu_configuration_kpi
+#: model:ir.ui.menu,name:kpi.menu_configuration_kpi_kpi
+#: model:ir.ui.menu,name:kpi.menu_kpi_dasboard
+msgid "Key Performance Indicators"
+msgstr "مؤشرات الأداء الرئيسية"
+
+#. module: kpi
+#: model:ir.model.fields,field_description:kpi.field_kpi__write_uid
+#: model:ir.model.fields,field_description:kpi.field_kpi_category__write_uid
+#: model:ir.model.fields,field_description:kpi.field_kpi_history__write_uid
+#: model:ir.model.fields,field_description:kpi.field_kpi_threshold__write_uid
+#: model:ir.model.fields,field_description:kpi.field_kpi_threshold_range__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: kpi
+#: model:ir.model.fields,field_description:kpi.field_kpi__write_date
+#: model:ir.model.fields,field_description:kpi.field_kpi_category__write_date
+#: model:ir.model.fields,field_description:kpi.field_kpi_history__write_date
+#: model:ir.model.fields,field_description:kpi.field_kpi_threshold__write_date
+#: model:ir.model.fields,field_description:kpi.field_kpi_threshold_range__write_date
+msgid "Last Updated on"
+msgstr "تاريخ آخر تحديث"
+
+#. module: kpi
+#: model:ir.model.fields,field_description:kpi.field_kpi__last_execution
+msgid "Last execution"
+msgstr "آخر تنفيذ"
+
+#. module: kpi
+#. odoo-python
+#: code:addons/kpi/models/kpi_threshold.py:0
+#, python-format
+msgid "Make sure your ranges do not overlap!"
+msgstr ""
+
+#. module: kpi
+#: model:res.groups,name:kpi.group_kpi_manager
+msgid "Manage KPI's"
+msgstr "إدارة مؤشرات الأداء الرئيسية"
+
+#. module: kpi
+#: model:ir.model.fields,field_description:kpi.field_kpi_threshold_range__max_type
+msgid "Max Type"
+msgstr "نوع الحد الأعلى"
+
+#. module: kpi
+#: model_terms:ir.ui.view,arch_db:kpi.view_kpi_threshold_range_form
+msgid "Maximum"
+msgstr "الحد الأعلى"
+
+#. module: kpi
+#: model:ir.model.fields,field_description:kpi.field_kpi_threshold_range__max_code
+msgid "Maximum Computation Code"
+msgstr "شفرة حساب الحد الأعلى"
+
+#. module: kpi
+#: model:ir.model.fields,field_description:kpi.field_kpi_threshold_range__max_error
+msgid "Maximum Error"
+msgstr "خطأ الحد الأعلى"
+
+#. module: kpi
+#: model:ir.model.fields,field_description:kpi.field_kpi_threshold_range__max_fixed_value
+msgid "Maximum Fixed Value"
+msgstr "القيمة الثابتة للحد الأعلى"
+
+#. module: kpi
+#: model:ir.model.fields,field_description:kpi.field_kpi_threshold_range__max_value
+msgid "Maximum Value"
+msgstr "القيمة القصوى"
+
+#. module: kpi
+#: model:ir.model.fields,field_description:kpi.field_kpi_threshold__invalid_message
+#: model:ir.model.fields,field_description:kpi.field_kpi_threshold_range__invalid_message
+msgid "Message"
+msgstr "الرسالة"
+
+#. module: kpi
+#: model:ir.model.fields,field_description:kpi.field_kpi__message_has_error
+msgid "Message Delivery error"
+msgstr "خطأ تسليم الرسالة"
+
+#. module: kpi
+#: model:ir.model.fields,field_description:kpi.field_kpi__message_ids
+msgid "Messages"
+msgstr "الرسائل"
+
+#. module: kpi
+#: model:ir.model.fields,field_description:kpi.field_kpi_threshold_range__min_type
+msgid "Min Type"
+msgstr "نوع الحد الأدنى"
+
+#. module: kpi
+#: model_terms:ir.ui.view,arch_db:kpi.view_kpi_threshold_range_form
+msgid "Minimum"
+msgstr "الحد الأدنى"
+
+#. module: kpi
+#: model:ir.model.fields,field_description:kpi.field_kpi_threshold_range__min_code
+msgid "Minimum Computation Code"
+msgstr "شفرة حساب الحد الأدنى"
+
+#. module: kpi
+#: model:ir.model.fields,field_description:kpi.field_kpi_threshold_range__min_error
+msgid "Minimum Error"
+msgstr "خطأ الحد الأدنى"
+
+#. module: kpi
+#: model:ir.model.fields,field_description:kpi.field_kpi_threshold_range__min_fixed_value
+msgid "Minimum Fixed Value"
+msgstr "القيمة الثابتة للحد الأدنى"
+
+#. module: kpi
+#: model:ir.model.fields,field_description:kpi.field_kpi_threshold_range__min_value
+msgid "Minimum Value"
+msgstr "القيمة الدنيا"
+
+#. module: kpi
+#: model:ir.model.fields.selection,name:kpi.selection__kpi__periodicity_uom__minute
+msgid "Minute"
+msgstr "دقيقة"
+
+#. module: kpi
+#: model:ir.model.fields.selection,name:kpi.selection__kpi__periodicity_uom__month
+msgid "Month"
+msgstr "شهر"
+
+#. module: kpi
+#: model:ir.model.fields,field_description:kpi.field_kpi__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "الموعد النهائي لنشاطي"
+
+#. module: kpi
+#: model:ir.model.fields,field_description:kpi.field_kpi__name
+#: model:ir.model.fields,field_description:kpi.field_kpi_category__name
+#: model:ir.model.fields,field_description:kpi.field_kpi_history__name
+#: model:ir.model.fields,field_description:kpi.field_kpi_threshold__name
+#: model:ir.model.fields,field_description:kpi.field_kpi_threshold_range__name
+msgid "Name"
+msgstr "الاسم"
+
+#. module: kpi
+#: model:ir.model.fields,field_description:kpi.field_kpi__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "الموعد النهائي للنشاط التالي"
+
+#. module: kpi
+#: model:ir.model.fields,field_description:kpi.field_kpi__activity_summary
+msgid "Next Activity Summary"
+msgstr "ملخص النشاط التالي"
+
+#. module: kpi
+#: model:ir.model.fields,field_description:kpi.field_kpi__activity_type_id
+msgid "Next Activity Type"
+msgstr "نوع النشاط التالي"
+
+#. module: kpi
+#: model:ir.model.fields,field_description:kpi.field_kpi__next_execution_date
+msgid "Next execution date"
+msgstr "تاريخ التنفيذ التالي"
+
+#. module: kpi
+#: model:ir.model.fields,field_description:kpi.field_kpi__message_needaction_counter
+msgid "Number of Actions"
+msgstr "عدد الإجراءات"
+
+#. module: kpi
+#: model:ir.model.fields,field_description:kpi.field_kpi__message_has_error_counter
+msgid "Number of errors"
+msgstr "عدد الأخطاء"
+
+#. module: kpi
+#: model:ir.model.fields,help:kpi.field_kpi__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "عدد الرسائل التي تتطلب إجراءً"
+
+#. module: kpi
+#: model:ir.model.fields,help:kpi.field_kpi__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "عدد الرسائل التي تعذّر تسليمها"
+
+#. module: kpi
+#: model_terms:ir.ui.view,arch_db:kpi.view_kpi_filter
+msgid ""
+"Only active KPIs are computed by the scheduler based on the periodicity "
+"configuration."
+msgstr "يحسب المجدول مؤشرات الأداء النشطة فقط بحسب دورية التهيئة."
+
+#. module: kpi
+#: model:ir.model.fields,help:kpi.field_kpi__active
+msgid ""
+"Only active KPIs will be updated by the scheduler based on the periodicity "
+"configuration."
+msgstr "يحدّث المجدول مؤشرات الأداء النشطة فقط بحسب دورية التهيئة."
+
+#. module: kpi
+#: model:ir.model.fields,field_description:kpi.field_kpi__periodicity
+msgid "Periodicity"
+msgstr "الدورية"
+
+#. module: kpi
+#: model:ir.model.fields,field_description:kpi.field_kpi__periodicity_uom
+msgid "Periodicity UoM"
+msgstr "وحدة قياس الدورية"
+
+#. module: kpi
+#: model:ir.model.fields.selection,name:kpi.selection__kpi__kpi_type__python
+msgid "Python"
+msgstr "Python"
+
+#. module: kpi
+#: model_terms:ir.ui.view,arch_db:kpi.view_kpi_threshold_range_form
+msgid "Range"
+msgstr "النطاق"
+
+#. module: kpi
+#: model:ir.actions.act_window,name:kpi.open_threshold_range_list
+#: model:ir.model.fields,field_description:kpi.field_kpi_threshold__range_ids
+#: model:ir.ui.menu,name:kpi.menu_configuration_kpi_range
+#: model_terms:ir.ui.view,arch_db:kpi.view_kpi_threshold_form
+msgid "Ranges"
+msgstr "النطاقات"
+
+#. module: kpi
+#: model:ir.model.fields,field_description:kpi.field_kpi__activity_user_id
+msgid "Responsible User"
+msgstr "المستخدم المسؤول"
+
+#. module: kpi
+#: model:ir.model.fields.selection,name:kpi.selection__kpi__kpi_type__external
+msgid "SQL - External DB"
+msgstr "SQL - قاعدة بيانات خارجية"
+
+#. module: kpi
+#: model:ir.model.fields.selection,name:kpi.selection__kpi__kpi_type__local
+msgid "SQL - Local DB"
+msgstr "SQL - قاعدة بيانات محلية"
+
+#. module: kpi
+#: model:ir.model.fields,help:kpi.field_kpi__kpi_code
+msgid "SQL code must return the result as 'value' (i.e. 'SELECT 5 AS value')."
+msgstr "يجب أن تعيد شفرة SQL النتيجة باسم 'value' (مثل 'SELECT 5 AS value')."
+
+#. module: kpi
+#: model:ir.model.fields,help:kpi.field_kpi__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"الحالة بحسب الأنشطة\n"
+"متأخر: تجاوز تاريخ الاستحقاق\n"
+"اليوم: تاريخ النشاط اليوم\n"
+"مخطط: أنشطة مستقبلية."
+
+#. module: kpi
+#: model:ir.model.fields,field_description:kpi.field_kpi__threshold_id
+#: model_terms:ir.ui.view,arch_db:kpi.view_kpi_threshold_form
+msgid "Threshold"
+msgstr "العتبة"
+
+#. module: kpi
+#: model:ir.actions.act_window,name:kpi.open_threshold_list
+#: model:ir.model.fields,field_description:kpi.field_kpi_threshold_range__threshold_ids
+#: model:ir.ui.menu,name:kpi.menu_configuration_kpi_threshold
+#: model_terms:ir.ui.view,arch_db:kpi.view_kpi_threshold_range_form
+msgid "Thresholds"
+msgstr "العتبات"
+
+#. module: kpi
+#. odoo-python
+#: code:addons/kpi/models/kpi_threshold.py:0
+#, python-format
+msgid "Two of your ranges are overlapping."
+msgstr ""
+
+#. module: kpi
+#: model:ir.model.fields,help:kpi.field_kpi__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "نوع استثناء النشاط في السجل."
+
+#. module: kpi
+#: model:ir.actions.server,name:kpi.ir_cron_kpi_action_ir_actions_server
+msgid "Update KPI values"
+msgstr "تحديث قيم مؤشرات الأداء"
+
+#. module: kpi
+#: model:ir.model.fields,field_description:kpi.field_kpi_threshold__valid
+#: model:ir.model.fields,field_description:kpi.field_kpi_threshold_range__valid
+msgid "Valid"
+msgstr "صالح"
+
+#. module: kpi
+#: model:ir.model.fields,field_description:kpi.field_kpi__value
+#: model:ir.model.fields,field_description:kpi.field_kpi_history__value
+msgid "Value"
+msgstr "القيمة"
+
+#. module: kpi
+#: model:ir.model.fields,field_description:kpi.field_kpi__website_message_ids
+msgid "Website Messages"
+msgstr "رسائل الموقع الإلكتروني"
+
+#. module: kpi
+#: model:ir.model.fields,help:kpi.field_kpi__website_message_ids
+msgid "Website communication history"
+msgstr "سجل اتصالات الموقع الإلكتروني"
+
+#. module: kpi
+#: model:ir.model.fields.selection,name:kpi.selection__kpi__periodicity_uom__week
+msgid "Week"
+msgstr "أسبوع"
+
+#. module: kpi
+#. odoo-python
+#: code:addons/kpi/models/kpi_threshold.py:0
+msgid ""
+"Two of your ranges are overlapping. Make sure your ranges do not overlap!"
+msgstr "يوجد تداخل بين نطاقين لديك. تأكد من عدم تداخل النطاقات!"
+
+#~ msgid "Last Modified on"
+#~ msgstr "آخر تعديل في"
+
+#~ msgid "Group By..."
+#~ msgstr "تجميع حسب..."
+
+#~ msgid "Type"
+#~ msgstr "النوع"

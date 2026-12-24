@@ -1,0 +1,2 @@
+# Needed for applicable OCA hazard/security migration scripts only. Odoo native libraries are platform-provided.
+openupgradelib==3.13.7

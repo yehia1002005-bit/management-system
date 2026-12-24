@@ -1,0 +1,147 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# * knowledge
+#
+# Translators:
+# OCA Transbot <transbot@odoo-community.org>, 2017
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 10.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2017-01-20 03:35+0000\n"
+"PO-Revision-Date: 2017-01-20 03:35+0000\n"
+"Last-Translator: OCA Transbot <transbot@odoo-community.org>, 2017\n"
+"Language-Team: Arabic (https://www.transifex.com/oca/teams/23907/ar/)\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+#. module: document_knowledge
+#: model:ir.model,name:document_knowledge.model_ir_attachment
+msgid "Attachment"
+msgstr "مرفق"
+
+#. module: document_knowledge
+#: model:ir.model.fields,field_description:document_knowledge.field_res_config_settings__group_ir_attachment_user
+#: model:res.groups,name:document_knowledge.group_ir_attachment_user
+msgid "Central access to Documents"
+msgstr "الوصول المركزي إلى المستندات"
+
+#. module: document_knowledge
+#: model:ir.model,name:document_knowledge.model_res_config_settings
+msgid "Config Settings"
+msgstr "إعدادات التهيئة"
+
+#. module: document_knowledge
+#: model:ir.ui.menu,name:document_knowledge.menu_document_configuration
+msgid "Configuration"
+msgstr "التهيئة"
+
+#. module: document_knowledge
+#: model:res.groups,name:document_knowledge.group_document_user
+msgid "Document Knowledge user"
+msgstr "مستخدم إدارة المستندات والمعرفة"
+
+#. module: document_knowledge
+#: model:ir.actions.act_window,name:document_knowledge.knowledge_action_documents
+#: model:ir.ui.menu,name:document_knowledge.menu_document
+#: model:ir.ui.menu,name:document_knowledge.menu_document_section
+#: model_terms:ir.ui.view,arch_db:document_knowledge.ir_attachment_view_user_documents
+msgid "Documents"
+msgstr "المستندات"
+
+#. module: document_knowledge
+#: model:ir.module.category,name:document_knowledge.module_category_knowledge
+msgid "Documents Knowledge"
+msgstr "إدارة المستندات والمعرفة"
+
+#. module: document_knowledge
+#: model_terms:ir.ui.view,arch_db:document_knowledge.ir_attachment_view_user_documents
+msgid "Group by"
+msgstr ""
+
+#. module: document_knowledge
+#: model:ir.ui.menu,name:document_knowledge.menu_document_root
+#: model_terms:ir.ui.view,arch_db:document_knowledge.view_knowledge_configuration
+msgid "Knowledge"
+msgstr "المعرفة"
+
+#. module: document_knowledge
+#: model_terms:ir.ui.view,arch_db:document_knowledge.view_knowledge_configuration
+msgid "Knowledge and Documents Management"
+msgstr "إدارة المعرفة والمستندات"
+
+#. module: document_knowledge
+#: model:ir.module.category,description:document_knowledge.module_category_knowledge
+msgid ""
+"Manage documents and knowledge-related\n"
+"            applications\n"
+"        "
+msgstr "إدارة المستندات والتطبيقات المرتبطة بالمعرفة"
+
+#. module: document_knowledge
+#: model_terms:ir.ui.view,arch_db:document_knowledge.ir_attachment_view_user_documents
+msgid "Model"
+msgstr "النموذج"
+
+#. module: document_knowledge
+#: model:ir.model.fields,field_description:document_knowledge.field_ir_attachment__res_model
+msgid "Resource Model"
+msgstr "نموذج المورد"
+
+#. module: document_knowledge
+#: model:ir.actions.act_window,name:document_knowledge.action_knowledge_configuration
+#: model:ir.ui.menu,name:document_knowledge.menu_knowledge_configuration
+msgid "Settings"
+msgstr "الإعدادات"
+
+#. module: document_knowledge
+#: model_terms:ir.ui.view,arch_db:document_knowledge.view_knowledge_configuration
+msgid ""
+"When you set this field all users will be able to manage"
+"                             attachments centrally, from the Document "
+"Knowledge/Documents menu."
+msgstr ""
+"عند ضبط هذا الحقل، سيتمكن جميع المستخدمين من إدارة المرفقات مركزيًا من قائمة"
+" إدارة المعرفة والمستندات."
+
+#. module: document_knowledge
+#: model:ir.model.fields,field_description:document_knowledge.field_ir_attachment__display_name
+#: model:ir.model.fields,field_description:document_knowledge.field_res_config_settings__display_name
+msgid "Display Name"
+msgstr "اسم العرض"
+
+#. module: document_knowledge
+#: model:ir.model.fields,field_description:document_knowledge.field_ir_attachment__id
+#: model:ir.model.fields,field_description:document_knowledge.field_res_config_settings__id
+msgid "ID"
+msgstr "المعرّف"
+
+#~ msgid "Manage documents"
+#~ msgstr "إدارة المستندات"
+
+#~ msgid "Apply"
+#~ msgstr "تطبيق"
+
+#~ msgid "Cancel"
+#~ msgstr "إلغاء"
+
+#~ msgid "Created by"
+#~ msgstr "أنشئ بواسطة"
+
+#~ msgid "Created on"
+#~ msgstr "أنشئ في"
+
+#~ msgid "ID"
+#~ msgstr "المعرف"
+
+#~ msgid "Last Updated by"
+#~ msgstr "آخر تحديث بواسطة"
+
+#~ msgid "Last Updated on"
+#~ msgstr "آخر تحديث في"
+
+#~ msgid "or"
+#~ msgstr "أو"
