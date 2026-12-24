@@ -55,7 +55,9 @@ class TestIntegratedGovernanceCycle(TransactionCase):
         ml=move.move_line_ids[:1] or e['stock.move.line'].create({'picking_id':picking.id,'move_id':move.id,'product_id':item.id,'product_uom_id':item.uom_id.id,'quantity':10,'location_id':picking.location_id.id,'location_dest_id':picking.location_dest_id.id})
         ml.quantity=10
         policy=e['dmc.quality.policy'].with_user(policy_maker).create({'name':'سياسة استلام الاختبار','company_id':c.id,'operation':'incoming','product_id':item.id,'reason':'فحص إلزامي وفق مواصفة الاختبار'})
-        policy.with_user(quality).action_approve()
+        policy_reviewer=user('policy_reviewer','mgmtsystem.group_mgmtsystem_manager,stock.group_stock_manager')
+        self.deny(AccessError,policy.with_user(quality).action_approve)
+        policy.with_user(policy_reviewer).action_approve()
         self.deny(ValidationError,picking._dmc_check_quality_gate)
         self.mark('01_PURCHASE_QUALIFICATION',po=po.name,picking=picking.name,quantity=10)
         # 2 failed inspection, native NC, complete corrective action and independent effective reinspection.
