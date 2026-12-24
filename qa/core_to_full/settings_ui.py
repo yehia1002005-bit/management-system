@@ -9,7 +9,8 @@ with sync_playwright() as p:
  def open_settings():
   page.goto(base+'/odoo/mgmtsystem-settings',wait_until='domcontentloaded',timeout=180000)
   page.get_by_text('Yahya alnajjar',exact=True).wait_for(timeout=180000)
-  assert page.locator('html').get_attribute('dir')=='rtl','Expected RTL Arabic settings'
+  assert page.locator('html').get_attribute('lang').startswith('ar'), 'Expected Arabic language'
+  assert page.locator('body.o_rtl').count()==1 and page.locator('.o_base_settings_view').evaluate("el => getComputedStyle(el).direction")=='rtl', 'Expected native Odoo RTL settings layout'
   assert page.get_by_text('y.alnajjar@outlook.sa',exact=True).is_visible()
   assert page.get_by_text('19.0.1.11.9',exact=True).is_visible()
  def save(stage):
