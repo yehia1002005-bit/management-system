@@ -1,0 +1,73 @@
+name: DMC CORE-to-full retained settings QA
+on:
+  push:
+    branches: ["qa/grc-core-to-full-1.11.9"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  retained_core:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify exact delivered CORE addon content
+        run: python qa/core_to_full/reconstruct.py "$GITHUB_WORKSPACE" "$RUNNER_TEMP/core"
+      - name: Prepare isolated services
+        run: |
+          docker network create grcqa
+          docker volume create grcqa-data
+          docker run -d --name grcqa-db --network grcqa -e POSTGRES_USER=odoo -e POSTGRES_PASSWORD=odoo -e POSTGRES_DB=postgres postgres:16
+          for i in $(seq 1 60); do docker exec grcqa-db pg_isready -U odoo && break; sleep 2; done
+          docker exec grcqa-db pg_isready -U odoo
+          docker pull odoo:19.0
+          python -m pip install playwright==1.56.0
+          python -m playwright install --with-deps chromium
+      - name: Install 13 CORE addons and create retention marker
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p qa-logs
+          CORE=$(python -c 'import json;print(",".join(json.load(open("qa/core_to_full/core_118_hashes.json"))["modules"]))')
+          docker run --rm --network grcqa -e HOST=grcqa-db -e USER=odoo -e PASSWORD=odoo -v grcqa-data:/var/lib/odoo -v "$RUNNER_TEMP/core:/mnt/extra-addons:ro" odoo:19.0 --addons-path=/mnt/extra-addons,/usr/lib/python3/dist-packages/odoo/addons -d grc_core_qa --without-demo=all --load-language=ar_001 -i "$CORE" --workers=0 --no-http --stop-after-init 2>&1 | tee qa-logs/core-install.log
+          docker run --rm -i --network grcqa -e HOST=grcqa-db -e USER=odoo -e PASSWORD=odoo -v grcqa-data:/var/lib/odoo -v "$RUNNER_TEMP/core:/mnt/extra-addons:ro" odoo:19.0 odoo shell --addons-path=/mnt/extra-addons,/usr/lib/python3/dist-packages/odoo/addons -d grc_core_qa --no-http < qa/core_to_full/seed.py 2>&1 | tee qa-logs/seed.log
+          grep 'CORE MARKER CREATED' qa-logs/seed.log
+      - name: Retained upgrade to complete source, with no optional modules installed by CLI
+        shell: bash
+        run: |
+          set -euo pipefail
+          CORE=$(python -c 'import json;print(",".join(json.load(open("qa/core_to_full/core_118_hashes.json"))["modules"]))')
+          docker run --rm --network grcqa -e HOST=grcqa-db -e USER=odoo -e PASSWORD=odoo -v grcqa-data:/var/lib/odoo -v "$GITHUB_WORKSPACE:/mnt/extra-addons:ro" odoo:19.0 --addons-path=/mnt/extra-addons,/usr/lib/python3/dist-packages/odoo/addons -d grc_core_qa -u "$CORE" --workers=0 --no-http --stop-after-init 2>&1 | tee qa-logs/upgrade.log
+          docker run -d --name grcqa-web --network grcqa -p 127.0.0.1:8069:8069 -e HOST=grcqa-db -e USER=odoo -e PASSWORD=odoo -v grcqa-data:/var/lib/odoo -v "$GITHUB_WORKSPACE:/mnt/extra-addons:ro" odoo:19.0 --addons-path=/mnt/extra-addons,/usr/lib/python3/dist-packages/odoo/addons -d grc_core_qa --workers=0 --limit-time-real=300 --limit-time-cpu=300 --max-cron-threads=0
+          for i in $(seq 1 90); do curl -fsS http://127.0.0.1:8069/web/login -o /dev/null && break; sleep 2; done
+          curl -fsS http://127.0.0.1:8069/web/login -o /dev/null
+      - name: Enable optional modules via Arabic Settings Save
+        shell: bash
+        run: |
+          set -euo pipefail
+          python qa/core_to_full/settings_ui.py 2>&1 | tee qa-logs/browser.log
+          grep 'ARABIC BROWSER SETTINGS SAVED AND REOPENED: 19' qa-logs/browser.log
+      - name: Verify installed flags, retained Arabic history and separate user approval
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker stop grcqa-web
+          docker run --rm -i --network grcqa -e HOST=grcqa-db -e USER=odoo -e PASSWORD=odoo -v grcqa-data:/var/lib/odoo -v "$GITHUB_WORKSPACE:/mnt/extra-addons:ro" odoo:19.0 odoo shell --addons-path=/mnt/extra-addons,/usr/lib/python3/dist-packages/odoo/addons -d grc_core_qa --no-http < qa/core_to_full/verify.py 2>&1 | tee qa-logs/verify.log
+          grep 'SETTINGS VERIFIED AFTER UI SAVE: 19' qa-logs/verify.log
+          grep 'ROLE SEPARATION VERIFIED' qa-logs/verify.log
+      - name: Collect logs and clean up
+        if: always()
+        run: |
+          mkdir -p qa-logs
+          docker logs grcqa-web > qa-logs/web.log 2>&1 || true
+          docker rm -f grcqa-web grcqa-db || true
+          docker network rm grcqa || true
+          docker volume rm grcqa-data || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: retained-core-qa-evidence
+          path: qa-logs/
