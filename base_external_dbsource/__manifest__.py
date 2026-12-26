@@ -2,8 +2,8 @@
 # Copyright <2016> <Henry Zhou MAXodoo>
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 {
-    "name": "External Database Sources",
-    "version": '19.0.1.0.2',
+    "name": 'مصادر قواعد البيانات الخارجية',
+    "version": '19.0.1.0.3',
     "category": "Tools",
     "author": 'Yahya alnajjar',
     "website": '',
@@ -19,4 +19,5 @@
     "installable": True,
     'maintainer': 'Yahya alnajjar <y.alnajjar@outlook.sa>',
     'description': 'تهيئة اتصالات مصادر البيانات الخارجية واستخدامها في عمليات التكامل المصرح بها.\n\nالتطوير والدعم الفني: Yahya alnajjar\ny.alnajjar@outlook.sa',
+    'summary': 'تهيئة اتصالات مصادر البيانات الخارجية واستخدامها في عمليات التكامل المصرح بها.',
 }

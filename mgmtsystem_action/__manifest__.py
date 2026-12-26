@@ -2,8 +2,8 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
 {
-    "name": "Management System - Action",
-    "version": '19.0.1.0.4',
+    "name": 'الإجراءات والتحسين',
+    "version": '19.0.1.0.5',
     "author": 'Yahya alnajjar',
     "maintainer": 'Yahya alnajjar <y.alnajjar@outlook.sa>',
     "website": '',
@@ -26,4 +26,5 @@
     "demo": ["demo/mgmtsystem_action.xml"],
     "installable": True,
     'description': 'إدارة الإجراءات الفورية والتصحيحية والوقائية وفرص التحسين ومتابعتها.\n\nالتطوير والدعم الفني: Yahya alnajjar\ny.alnajjar@outlook.sa',
+    'summary': 'إدارة الإجراءات الفورية والتصحيحية والوقائية وفرص التحسين ومتابعتها.',
 }

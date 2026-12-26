@@ -2,7 +2,7 @@ name: DMC GRC 19 Quality Gate
 
 on:
   push:
-    branches: ["dmc/grc-19.0.1.11.7-qa", "dmc/grc-19.0.1.11.8-ui-qa", "dmc/grc-19.0.1.11.9-staging-qa", "deploy/grc-19.0.1.11.9-standalone", "deploy/grc-19.0.1.11.10-standalone"]
+    branches: ["dmc/grc-19.0.1.11.7-qa", "dmc/grc-19.0.1.11.8-ui-qa", "dmc/grc-19.0.1.11.9-staging-qa", "deploy/grc-19.0.1.11.9-standalone", "deploy/grc-19.0.1.11.10-standalone", "deploy/grc-19.0.1.11.11-standalone"]
   workflow_dispatch:
 
 permissions:
@@ -30,7 +30,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/grc-deps" "$RUNNER_TEMP/grc-old"
-          git archive d4d3a234e9439f37afaa1d47b6002dd5a0f1ce72 | tar -x -C "$RUNNER_TEMP/grc-old"
+          git archive 6869d8a5b7ecaa9ae712c4bd047fa6074fd2ba4b | tar -x -C "$RUNNER_TEMP/grc-old"
           docker network create grcqa
           docker volume create grcqa-data
           docker run -d --name grcqa-db --network grcqa -e POSTGRES_USER=odoo -e POSTGRES_PASSWORD=odoo -e POSTGRES_DB=postgres postgres:16
@@ -86,7 +86,7 @@ jobs:
           values=env['res.config.settings'].default_get(['module_'+n for n in names])
           assert all(values.get('module_'+n) for n in names), values
           assert 'Yahya alnajjar' in env['ir.module.module'].search([('name','=','mgmtsystem')]).author
-          assert env['ir.module.module'].search([('name','=','document_page_approval')]).latest_version == '19.0.1.0.2'
+          assert env['ir.module.module'].search([('name','=','document_page_approval')]).latest_version == '19.0.1.0.3'
           env['ir.module.module'].update_list()
           names_all = ['base_external_dbsource', 'dmc_trade_quality', 'document_knowledge', 'document_page', 'document_page_approval', 'document_page_environment_manual', 'document_page_environmental_aspect', 'document_page_health_safety_manual', 'document_page_procedure', 'document_page_quality_manual', 'document_page_work_instruction', 'kpi', 'mgmtsystem', 'mgmtsystem_action', 'mgmtsystem_audit', 'mgmtsystem_environment', 'mgmtsystem_hazard', 'mgmtsystem_hazard_risk', 'mgmtsystem_health_safety', 'mgmtsystem_info_security_manual', 'mgmtsystem_information_security', 'mgmtsystem_kpi', 'mgmtsystem_manual', 'mgmtsystem_nonconformity', 'mgmtsystem_nonconformity_hr', 'mgmtsystem_nonconformity_repair', 'mgmtsystem_partner', 'mgmtsystem_quality', 'mgmtsystem_review', 'mgmtsystem_risk', 'mgmtsystem_security_event', 'mgmtsystem_survey']
           modules = env['ir.module.module'].search([('name','in',names_all)])
@@ -94,9 +94,11 @@ jobs:
           for module in modules:
               assert module.author == 'Yahya alnajjar', (module.name, module.author)
               assert not module.website, (module.name, module.website)
+              import re
+              assert re.search(r'[\u0600-\u06ff]', module.shortdesc or '') and re.search(r'[\u0600-\u06ff]', module.summary or ''), (module.name, module.shortdesc, module.summary)
               if 'description' in module._fields:
                   assert 'y.alnajjar@outlook.sa' in module.description, module.name
-          print("DEVELOPER METADATA VERIFIED: 32 modules; author name only, website empty, email in description")
+          print("DEVELOPER METADATA VERIFIED: 32 modules; Arabic title and summary, author name only, website empty, email in description")
           print("SETTINGS MODULES VERIFIED:",len(names), "installed and enabled")
           PYCODE
       - uses: actions/upload-artifact@v4
@@ -111,4 +113,5 @@ jobs:
           docker rm -f grcqa-db || true
           docker network rm grcqa || true
           docker volume rm grcqa-data || true
+
 

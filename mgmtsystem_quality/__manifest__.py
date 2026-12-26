@@ -1,9 +1,9 @@
 # Copyright (C) 2010 Savoir-faire Linux (<http://www.savoirfairelinux.com>).
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 {
-    "name": "Quality Management System",
-    "summary": "Manage your quality management system",
-    "version": '19.0.1.0.3',
+    "name": 'إدارة الجودة',
+    "summary": 'تنظيم نظام إدارة الجودة ومتابعة الوثائق والعمليات ذات الصلة.',
+    "version": '19.0.1.0.4',
     "author": 'Yahya alnajjar',
     "maintainer": 'Yahya alnajjar <y.alnajjar@outlook.sa>',
     "website": '',

@@ -1,9 +1,9 @@
 # Copyright 2019 Stefano Consolaro (Ass. PNLUG - Gruppo Odoo <http://odoo.pnlug.it>)
 
 {
-    "name": "Management System - Partner",
-    "summary": "Add Management System reference on Partner's Contacts.",
-    "version": '19.0.1.0.2',
+    "name": 'أنظمة الإدارة لدى الشركاء',
+    "summary": 'ربط بيانات أنظمة الإدارة بجهات الاتصال والشركاء.',
+    "version": '19.0.1.0.3',
     "development_status": "Beta",
     "author": 'Yahya alnajjar',
     "maintainer": 'Yahya alnajjar <y.alnajjar@outlook.sa>',

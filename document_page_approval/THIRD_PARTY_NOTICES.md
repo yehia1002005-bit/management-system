@@ -28,3 +28,7 @@ Fernando La Chica <fernando.lachica@guadaltech.es>
 Heliconia Solutions Pvt. Ltd.
 Bhavesh Heliconia
 
+
+
+Display icon replaced by original geometric artwork in 19.0.1.11.11. Previous artwork ownership remains with its original authors; no claim on the upstream logo.
+Previous icon.png SHA-256: eb104f25ab9a14e1742831df1e0428a52736f242afc4c69ea10150599b5f643a

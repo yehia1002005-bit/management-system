@@ -2,9 +2,9 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
 {
-    "name": "Risks",
-    "summary": "Manage risks probability and severity",
-    "version": '19.0.1.0.3',
+    "name": 'إدارة المخاطر',
+    "summary": 'تقييم المخاطر باستخدام احتمالية الحدوث وشدة الأثر.',
+    "version": '19.0.1.0.4',
     "author": 'Yahya alnajjar',
     "maintainer": 'Yahya alnajjar <y.alnajjar@outlook.sa>',
     "website": '',

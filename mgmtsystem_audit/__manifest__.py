@@ -1,8 +1,8 @@
 # Copyright (C) 2010 Savoir-faire Linux (<http://www.savoirfairelinux.com>).
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 {
-    "name": "Management System - Audit",
-    "version": '19.0.1.0.4',
+    "name": 'التدقيق',
+    "version": '19.0.1.0.5',
     "author": 'Yahya alnajjar',
     "maintainer": 'Yahya alnajjar <y.alnajjar@outlook.sa>',
     "website": '',
@@ -24,4 +24,5 @@
     ],
     "demo": ["demo/demo_audit.xml"],
     'description': 'تنظيم مهام التدقيق وقوائم التحقق وتوثيق نتائج الفحص.\n\nالتطوير والدعم الفني: Yahya alnajjar\ny.alnajjar@outlook.sa',
+    'summary': 'تنظيم مهام التدقيق وقوائم التحقق وتوثيق نتائج الفحص.',
 }

@@ -2,8 +2,8 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
 {
-    "name": "Key Performance Indicators",
-    "version": '19.0.1.0.3',
+    "name": 'مؤشرات الأداء الرئيسية',
+    "version": '19.0.1.0.4',
     "author": 'Yahya alnajjar',
     "website": '',
     "license": "AGPL-3",
@@ -33,4 +33,5 @@
     
     'maintainer': 'Yahya alnajjar <y.alnajjar@outlook.sa>',
     'description': 'تعريف مؤشرات الأداء وإدارة مصادرها ومتابعة نتائج القياس.\n\nالتطوير والدعم الفني: Yahya alnajjar\ny.alnajjar@outlook.sa',
+    'summary': 'تعريف مؤشرات الأداء وإدارة مصادرها ومتابعة نتائج القياس.',
 }

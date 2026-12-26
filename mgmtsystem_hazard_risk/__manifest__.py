@@ -1,8 +1,8 @@
 # Copyright (C) 2010 Savoir-faire Linux (<http://www.savoirfairelinux.com>).
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 {
-    "name": "Hazard Risk",
-    "version": '19.0.2.0.3',
+    "name": 'تقييم مخاطر الأخطار',
+    "version": '19.0.2.0.4',
     "author": 'Yahya alnajjar',
     "maintainer": 'Yahya alnajjar <y.alnajjar@outlook.sa>',
     "website": '',
@@ -22,4 +22,5 @@
     ],
     "installable": True,
     'description': 'ربط الأخطار بتقييم المخاطر ومتابعة الضوابط ذات الصلة.\n\nالتطوير والدعم الفني: Yahya alnajjar\ny.alnajjar@outlook.sa',
+    'summary': 'ربط الأخطار بتقييم المخاطر ومتابعة الضوابط ذات الصلة.',
 }

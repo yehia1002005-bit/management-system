@@ -1,6 +1,6 @@
 {
-  "version": "19.0.1.11.10",
-  "status": "branding/metadata staging candidate; runtime acceptance pending",
+  "version": "19.0.1.11.11",
+  "status": "localized visual identity staging candidate",
   "based_on_commit": "d95cdbc91d95330066df2074e7be69b086f2ce86",
   "module_count": 32,
   "configuration_visible_modules": [
@@ -44,17 +44,21 @@
   ],
   "modules": {
     "base_external_dbsource": {
-      "version": "19.0.1.0.2",
+      "name": "مصادر قواعد البيانات الخارجية",
+      "summary": "تهيئة اتصالات مصادر البيانات الخارجية واستخدامها في عمليات التكامل المصرح بها.",
+      "version": "19.0.1.0.3",
       "author": "Yahya alnajjar",
+      "maintainer": "Yahya alnajjar <y.alnajjar@outlook.sa>",
       "website": "",
       "license": "LGPL-3",
       "depends": [
         "base"
-      ],
-      "maintainer": "Yahya alnajjar <y.alnajjar@outlook.sa>"
+      ]
     },
     "dmc_trade_quality": {
-      "version": "19.0.1.11.10",
+      "name": "إدارة الجودة والأداء والتدقيق المؤسسي",
+      "summary": "إدارة التدقيق الداخلي والمراجعة الإدارية والمخاطر والامتثال والرقابة المالية والجودة ومؤشرات الأداء من خلال لوحات متابعة مترابطة مع أودو.",
+      "version": "19.0.1.11.11",
       "author": "Yahya alnajjar",
       "maintainer": "Yahya alnajjar <y.alnajjar@outlook.sa>",
       "website": "",
@@ -77,29 +81,35 @@
       ]
     },
     "document_knowledge": {
-      "version": "19.0.1.0.2",
+      "name": "إدارة المعرفة والوثائق",
+      "summary": "تنظيم المعرفة المؤسسية وتصنيف الوثائق وإدارة الوصول إليها.",
+      "version": "19.0.1.0.3",
       "author": "Yahya alnajjar",
-      "license": "AGPL-3",
+      "maintainer": "Yahya alnajjar <y.alnajjar@outlook.sa>",
       "website": "",
+      "license": "AGPL-3",
       "depends": [
         "base"
-      ],
-      "maintainer": "Yahya alnajjar <y.alnajjar@outlook.sa>"
+      ]
     },
     "document_page": {
-      "version": "19.0.1.0.4",
+      "name": "صفحات الوثائق",
+      "summary": "إنشاء صفحات الوثائق وتنظيمها في هيكل معرفي مع الاحتفاظ بتاريخ التعديلات.",
+      "version": "19.0.1.0.5",
       "author": "Yahya alnajjar",
+      "maintainer": "Yahya alnajjar <y.alnajjar@outlook.sa>",
       "website": "",
       "license": "AGPL-3",
       "depends": [
         "mail",
         "document_knowledge",
         "html_editor"
-      ],
-      "maintainer": "Yahya alnajjar <y.alnajjar@outlook.sa>"
+      ]
     },
     "document_page_approval": {
-      "version": "19.0.1.0.2",
+      "name": "اعتماد الوثائق",
+      "summary": "ضبط مراجعة الوثائق واعتمادها ومتابعة سجل الإصدارات.",
+      "version": "19.0.1.0.3",
       "author": "Yahya alnajjar",
       "maintainer": "Yahya alnajjar <y.alnajjar@outlook.sa>",
       "website": "",
@@ -110,7 +120,9 @@
       ]
     },
     "document_page_environment_manual": {
-      "version": "19.0.1.0.3",
+      "name": "دليل الإدارة البيئية",
+      "summary": "تنظيم قالب دليل الإدارة البيئية ومراجعته وفق المتطلبات المعتمدة لدى المؤسسة.",
+      "version": "19.0.1.0.4",
       "author": "Yahya alnajjar",
       "maintainer": "Yahya alnajjar <y.alnajjar@outlook.sa>",
       "website": "",
@@ -120,7 +132,9 @@
       ]
     },
     "document_page_environmental_aspect": {
-      "version": "19.0.1.0.3",
+      "name": "الجوانب البيئية",
+      "summary": "توثيق الجوانب والآثار البيئية وتصنيفها ضمن نظام الإدارة.",
+      "version": "19.0.1.0.4",
       "author": "Yahya alnajjar",
       "maintainer": "Yahya alnajjar <y.alnajjar@outlook.sa>",
       "website": "",
@@ -131,7 +145,9 @@
       ]
     },
     "document_page_health_safety_manual": {
-      "version": "19.0.1.0.3",
+      "name": "دليل الصحة والسلامة المهنية",
+      "summary": "تنظيم قوالب دليل الصحة والسلامة المهنية ومراجعتها قبل اعتمادها.",
+      "version": "19.0.1.0.4",
       "author": "Yahya alnajjar",
       "maintainer": "Yahya alnajjar <y.alnajjar@outlook.sa>",
       "website": "",
@@ -141,7 +157,9 @@
       ]
     },
     "document_page_procedure": {
-      "version": "19.0.1.0.3",
+      "name": "الإجراءات المؤسسية",
+      "summary": "تنظيم وتوثيق الإجراءات التشغيلية والإدارية وفق هيكل الوثائق المعتمد.",
+      "version": "19.0.1.0.4",
       "author": "Yahya alnajjar",
       "maintainer": "Yahya alnajjar <y.alnajjar@outlook.sa>",
       "website": "",
@@ -152,7 +170,9 @@
       ]
     },
     "document_page_quality_manual": {
-      "version": "19.0.1.0.3",
+      "name": "دليل الجودة",
+      "summary": "تنظيم دليل إدارة الجودة وقوالبه، مع مراجعة المحتوى قبل اعتماده.",
+      "version": "19.0.1.0.4",
       "author": "Yahya alnajjar",
       "maintainer": "Yahya alnajjar <y.alnajjar@outlook.sa>",
       "website": "",
@@ -162,7 +182,9 @@
       ]
     },
     "document_page_work_instruction": {
-      "version": "19.0.1.0.3",
+      "name": "تعليمات العمل",
+      "summary": "تنظيم تعليمات العمل وتوثيقها لتوحيد الممارسات التشغيلية.",
+      "version": "19.0.1.0.4",
       "author": "Yahya alnajjar",
       "maintainer": "Yahya alnajjar <y.alnajjar@outlook.sa>",
       "website": "",
@@ -173,18 +195,22 @@
       ]
     },
     "kpi": {
-      "version": "19.0.1.0.3",
+      "name": "مؤشرات الأداء الرئيسية",
+      "summary": "تعريف مؤشرات الأداء وإدارة مصادرها ومتابعة نتائج القياس.",
+      "version": "19.0.1.0.4",
       "author": "Yahya alnajjar",
+      "maintainer": "Yahya alnajjar <y.alnajjar@outlook.sa>",
       "website": "",
       "license": "AGPL-3",
       "depends": [
         "base_external_dbsource",
         "spreadsheet_dashboard"
-      ],
-      "maintainer": "Yahya alnajjar <y.alnajjar@outlook.sa>"
+      ]
     },
     "mgmtsystem": {
-      "version": "19.0.1.2.3",
+      "name": "أنظمة الإدارة",
+      "summary": "تهيئة أنظمة الإدارة المؤسسية وربط عملياتها ووثائقها ضمن بنية موحدة.",
+      "version": "19.0.1.2.4",
       "author": "Yahya alnajjar",
       "maintainer": "Yahya alnajjar <y.alnajjar@outlook.sa>",
       "website": "",
@@ -194,7 +220,9 @@
       ]
     },
     "mgmtsystem_action": {
-      "version": "19.0.1.0.4",
+      "name": "الإجراءات والتحسين",
+      "summary": "إدارة الإجراءات الفورية والتصحيحية والوقائية وفرص التحسين ومتابعتها.",
+      "version": "19.0.1.0.5",
       "author": "Yahya alnajjar",
       "maintainer": "Yahya alnajjar <y.alnajjar@outlook.sa>",
       "website": "",
@@ -205,7 +233,9 @@
       ]
     },
     "mgmtsystem_audit": {
-      "version": "19.0.1.0.4",
+      "name": "التدقيق",
+      "summary": "تنظيم مهام التدقيق وقوائم التحقق وتوثيق نتائج الفحص.",
+      "version": "19.0.1.0.5",
       "author": "Yahya alnajjar",
       "maintainer": "Yahya alnajjar <y.alnajjar@outlook.sa>",
       "website": "",
@@ -216,7 +246,9 @@
       ]
     },
     "mgmtsystem_environment": {
-      "version": "19.0.1.0.3",
+      "name": "الإدارة البيئية",
+      "summary": "تنظيم عمليات نظام الإدارة البيئية ووثائقه ومتابعة الجوانب ذات الصلة.",
+      "version": "19.0.1.0.4",
       "author": "Yahya alnajjar",
       "maintainer": "Yahya alnajjar <y.alnajjar@outlook.sa>",
       "website": "",
@@ -230,7 +262,9 @@
       ]
     },
     "mgmtsystem_hazard": {
-      "version": "19.0.2.0.3",
+      "name": "إدارة الأخطار",
+      "summary": "تعريف الأخطار وتصنيفها وتوثيقها ضمن نظام الإدارة.",
+      "version": "19.0.2.0.4",
       "author": "Yahya alnajjar",
       "maintainer": "Yahya alnajjar <y.alnajjar@outlook.sa>",
       "website": "",
@@ -242,7 +276,9 @@
       ]
     },
     "mgmtsystem_hazard_risk": {
-      "version": "19.0.2.0.3",
+      "name": "تقييم مخاطر الأخطار",
+      "summary": "ربط الأخطار بتقييم المخاطر ومتابعة الضوابط ذات الصلة.",
+      "version": "19.0.2.0.4",
       "author": "Yahya alnajjar",
       "maintainer": "Yahya alnajjar <y.alnajjar@outlook.sa>",
       "website": "",
@@ -254,7 +290,9 @@
       ]
     },
     "mgmtsystem_health_safety": {
-      "version": "19.0.1.0.3",
+      "name": "الصحة والسلامة المهنية",
+      "summary": "تنظيم نظام إدارة الصحة والسلامة المهنية ووثائقه وعملياته.",
+      "version": "19.0.1.0.4",
       "author": "Yahya alnajjar",
       "maintainer": "Yahya alnajjar <y.alnajjar@outlook.sa>",
       "website": "",
@@ -268,7 +306,9 @@
       ]
     },
     "mgmtsystem_info_security_manual": {
-      "version": "19.0.1.0.3",
+      "name": "دليل أمن المعلومات",
+      "summary": "توثيق وتنظيم دليل أمن المعلومات ومراجعته قبل اعتماده.",
+      "version": "19.0.1.0.4",
       "author": "Yahya alnajjar",
       "maintainer": "Yahya alnajjar <y.alnajjar@outlook.sa>",
       "website": "",
@@ -278,7 +318,9 @@
       ]
     },
     "mgmtsystem_information_security": {
-      "version": "19.0.1.0.3",
+      "name": "أمن المعلومات",
+      "summary": "تنظيم أنظمة إدارة أمن المعلومات ومتابعة متطلباتها ووثائقها.",
+      "version": "19.0.1.0.4",
       "author": "Yahya alnajjar",
       "maintainer": "Yahya alnajjar <y.alnajjar@outlook.sa>",
       "website": "",
@@ -293,7 +335,9 @@
       ]
     },
     "mgmtsystem_kpi": {
-      "version": "19.0.1.0.2",
+      "name": "مؤشرات أداء أنظمة الإدارة",
+      "summary": "ربط مؤشرات الأداء بأنظمة الإدارة ومتابعة عمليات القياس.",
+      "version": "19.0.1.0.3",
       "author": "Yahya alnajjar",
       "maintainer": "Yahya alnajjar <y.alnajjar@outlook.sa>",
       "website": "",
@@ -304,7 +348,9 @@
       ]
     },
     "mgmtsystem_manual": {
-      "version": "19.0.1.0.5",
+      "name": "أدلة أنظمة الإدارة",
+      "summary": "إدارة الأدلة المؤسسية وهيكل الوثائق والربط بأنظمة الإدارة.",
+      "version": "19.0.1.0.6",
       "author": "Yahya alnajjar",
       "maintainer": "Yahya alnajjar <y.alnajjar@outlook.sa>",
       "website": "",
@@ -315,7 +361,9 @@
       ]
     },
     "mgmtsystem_nonconformity": {
-      "version": "19.0.1.2.2",
+      "name": "عدم المطابقة",
+      "summary": "تسجيل حالات عدم المطابقة وتحليل أسبابها ومتابعة إجراءات المعالجة والتحقق.",
+      "version": "19.0.1.2.3",
       "author": "Yahya alnajjar",
       "maintainer": "Yahya alnajjar <y.alnajjar@outlook.sa>",
       "website": "",
@@ -326,7 +374,9 @@
       ]
     },
     "mgmtsystem_nonconformity_hr": {
-      "version": "19.0.1.0.4",
+      "name": "عدم المطابقة والموارد البشرية",
+      "summary": "ربط حالات عدم المطابقة بالموارد البشرية والمسؤوليات المعنية.",
+      "version": "19.0.1.0.5",
       "author": "Yahya alnajjar",
       "maintainer": "Yahya alnajjar <y.alnajjar@outlook.sa>",
       "website": "",
@@ -337,18 +387,22 @@
       ]
     },
     "mgmtsystem_nonconformity_repair": {
-      "version": "19.0.1.0.3",
-      "license": "AGPL-3",
+      "name": "عدم المطابقة والإصلاح",
+      "summary": "ربط حالات عدم المطابقة بعمليات الإصلاح ذات الصلة.",
+      "version": "19.0.1.0.4",
       "author": "Yahya alnajjar",
       "maintainer": "Yahya alnajjar <y.alnajjar@outlook.sa>",
       "website": "",
+      "license": "AGPL-3",
       "depends": [
         "mgmtsystem_nonconformity",
         "repair"
       ]
     },
     "mgmtsystem_partner": {
-      "version": "19.0.1.0.2",
+      "name": "أنظمة الإدارة لدى الشركاء",
+      "summary": "ربط بيانات أنظمة الإدارة بجهات الاتصال والشركاء.",
+      "version": "19.0.1.0.3",
       "author": "Yahya alnajjar",
       "maintainer": "Yahya alnajjar <y.alnajjar@outlook.sa>",
       "website": "",
@@ -359,7 +413,9 @@
       ]
     },
     "mgmtsystem_quality": {
-      "version": "19.0.1.0.3",
+      "name": "إدارة الجودة",
+      "summary": "تنظيم نظام إدارة الجودة ومتابعة الوثائق والعمليات ذات الصلة.",
+      "version": "19.0.1.0.4",
       "author": "Yahya alnajjar",
       "maintainer": "Yahya alnajjar <y.alnajjar@outlook.sa>",
       "website": "",
@@ -372,7 +428,9 @@
       ]
     },
     "mgmtsystem_review": {
-      "version": "19.0.1.2.4",
+      "name": "المراجعة الإدارية",
+      "summary": "تنظيم اجتماعات المراجعة الإدارية ومخرجاتها وقراراتها ومتابعتها.",
+      "version": "19.0.1.2.5",
       "author": "Yahya alnajjar",
       "maintainer": "Yahya alnajjar <y.alnajjar@outlook.sa>",
       "website": "",
@@ -382,7 +440,9 @@
       ]
     },
     "mgmtsystem_risk": {
-      "version": "19.0.1.0.3",
+      "name": "إدارة المخاطر",
+      "summary": "تقييم المخاطر باستخدام احتمالية الحدوث وشدة الأثر.",
+      "version": "19.0.1.0.4",
       "author": "Yahya alnajjar",
       "maintainer": "Yahya alnajjar <y.alnajjar@outlook.sa>",
       "website": "",
@@ -392,7 +452,9 @@
       ]
     },
     "mgmtsystem_security_event": {
-      "version": "19.0.2.0.2",
+      "name": "الأحداث الأمنية المحتملة",
+      "summary": "توثيق الأحداث الأمنية المحتملة وتحليل سيناريوهاتها ومخاطرها.",
+      "version": "19.0.2.0.3",
       "author": "Yahya alnajjar",
       "maintainer": "Yahya alnajjar <y.alnajjar@outlook.sa>",
       "website": "",
@@ -404,7 +466,9 @@
       ]
     },
     "mgmtsystem_survey": {
-      "version": "19.0.1.0.2",
+      "name": "استبيانات أنظمة الإدارة",
+      "summary": "ربط الاستبيانات بأنظمة الإدارة وتوظيفها في عمليات التقييم.",
+      "version": "19.0.1.0.3",
       "author": "Yahya alnajjar",
       "maintainer": "Yahya alnajjar <y.alnajjar@outlook.sa>",
       "website": "",
@@ -458,248 +522,196 @@
     "package_differences": "Arabic catalog, localized version metadata and description page; upstream approval business logic unchanged."
   },
   "previous_release_qa": {
-    "commit": "38125d844c9b6d16429f829a55e3ec18eba730a1",
-    "run_id": 51453127964,
-    "platform": "Odoo 19 Community + PostgreSQL 16",
-    "jobs": {
-      "clean": {
-        "id": 158999341543,
-        "summary": [
-          "2026-12-23T22:29:28.7808138Z 2026-12-23 22:29:28,780 1 INFO grcqa_db odoo.tests.result: 0 failed, 0 error(s) of 84 tests when loading database 'grcqa_db' ",
-          "2026-12-23T22:29:30.5589076Z Verified Odoo tests: 84, failures: 0, errors: 0"
-        ]
-      },
-      "upgrade": {
-        "id": 158999342014,
-        "summary": [
-          "2026-12-23T22:29:27.5167315Z 2026-12-23 22:29:27,516 1 INFO grcqa_db odoo.tests.result: 0 failed, 0 error(s) of 84 tests when loading database 'grcqa_db' ",
-          "2026-12-23T22:29:28.2954478Z Verified Odoo tests: 84, failures: 0, errors: 0"
-        ]
-      },
-      "full_settings": {
-        "id": 158999342052,
-        "summary": [
-          "2026-12-23T22:29:33.4284094Z 2026-12-23 22:29:33,427 1 INFO grcqa_db odoo.tests.result: 0 failed, 0 error(s) of 100 tests when loading database 'grcqa_db' ",
-          "2026-12-23T22:29:34.6981191Z Verified Odoo tests: 100, failures: 0, errors: 0",
-          "2026-12-23T22:29:36.4641710Z SETTINGS MODULES VERIFIED: 19 installed and enabled"
-        ]
-      }
-    },
-    "limitations": "Odoo.sh customer staging Build and company-data UAT not executed; document_page_approval localized manifest and Arabic catalog packaged after upstream code test."
+    "run_id": 51871715732,
+    "clean": 84,
+    "upgrade": 84,
+    "full_settings": 100,
+    "errors": 0,
+    "metadata_modules": 32,
+    "settings": 19,
+    "local_runtime": "successful actual unattended scheduler and three app details, Arabic settings"
   },
-  "previous_release_commit": "38125d844c9b6d16429f829a55e3ec18eba730a1",
-  "previous_release_branch": "dmc/grc-19.0.1.11.9-staging-qa",
+  "previous_release_commit": "6869d8a5b7ecaa9ae712c4bd047fa6074fd2ba4b",
+  "previous_release_branch": "deploy/grc-19.0.1.11.10-standalone",
   "base_standalone_commit": "d4d3a234e9439f37afaa1d47b6002dd5a0f1ce72",
   "module_metadata": {
     "base_external_dbsource": {
-      "old_version": "19.0.1.0.1",
-      "version": "19.0.1.0.2",
-      "original_author": "Daniel Reis, LasLabs, Odoo Community Association (OCA)",
+      "version": "19.0.1.0.3",
+      "previous_version": "19.0.1.0.2",
       "license": "LGPL-3"
     },
     "dmc_trade_quality": {
-      "old_version": "19.0.1.11.9",
-      "version": "19.0.1.11.10",
-      "original_author": "Yahya alnajjar",
+      "version": "19.0.1.11.11",
+      "previous_version": "19.0.1.11.10",
       "license": "AGPL-3"
     },
     "document_knowledge": {
-      "old_version": "19.0.1.0.1",
-      "version": "19.0.1.0.2",
-      "original_author": "OpenERP SA,MONK Software, Tecnativa, ForgeFlow, Odoo Community Association (OCA)",
+      "version": "19.0.1.0.3",
+      "previous_version": "19.0.1.0.2",
       "license": "AGPL-3"
     },
     "document_page": {
-      "old_version": "19.0.1.0.3",
-      "version": "19.0.1.0.4",
-      "original_author": "OpenERP SA, Odoo Community Association (OCA)",
+      "version": "19.0.1.0.5",
+      "previous_version": "19.0.1.0.4",
       "license": "AGPL-3"
     },
     "document_page_approval": {
-      "old_version": "19.0.1.0.1",
-      "version": "19.0.1.0.2",
-      "original_author": "Yahya alnajjar, Savoir-faire Linux, Odoo Community Association (OCA)",
+      "version": "19.0.1.0.3",
+      "previous_version": "19.0.1.0.2",
       "license": "AGPL-3"
     },
     "document_page_environment_manual": {
-      "old_version": "19.0.1.0.2",
-      "version": "19.0.1.0.3",
-      "original_author": "Yahya alnajjar, Savoir-faire Linux,Gray Matter Logic, Odoo Community Association (OCA)",
+      "version": "19.0.1.0.4",
+      "previous_version": "19.0.1.0.3",
       "license": "AGPL-3"
     },
     "document_page_environmental_aspect": {
-      "old_version": "19.0.1.0.2",
-      "version": "19.0.1.0.3",
-      "original_author": "Yahya alnajjar, Savoir-faire Linux, Gray Matter Logic, Odoo Community Association (OCA)",
+      "version": "19.0.1.0.4",
+      "previous_version": "19.0.1.0.3",
       "license": "AGPL-3"
     },
     "document_page_health_safety_manual": {
-      "old_version": "19.0.1.0.2",
-      "version": "19.0.1.0.3",
-      "original_author": "Yahya alnajjar, Savoir-faire Linux,Gray Matter Logic, Odoo Community Association (OCA)",
+      "version": "19.0.1.0.4",
+      "previous_version": "19.0.1.0.3",
       "license": "AGPL-3"
     },
     "document_page_procedure": {
-      "old_version": "19.0.1.0.2",
-      "version": "19.0.1.0.3",
-      "original_author": "Yahya alnajjar, Savoir-faire Linux, Gray Matter Logic, Odoo Community Association (OCA)",
+      "version": "19.0.1.0.4",
+      "previous_version": "19.0.1.0.3",
       "license": "AGPL-3"
     },
     "document_page_quality_manual": {
-      "old_version": "19.0.1.0.2",
-      "version": "19.0.1.0.3",
-      "original_author": "Yahya alnajjar, OpenERP SA, Gray Matter Logic, Odoo Community Association (OCA)",
+      "version": "19.0.1.0.4",
+      "previous_version": "19.0.1.0.3",
       "license": "AGPL-3"
     },
     "document_page_work_instruction": {
-      "old_version": "19.0.1.0.2",
-      "version": "19.0.1.0.3",
-      "original_author": "Yahya alnajjar, Savoir-faire Linux,Gray Matter Logic, Odoo Community Association (OCA)",
+      "version": "19.0.1.0.4",
+      "previous_version": "19.0.1.0.3",
       "license": "AGPL-3"
     },
     "kpi": {
-      "old_version": "19.0.1.0.2",
-      "version": "19.0.1.0.3",
-      "original_author": "Savoir-faire Linux, Gray Matter Logic, Odoo Community Association (OCA)",
+      "version": "19.0.1.0.4",
+      "previous_version": "19.0.1.0.3",
       "license": "AGPL-3"
     },
     "mgmtsystem": {
-      "old_version": "19.0.1.2.2",
-      "version": "19.0.1.2.3",
-      "original_author": "Yahya alnajjar, Savoir-faire Linux, Gray Matter Logic, Odoo Community Association (OCA)",
+      "version": "19.0.1.2.4",
+      "previous_version": "19.0.1.2.3",
       "license": "AGPL-3"
     },
     "mgmtsystem_action": {
-      "old_version": "19.0.1.0.3",
-      "version": "19.0.1.0.4",
-      "original_author": "Yahya alnajjar, Savoir-faire Linux, Camptocamp, Gray Matter Logic, Odoo Community Association (OCA)",
+      "version": "19.0.1.0.5",
+      "previous_version": "19.0.1.0.4",
       "license": "AGPL-3"
     },
     "mgmtsystem_audit": {
-      "old_version": "19.0.1.0.3",
-      "version": "19.0.1.0.4",
-      "original_author": "Yahya alnajjar, Savoir-faire Linux, Gray Matter Logic, Odoo Community Association (OCA)",
+      "version": "19.0.1.0.5",
+      "previous_version": "19.0.1.0.4",
       "license": "AGPL-3"
     },
     "mgmtsystem_environment": {
-      "old_version": "19.0.1.0.2",
-      "version": "19.0.1.0.3",
-      "original_author": "Yahya alnajjar, Savoir-faire Linux, Gray Matter Logic, Odoo Community Association (OCA)",
+      "version": "19.0.1.0.4",
+      "previous_version": "19.0.1.0.3",
       "license": "AGPL-3"
     },
     "mgmtsystem_hazard": {
-      "old_version": "19.0.2.0.2",
-      "version": "19.0.2.0.3",
-      "original_author": "Yahya alnajjar, Savoir-faire Linux, Gray Matter Logic, Odoo Community Association (OCA)",
+      "version": "19.0.2.0.4",
+      "previous_version": "19.0.2.0.3",
       "license": "AGPL-3"
     },
     "mgmtsystem_hazard_risk": {
-      "old_version": "19.0.2.0.2",
-      "version": "19.0.2.0.3",
-      "original_author": "Yahya alnajjar, Savoir-faire Linux, Gray Matter Logic, Odoo Community Association (OCA)",
+      "version": "19.0.2.0.4",
+      "previous_version": "19.0.2.0.3",
       "license": "AGPL-3"
     },
     "mgmtsystem_health_safety": {
-      "old_version": "19.0.1.0.2",
-      "version": "19.0.1.0.3",
-      "original_author": "Yahya alnajjar, Savoir-faire Linux,Gray Matter Logic, Odoo Community Association (OCA)",
+      "version": "19.0.1.0.4",
+      "previous_version": "19.0.1.0.3",
       "license": "AGPL-3"
     },
     "mgmtsystem_info_security_manual": {
-      "old_version": "19.0.1.0.2",
-      "version": "19.0.1.0.3",
-      "original_author": "Yahya alnajjar, Savoir-faire Linux, Gray Matter Logic, Odoo Community Association (OCA)",
+      "version": "19.0.1.0.4",
+      "previous_version": "19.0.1.0.3",
       "license": "AGPL-3"
     },
     "mgmtsystem_information_security": {
-      "old_version": "19.0.1.0.2",
-      "version": "19.0.1.0.3",
-      "original_author": "Yahya alnajjar, Savoir-faire Linux, Gray Matter Logic, Odoo Community Association (OCA)",
+      "version": "19.0.1.0.4",
+      "previous_version": "19.0.1.0.3",
       "license": "AGPL-3"
     },
     "mgmtsystem_kpi": {
-      "old_version": "19.0.1.0.1",
-      "version": "19.0.1.0.2",
-      "original_author": "Yahya alnajjar, Savoir-faire Linux, Gray Matter Logic, Odoo Community Association (OCA)",
+      "version": "19.0.1.0.3",
+      "previous_version": "19.0.1.0.2",
       "license": "AGPL-3"
     },
     "mgmtsystem_manual": {
-      "old_version": "19.0.1.0.4",
-      "version": "19.0.1.0.5",
-      "original_author": "Yahya alnajjar, Savoir-faire Linux,Odoo Community Association (OCA)",
+      "version": "19.0.1.0.6",
+      "previous_version": "19.0.1.0.5",
       "license": "AGPL-3"
     },
     "mgmtsystem_nonconformity": {
-      "old_version": "19.0.1.2.1",
-      "version": "19.0.1.2.2",
-      "original_author": "Yahya alnajjar, Savoir-faire Linux, Gray Matter Logic, Odoo Community Association (OCA)",
+      "version": "19.0.1.2.3",
+      "previous_version": "19.0.1.2.2",
       "license": "AGPL-3"
     },
     "mgmtsystem_nonconformity_hr": {
-      "old_version": "19.0.1.0.3",
-      "version": "19.0.1.0.4",
-      "original_author": "Yahya alnajjar, Associazione PNLUG - Gruppo Odoo, Gray Matter Logic, Odoo Community Association (OCA)",
+      "version": "19.0.1.0.5",
+      "previous_version": "19.0.1.0.4",
       "license": "AGPL-3"
     },
     "mgmtsystem_nonconformity_repair": {
-      "old_version": "19.0.1.0.2",
-      "version": "19.0.1.0.3",
-      "original_author": "Yahya alnajjar, Escodoo,Odoo Community Association (OCA)",
+      "version": "19.0.1.0.4",
+      "previous_version": "19.0.1.0.3",
       "license": "AGPL-3"
     },
     "mgmtsystem_partner": {
-      "old_version": "19.0.1.0.1",
-      "version": "19.0.1.0.2",
-      "original_author": "Yahya alnajjar, Associazione PNLUG - Gruppo Odoo, Odoo Community Association (OCA)",
+      "version": "19.0.1.0.3",
+      "previous_version": "19.0.1.0.2",
       "license": "AGPL-3"
     },
     "mgmtsystem_quality": {
-      "old_version": "19.0.1.0.2",
-      "version": "19.0.1.0.3",
-      "original_author": "Yahya alnajjar, Savoir-faire Linux, Gray Matter Logic, Odoo Community Association (OCA)",
+      "version": "19.0.1.0.4",
+      "previous_version": "19.0.1.0.3",
       "license": "AGPL-3"
     },
     "mgmtsystem_review": {
-      "old_version": "19.0.1.2.3",
-      "version": "19.0.1.2.4",
-      "original_author": "Yahya alnajjar, Savoir-faire Linux, Odoo Community Association (OCA)",
+      "version": "19.0.1.2.5",
+      "previous_version": "19.0.1.2.4",
       "license": "AGPL-3"
     },
     "mgmtsystem_risk": {
-      "old_version": "19.0.1.0.2",
-      "version": "19.0.1.0.3",
-      "original_author": "Yahya alnajjar, Gray Matter Logic, Odoo Community Association (OCA)",
+      "version": "19.0.1.0.4",
+      "previous_version": "19.0.1.0.3",
       "license": "AGPL-3"
     },
     "mgmtsystem_security_event": {
-      "old_version": "19.0.2.0.1",
-      "version": "19.0.2.0.2",
-      "original_author": "Yahya alnajjar, Savoir-faire Linux, Gray Matter Logic, Odoo Community Association (OCA)",
+      "version": "19.0.2.0.3",
+      "previous_version": "19.0.2.0.2",
       "license": "AGPL-3"
     },
     "mgmtsystem_survey": {
-      "old_version": "19.0.1.0.1",
-      "version": "19.0.1.0.2",
-      "original_author": "Yahya alnajjar, Savoir-faire Linux, Gray Matter Logic, Odoo Community Association (OCA)",
+      "version": "19.0.1.0.3",
+      "previous_version": "19.0.1.0.2",
       "license": "AGPL-3"
     }
   },
   "qa": {
-    "static_validation": {
-      "status": "passed",
-      "manifests": 32,
-      "arabic_description_pages": 32,
-      "developer_name_email": 32,
-      "external_links_in_description_pages": 0,
-      "source_and_license_integrity": "passed",
-      "business_logic": "unchanged except removal of upstream support URL from missing-addon error"
-    },
-    "runtime": "not yet executed for this revision"
+    "static_validation": "passed: Arabic names and summaries in 32 manifests, six new icons, unchanged technical identifiers, license, dependency and operational files except release version",
+    "runtime": "pending"
   },
-  "previous_release_zip_sha256": "39e28d5286b4707edee81f713aaa6edb15255fcbf2ab2e0691c022d45f35ba78",
+  "previous_release_zip_sha256": "9a5d8ceda1006ffb3cfb789f025cd959aaccb4957e7ce40f92efa890d3d6fa5b",
   "payload_integrity": {
-    "file_count_excluding_provenance": 1790,
+    "file_count_excluding_provenance": 1797,
     "algorithm": "SHA-256 of UTF-8 lines <hex sha256>  <relative path>\\n, path-sorted, excluding PROVENANCE.json",
-    "digest": "0f249795a0f0760210b70acf5eb96545b5b211710242172e782c4a4aea7866bd"
-  }
+    "digest": "d917a4dac9fbec19a7bd79b9c7146e34985f482154fe2f5e7f7bbd79455c3a5a"
+  },
+  "display_icon_replacements": [
+    "base_external_dbsource",
+    "dmc_trade_quality",
+    "document_page",
+    "document_page_approval",
+    "kpi",
+    "mgmtsystem_nonconformity_repair"
+  ]
 }

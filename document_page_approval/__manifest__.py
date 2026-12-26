@@ -2,8 +2,8 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
 {
-    "name": "Document Page Approval",
-    "version": '19.0.1.0.2',
+    "name": 'اعتماد الوثائق',
+    "version": '19.0.1.0.3',
     "author": 'Yahya alnajjar',
     "maintainer": 'Yahya alnajjar <y.alnajjar@outlook.sa>',
     "website": '',
@@ -24,4 +24,5 @@
     "uninstall_hook": "uninstall_hook",
     "installable": True,
     'description': 'ضبط مراجعة الوثائق واعتمادها ومتابعة سجل الإصدارات.\n\nالتطوير والدعم الفني: Yahya alnajjar\ny.alnajjar@outlook.sa',
+    'summary': 'ضبط مراجعة الوثائق واعتمادها ومتابعة سجل الإصدارات.',
 }

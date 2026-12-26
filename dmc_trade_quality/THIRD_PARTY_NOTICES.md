@@ -9,3 +9,6 @@ Original maintainers:
 
 The original source copyright headers and licensing terms are unchanged. The localized application descriptions and developer/support metadata have been modified on 2026-12-26. This notice does not transfer copyright or claim sole authorship.
 
+
+
+Display icon replaced by original geometric artwork in 19.0.1.11.11. Previous artwork ownership remains with its original authors; no claim on the upstream logo.

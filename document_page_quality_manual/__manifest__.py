@@ -2,8 +2,8 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
 {
-    "name": "Quality Manual",
-    "version": '19.0.1.0.3',
+    "name": 'دليل الجودة',
+    "version": '19.0.1.0.4',
     "category": "Management Systems",
     "author": 'Yahya alnajjar',
     "maintainer": 'Yahya alnajjar <y.alnajjar@outlook.sa>',
@@ -15,4 +15,5 @@
     "auto_install": False,
     "images": ["static/description/quality_manual_form.png"],
     'description': 'تنظيم دليل إدارة الجودة وقوالبه، مع مراجعة المحتوى قبل اعتماده.\n\nالتطوير والدعم الفني: Yahya alnajjar\ny.alnajjar@outlook.sa',
+    'summary': 'تنظيم دليل إدارة الجودة وقوالبه، مع مراجعة المحتوى قبل اعتماده.',
 }

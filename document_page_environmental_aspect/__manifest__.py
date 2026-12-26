@@ -19,8 +19,8 @@
 #
 ##############################################################################
 {
-    "name": "Environmental Aspects",
-    "version": '19.0.1.0.3',
+    "name": 'الجوانب البيئية',
+    "version": '19.0.1.0.4',
     "author": 'Yahya alnajjar',
     "maintainer": 'Yahya alnajjar <y.alnajjar@outlook.sa>',
     "website": '',
@@ -30,4 +30,5 @@
     "data": ["data/document_page.xml", "views/document_page.xml"],
     "installable": True,
     'description': 'توثيق الجوانب والآثار البيئية وتصنيفها ضمن نظام الإدارة.\n\nالتطوير والدعم الفني: Yahya alnajjar\ny.alnajjar@outlook.sa',
+    'summary': 'توثيق الجوانب والآثار البيئية وتصنيفها ضمن نظام الإدارة.',
 }

@@ -23,7 +23,7 @@
           <setting string="التطوير والتعريب">
             <div class="text-muted" dir="ltr">Yahya alnajjar</div>
             <div dir="ltr">y.alnajjar@outlook.sa</div>
-            <div class="text-muted" dir="ltr">19.0.1.11.10</div>
+            <div class="text-muted" dir="ltr">19.0.1.11.11</div>
           </setting>
         </block>
       </xpath>

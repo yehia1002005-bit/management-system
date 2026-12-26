@@ -2,9 +2,9 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
 {
-    "name": "Information Security Management System",
-    "summary": "Manage your ISMS",
-    "version": '19.0.1.0.3',
+    "name": 'أمن المعلومات',
+    "summary": 'تنظيم أنظمة إدارة أمن المعلومات ومتابعة متطلباتها ووثائقها.',
+    "version": '19.0.1.0.4',
     "author": 'Yahya alnajjar',
     "maintainer": 'Yahya alnajjar <y.alnajjar@outlook.sa>',
     "website": '',

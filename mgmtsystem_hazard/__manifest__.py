@@ -2,8 +2,8 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
 {
-    "name": "Hazard",
-    "version": '19.0.2.0.3',
+    "name": 'إدارة الأخطار',
+    "version": '19.0.2.0.4',
     "author": 'Yahya alnajjar',
     "maintainer": 'Yahya alnajjar <y.alnajjar@outlook.sa>',
     "website": '',
@@ -28,4 +28,5 @@
     ],
     "installable": True,
     'description': 'تعريف الأخطار وتصنيفها وتوثيقها ضمن نظام الإدارة.\n\nالتطوير والدعم الفني: Yahya alnajjar\ny.alnajjar@outlook.sa',
+    'summary': 'تعريف الأخطار وتصنيفها وتوثيقها ضمن نظام الإدارة.',
 }

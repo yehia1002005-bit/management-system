@@ -1,8 +1,8 @@
 # Copyright (C) 2010 Savoir-faire Linux (<http://www.savoirfairelinux.com>).
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 {
-    "name": "Management System - Nonconformity",
-    "version": '19.0.1.2.2',
+    "name": 'عدم المطابقة',
+    "version": '19.0.1.2.3',
     "author": 'Yahya alnajjar',
     "maintainer": 'Yahya alnajjar <y.alnajjar@outlook.sa>',
     "website": '',
@@ -42,4 +42,5 @@
     },
     "installable": True,
     'description': 'تسجيل حالات عدم المطابقة وتحليل أسبابها ومتابعة إجراءات المعالجة والتحقق.\n\nالتطوير والدعم الفني: Yahya alnajjar\ny.alnajjar@outlook.sa',
+    'summary': 'تسجيل حالات عدم المطابقة وتحليل أسبابها ومتابعة إجراءات المعالجة والتحقق.',
 }

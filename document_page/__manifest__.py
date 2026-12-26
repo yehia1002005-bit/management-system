@@ -3,8 +3,8 @@
 
 
 {
-    "name": "Document Page",
-    "version": '19.0.1.0.4',
+    "name": 'صفحات الوثائق',
+    "version": '19.0.1.0.5',
     "category": "Knowledge Management",
     "author": 'Yahya alnajjar',
     "images": [
@@ -41,4 +41,5 @@
     },
     'maintainer': 'Yahya alnajjar <y.alnajjar@outlook.sa>',
     'description': 'إنشاء صفحات الوثائق وتنظيمها في هيكل معرفي مع الاحتفاظ بتاريخ التعديلات.\n\nالتطوير والدعم الفني: Yahya alnajjar\ny.alnajjar@outlook.sa',
+    'summary': 'إنشاء صفحات الوثائق وتنظيمها في هيكل معرفي مع الاحتفاظ بتاريخ التعديلات.',
 }

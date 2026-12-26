@@ -28,3 +28,8 @@ Fernando La Chica <fernando.lachica@guadaltech.es>
 Gray Matter Logic:
 Maxime Chambreuil <maxime.chambreuil@graymatterlogic.com>
 
+
+
+Display icon replaced by original geometric artwork in 19.0.1.11.11. Previous artwork ownership remains with its original authors; no claim on the upstream logo.
+Previous icon.png SHA-256: eb104f25ab9a14e1742831df1e0428a52736f242afc4c69ea10150599b5f643a
+Previous icon.svg SHA-256: 5653bcb13fbc6e1ef63daa238cb6644a2f993e064ca7fe9b10750104362c79fc

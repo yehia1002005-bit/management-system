@@ -2,9 +2,9 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
 {
-    "name": "Management Systems",
-    "version": '19.0.1.2.3',
-    "summary": "Support for management systems, such as ISO compliance.",
+    "name": 'أنظمة الإدارة',
+    "version": '19.0.1.2.4',
+    "summary": 'تهيئة أنظمة الإدارة المؤسسية وربط عملياتها ووثائقها ضمن بنية موحدة.',
     "author": 'Yahya alnajjar',
     "maintainer": 'Yahya alnajjar <y.alnajjar@outlook.sa>',
     "website": '',

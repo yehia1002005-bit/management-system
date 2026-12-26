@@ -2,8 +2,8 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
 {
-    "name": "Management System - Manual",
-    "version": '19.0.1.0.5',
+    "name": 'أدلة أنظمة الإدارة',
+    "version": '19.0.1.0.6',
     "author": 'Yahya alnajjar',
     "maintainer": 'Yahya alnajjar <y.alnajjar@outlook.sa>',
     "website": '',
@@ -17,4 +17,5 @@
     ],
     "installable": True,
     'description': 'إدارة الأدلة المؤسسية وهيكل الوثائق والربط بأنظمة الإدارة.\n\nالتطوير والدعم الفني: Yahya alnajjar\ny.alnajjar@outlook.sa',
+    'summary': 'إدارة الأدلة المؤسسية وهيكل الوثائق والربط بأنظمة الإدارة.',
 }
