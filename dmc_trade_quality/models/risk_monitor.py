@@ -135,17 +135,73 @@ class RiskMonitor(models.TransientModel):
             if flags:
                 lines.append(self._line(r.order_id.name+' / '+r.product_id.display_name,'؛ '.join(flags),source_model='sale.order.line',source_id=r.id,product_id=r.product_id.id,partner_id=r.order_id.partner_id.commercial_partner_id.id,discount=r.discount,qty=r.product_uom_qty,amount=r.currency_id._convert(r.price_subtotal,self.currency_id,self.company_id,r.order_id.date_order.date()),uom_id=r.product_uom_id.id,severity='high' if r.price_subtotal<=0 else 'medium',count=1))
         return len(rows),lines,dict(note='أوامر البيع المؤكدة وفق تاريخ UTC، الخصم وقيمة السطر بعد الخصم وقبل الضريبة بعملة الشركة. حد الخصم معيار فحص قابل للتعديل وليس سياسة معتمدة. لا يُحسب ربح تاريخي من تكلفة المنتج الحالية؛ يلزم ربط تكلفة المبيعات المرحلة.')
+    def _people_specs(self):
+        # Snapshot indicators only; no personal risk scores, no private fields or decisions.
+        # Every drill-through is rebuilt server-side with the same company and record domains.
+        return [
+            ('open_attendance', 'hr.attendance',
+             [('employee_id.company_id','=',self.company_id.id),('check_out','=',False)],
+             [('check_in','<',fields.Datetime.now()-timedelta(hours=24))],
+             'حضور مفتوح أكثر من 24 ساعة؛ تحقق من سجل الوقت ولا تفترض الغياب',
+             'employee_id.current_version_id.department_id'),
+            ('employee_department', 'hr.employee',
+             [('company_id','=',self.company_id.id),('active','=',True)],
+             [('current_version_id.department_id','=',False)],
+             'موظف نشط بلا إدارة مسجلة؛ راجع الهيكل والتكليف',
+             'current_version_id.department_id'),
+            ('employee_job', 'hr.employee',
+             [('company_id','=',self.company_id.id),('active','=',True)],
+             [('current_version_id.job_id','=',False)],
+             'موظف نشط بلا وظيفة مصنفة؛ تحقق من الوصف الوظيفي أو المبرر',
+             'current_version_id.department_id'),
+            ('departure_access', 'hr.employee',
+             [('company_id','=',self.company_id.id),('active','=',False),('current_version_id.departure_date','!=',False)],
+             [('user_id','!=',False),('user_id.active','=',True)],
+             'سجل مغادرة مؤرشف مرتبط بحساب نشط؛ تحقق من التفويض والأدوار الأخرى قبل أي إجراء',
+             'current_version_id.department_id'),
+        ]
+
+    def _people_domain(self, spec, department=False, signal=False):
+        _, _, base, exception, _, dept_field = spec
+        domain=list(base)
+        if self.department_id:
+            domain.append((dept_field,'=',self.department_id.id))
+        if signal:
+            domain+=exception
+            # No department is itself a legitimate aggregation key.
+            domain.append((dept_field,'=',department or False))
+        return domain
+
+    def _people_model(self, spec):
+        return self._model(spec[1]).with_context(active_test=False,version_id=False)
+
     def _people(self):
-        dom=[('employee_id.company_id','=',self.company_id.id),('check_out','=',False),('check_in','<',fields.Datetime.now()-timedelta(hours=24))]
-        if self.department_id:dom += [('employee_id.department_id','=',self.department_id.id)]
-        rows=bounded(self._model('hr.attendance'),dom)
-        group=defaultdict(int)
-        for a in rows:group[a.employee_id.department_id.id or 0]+=1
-        lines=[]
-        for dept,n in group.items():
-            d=self._model('hr.department').browse(dept)
-            lines.append(self._line(d.display_name if d else 'إدارة غير محددة','حضور مفتوح أكثر من 24 ساعة؛ تحقق من السجل قبل أي إجراء',department_id=dept or False,source_model='hr.attendance',source_id=dept,count=n,severity='medium'))
-        return len(rows),lines,dict(note='استثناءات سجلات الحضور المفتوحة حسب الإدارة. لا يوضع تصنيف ثقة أو اتهام للموظف، ولا يتم اتخاذ قرار توظيف أو عقوبة آليًا.')
+        lines=[]; population=0; stats=[]
+        for spec in self._people_specs():
+            rule,model,_,_,label,dept_field=spec
+            # Counts are rule checks (not unique employees); bounded population each time.
+            source=self._people_model(spec)
+            rows=bounded(source,self._people_domain(spec))
+            # Search in the original population under the same user and company.
+            signals=bounded(source,self._people_domain(spec)+spec[3]) if rows else source.browse()
+            grouped=defaultdict(int)
+            for row in signals:
+                employee=row.employee_id if model=='hr.attendance' else row
+                department=employee.current_version_id.department_id
+                grouped[department.id or 0]+=1
+            for dept,count in grouped.items():
+                d=self._model('hr.department').browse(dept)
+                lines.append(self._line(d.display_name if d else 'إدارة غير محددة',label,
+                    department_id=dept or False,source_model=model,source_id=dept,
+                    people_rule=rule,count=count,severity='medium'))
+            population+=len(rows)
+            stats.append('%s: %s فحص / %s إشارة'%(label.split('؛')[0],len(rows),len(signals)))
+        note=('لقطة حالية من سجلات أودو؛ مجتمع الفحص مجموع مرات فحص السجل عبر القواعد وليس عدد الموظفين الفريد. '
+              'إشارات المراجعة مجموعات حسب القاعدة والإدارة؛ راجع المصدر للتحقق، ولا تتخذ قراراً وظيفياً أو عقوبة آلية. '
+              'الحساب النشط بعد المغادرة قد يكون مصرحاً لوظيفة أو شركة أخرى. '
+              'صفر مجتمع لأي قاعدة يعني عدم وجود مصدر مطابق، وليس نجاح الرقابة. '
+              + ' | '.join(stats))
+        return population,lines,dict(note=note)
     def _enterprise(self):
         rows=bounded(self._model('dmc.audit.risk'),self._company()+[('state','=','approved')])
         lines=[]
@@ -209,6 +265,7 @@ class RiskMonitorLine(models.TransientModel):
     score=fields.Integer(readonly=True,string='الخطر المتبقي')
     count=fields.Integer(readonly=True,string='عدد السجلات')
     source_model=fields.Char(readonly=True)
+    people_rule=fields.Selection([('open_attendance','حضور مفتوح'),('employee_department','تصنيف الإدارة'),('employee_job','تصنيف الوظيفة'),('departure_access','النفاذ بعد المغادرة')],readonly=True)
     source_id=fields.Integer(readonly=True)
     @api.model_create_multi
     def create(self,vals_list):raise AccessError('الإشارات تنتج من التنفيذ فقط.')
@@ -220,7 +277,16 @@ class RiskMonitorLine(models.TransientModel):
         return {'type':'ir.actions.act_window','name':'الفواتير والإشعارات الأصلية','res_model':'account.move','view_mode':'list,form','domain':d,'target':'current'}
     def action_source(self):
         self.ensure_one();self.check_access('read'); w=self.monitor_id;w._guard()
-        if self.source_model not in {'account.move.line','stock.quant','sale.order.line','hr.attendance','dmc.audit.risk'}:raise AccessError('المصدر غير صالح.')
+        if w.kind=='people':
+            spec=next((x for x in w._people_specs() if x[0]==(self.people_rule or 'open_attendance')),None)
+            if not spec or spec[1]!=self.source_model:
+                raise AccessError('المصدر لا يطابق قاعدة الموارد البشرية.')
+            src=w._people_model(spec);src.check_access('read')
+            domain=w._people_domain(spec,department=self.source_id,signal=True)
+            return {'type':'ir.actions.act_window','name':'مصدر الإشارة الرقابية الحالية',
+                    'res_model':self.source_model,'view_mode':'list,form','domain':domain,
+                    'context':{'active_test':False,'version_id':False},'target':'current'}
+        if self.source_model not in {'account.move.line','stock.quant','sale.order.line','dmc.audit.risk'}:raise AccessError('المصدر غير صالح.')
         expected={'credit':'account.move.line','inventory':'stock.quant','price':'sale.order.line','people':'hr.attendance','enterprise':'dmc.audit.risk'}
         if expected[w.kind]!=self.source_model:raise AccessError('المصدر لا يطابق صلاحية المجال.')
         src=w._model(self.source_model);src.check_access('read')
@@ -229,8 +295,6 @@ class RiskMonitorLine(models.TransientModel):
             d += [('parent_state','=','posted'),('account_id.account_type','=','asset_receivable'),('amount_residual','!=',0),('partner_id.commercial_partner_id','=',self.source_id or False)]
         elif w.kind=='inventory':
             d += [('location_id.usage','=','internal'),('product_id','=',self.source_id),('owner_id','=',False)]
-        elif w.kind=='people':
-            d=[('employee_id.company_id','=',w.company_id.id),('employee_id.department_id','=',self.source_id or False),('check_out','=',False),('check_in','<',fields.Datetime.now()-timedelta(hours=24))]
         else:d += [('id','=',self.source_id)]
         return {'type':'ir.actions.act_window','name':'مصدر الإشارة الرقابية','res_model':self.source_model,'view_mode':'list,form','domain':d,'target':'current'}
 

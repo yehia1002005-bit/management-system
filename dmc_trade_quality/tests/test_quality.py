@@ -196,8 +196,8 @@ class TestTradeQuality(TransactionCase):
 
     def test_07_kpi_catalog_and_no_fictitious_results(self):
         catalog=self.env["dmc.trade.kpi.definition"].search([])
-        self.assertEqual(len(catalog),88)
-        self.assertEqual(len(catalog.filtered(lambda x:x.basis=="verified")),14)
+        self.assertEqual(len(catalog),154)
+        self.assertEqual(len(catalog.filtered(lambda x:x.basis=="verified")),25)
         quality_codes={f"QMS{i:02d}" for i in range(1,7)}
         control_codes={f"CTL{i:02d}" for i in range(1,7)}
         new_codes=quality_codes | control_codes
@@ -205,7 +205,7 @@ class TestTradeQuality(TransactionCase):
         self.assertTrue(all(d.basis in ("period","snapshot") for d in catalog.filtered(lambda d:d.code in new_codes)))
         review=self.env["dmc.trade.kpi.review"].with_user(self.inspector).create({})
         review.action_calculate()
-        self.assertEqual(len(review.line_ids),88)
+        self.assertEqual(len(review.line_ids),154)
         self.assertEqual(set(review.line_ids.mapped("code")),set(catalog.mapped("code")))
         fin=review.line_ids.filtered(lambda l:l.area=="finance" or l.code in control_codes)
         self.assertTrue(fin and all(l.status=="restricted" for l in fin))
@@ -300,7 +300,7 @@ class TestTradeQuality(TransactionCase):
 
     def test_12_all_operational_indicators_and_units(self):
         from ..models.performance import GROUPS
-        groups="base.group_user,mgmtsystem.group_mgmtsystem_user,"+",".join(sorted(set(GROUPS.values())))
+        groups="base.group_user,mgmtsystem.group_mgmtsystem_user,hr_attendance.group_hr_attendance_manager,hr_holidays.group_hr_holidays_manager,"+",".join(sorted(set(GROUPS.values())))
         maker=new_test_user(self.env,login="dmc_all_sources_maker",groups=groups,company_id=self.env.company.id)
         reviewer=new_test_user(self.env,login="dmc_all_sources_reviewer",groups=groups+",mgmtsystem.group_mgmtsystem_user_manager",company_id=self.env.company.id)
         records=self.env['dmc.trade.kpi.evidence'].with_user(maker)
@@ -505,7 +505,7 @@ class TestTradeQuality(TransactionCase):
         cal=self.env['resource.calendar'].with_company(c).create({'name':'QA fixed workday','company_id':c.id,'tz':'UTC','attendance_ids':[fields.Command.create({'name':'QA morning','dayofweek':str(day.weekday()),'hour_from':8,'hour_to':12,'day_period':'morning'}),fields.Command.create({'name':'QA afternoon','dayofweek':str(day.weekday()),'hour_from':13,'hour_to':17,'day_period':'afternoon'})]})
         emp=self.env['hr.employee'].with_company(c).create({'name':'QA attendance employee','company_id':c.id,'contract_date_start':day-timedelta(days=30),'resource_calendar_id':cal.id})
         self.env['hr.attendance'].with_company(c).create({'employee_id':emp.id,'check_in':datetime.combine(day,time(8)),'check_out':datetime.combine(day,time(12))})
-        groups='base.group_user,hr.group_hr_manager,hr_attendance.group_hr_attendance_manager,mgmtsystem.group_mgmtsystem_user'
+        groups='base.group_user,hr.group_hr_manager,hr_attendance.group_hr_attendance_manager,hr_holidays.group_hr_holidays_manager,mgmtsystem.group_mgmtsystem_user'
         maker=new_test_user(self.env,login='dmc_absence_maker',groups=groups,company_id=c.id,company_ids=[fields.Command.set(c.ids)])
         reviewer=new_test_user(self.env,login='dmc_absence_reviewer',groups=groups+',mgmtsystem.group_mgmtsystem_user_manager',company_id=c.id,company_ids=[fields.Command.set(c.ids)])
         source=self.env['dmc.trade.kpi.evidence'].with_user(maker).with_company(c).create(self._evidence_values(code='HR04',company_id=c.id,date_from=day,date_to=day,operational_native=True))

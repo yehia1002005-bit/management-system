@@ -3,6 +3,7 @@
 from odoo import api,fields,models
 from odoo.exceptions import AccessError,ValidationError
 from .performance import AREAS,GROUPS,MetricEngine,WORKSPACES,kpi_group,kpi_has_source_access,workspace_allowed
+from .hr_kpi import HR_NATIVE_CODES,hr_metric_spec,hr_source_action
 
 import json
 
@@ -43,7 +44,7 @@ class ExecutiveDashboard(models.TransientModel):
     def _compute_dashboard_chart_data(self):
         for review in self:
             payload = dashboard_chart_payload(review.line_ids)
-            payload['operations'] = review._workspace_visuals() if review.department_scope else []
+            payload['operations'] = review._workspace_visuals() if review.department_scope or review.area_filter else []
             payload['cards'] = review._workspace_cards() if review.department_scope else []
             review.dashboard_chart_data = json.dumps(payload, separators=(',', ':'))
     def _workspace_visuals(self):
@@ -51,7 +52,12 @@ class ExecutiveDashboard(models.TransientModel):
         self.ensure_one()
         self._check_workspace()
         scope = self.department_scope
-        if scope not in WORKSPACES or not self.calculated_at:
+        if not self.calculated_at:
+            return []
+        if not scope and self.area_filter:
+            from .department_charts import department_visuals
+            return department_visuals(self)
+        if scope not in WORKSPACES:
             return []
         e = MetricEngine(self)
         company = e.company()
@@ -90,6 +96,12 @@ class ExecutiveDashboard(models.TransientModel):
                    ('متأخر','red',[('action_id.stage_id.is_ending','=',False),('action_id.date_deadline','!=',False),('action_id.date_deadline','<',e.today)]),
                    ('لم يحن الموعد','teal',[('action_id.stage_id.is_ending','=',False),('action_id.date_deadline','>=',e.today)]),
                    ('بلا موعد','neutral',[('action_id.stage_id.is_ending','=',False),('action_id.date_deadline','=',False)])])
+            chart('تقييم مجالات المراجعات المفتوحة', 'لقطة وقت العرض · المحاضر المفتوحة التي هُيئت مصفوفتها',
+                  'dmc.review.process.coverage',company+[('review_id.dmc_stage','in',['draft','review'])],
+                  [('غير مقيمة','neutral',[('status','=','pending')]),
+                   ('دون قصور يستوجب إجراء','green',[('status','=','satisfactory')]),
+                   ('قصور','red',[('status','=','action')]), ('أدلة ناقصة','amber',[('status','=','data_gap')]),
+                   ('غير منطبق بمبرر','teal',[('status','=','na')])])
         elif scope == 'risk':
             chart('توزيع درجات الخطر المتبقي', 'لقطة وقت العرض · التقييمات المعتمدة فقط؛ الفئات درجات وليست حدود شهية معتمدة',
                   'dmc.audit.risk', company+[('state','=','approved')],
@@ -97,6 +109,11 @@ class ExecutiveDashboard(models.TransientModel):
                    ('10–14','amber',[('residual_score','>=',10),('residual_score','<',15)]),('15 فأكثر','red',[('residual_score','>=',15)])])
             chart('حالة تقييم المخاطر', 'لقطة وقت العرض · سجل المخاطر',
                   'dmc.audit.risk',company,[('قيد التقييم','neutral',[('state','=','draft')]),('معتمد','teal',[('state','=','approved')]),('مغلق','green',[('state','=','closed')])])
+            chart('نتائج تحقق الالتزام المعتمدة', 'الفترة المختارة · نتائج التحقق المسجلة والمعتمدة فقط',
+                  'dmc.erm.compliance.check', company+[('state','=','approved')]+e.dates('check_date'),
+                  [('ملتزم','green',[('result','=','compliant')]),
+                   ('جزئي','amber',[('result','=','partial')]),
+                   ('غير ملتزم','red',[('result','=','noncompliant')])])
         elif scope == 'quality':
             chart('حالة الفحوصات المسجلة خلال الفترة', 'الفترة المختارة بحسب تاريخ الفحص · الحالة وقت العرض',
                   'dmc.trade.quality.inspection',company+e.dates('inspection_date',True),
@@ -232,7 +249,10 @@ class ExecutiveResult(models.TransientModel):
             if not kpi_has_source_access(self.env.user,r.definition_id):
                 continue
             e=MetricEngine(w)
-            if r.code=='COL02':
+            if r.code in HR_NATIVE_CODES:
+                spec=hr_metric_spec(e,r.code)
+                r.population_available=bool(spec and spec[2] and spec[3] in ('count','sum_overtime','episodes'))
+            elif r.code=='COL02':
                 r.population_available=True
             else:
                 spec=e.workspace_metric_spec(r.code) or e.exception_metric_spec(r.code)
@@ -243,6 +263,8 @@ class ExecutiveResult(models.TransientModel):
         if w.company_id not in self.env.companies or self.status!='measured' or not kpi_has_source_access(self.env.user,self.definition_id):
             raise AccessError('مجتمع القياس غير متاح للصلاحية الحالية.')
         e=MetricEngine(w)
+        if self.code in HR_NATIVE_CODES:
+            return hr_source_action(e,self.code,population=True) or self.action_reference()
         if self.code=='COL02':
             model='account.move.line'
             domain=e.company()+[('parent_state','=','posted'),('account_id.account_type','=','asset_receivable'),('amount_residual','>',0),('date','<=',e.today)]
@@ -271,6 +293,8 @@ class ExecutiveResult(models.TransientModel):
             if not obs:return self.action_reference()
             return {'type':'ir.actions.act_window','name':'مصدر القياس المعتمد','res_model':obs._name,'res_id':obs.id,'view_mode':'form','target':'current'}
         e=MetricEngine(w);company=e.company();k=self.code;model=None;domain=[]
+        if k in HR_NATIVE_CODES:
+            return hr_source_action(e,k) or self.action_reference()
         workspace_metric = e.workspace_metric_spec(k) or e.exception_metric_spec(k)
         if workspace_metric:
             model, base, numerator, ratio = workspace_metric

@@ -5,12 +5,15 @@ from math import isfinite
 import pytz
 from odoo import api,fields,models
 from odoo.exceptions import AccessError,ValidationError
+from .governance_kpis import governance_metric_spec
+from .hr_kpi import HR_EXTRA_GROUPS, HR_NATIVE_CODES, HR_RECRUITMENT, compute_hr_metric
+from .department_kpis import department_metric_spec, compute_department_metric, DEPARTMENT_EXTRA_GROUPS, DEPARTMENT_CODES
 
 AREAS=[("inventory","المخزون"),("hr","الموارد البشرية"),("sales","المبيعات"),("purchase","المشتريات"),("logistics","اللوجستيات"),("transport","النقل والأسطول"),("collections","التحصيل والمتابعة"),("finance","المؤشرات المالية"),("grc","الحوكمة والمخاطر والتدقيق"),("construction","المقاولات والمشاريع"),("assets","الأصول والمعدات"),("manufacturing","الإنتاج والتصنيع")]
 GROUPS=dict(inventory="stock.group_stock_manager",hr="hr.group_hr_manager",sales="sales_team.group_sale_manager",purchase="purchase.group_purchase_manager",logistics="stock.group_stock_manager",transport="fleet.fleet_group_manager",collections="account.group_account_manager",finance="account.group_account_manager",grc="mgmtsystem.group_mgmtsystem_user_manager",construction="mgmtsystem.group_mgmtsystem_user_manager",assets="mgmtsystem.group_mgmtsystem_user_manager",manufacturing="mgmtsystem.group_mgmtsystem_user_manager")
 UNITS=[("count","عدد"),("pct","%"),("hour","ساعة"),("day","يوم"),("money","عملة الشركة"),("ratio","مرة"),("money_ton","عملة الشركة/طن"),("money_m3","عملة الشركة/م³")]
 
-WORKSPACES = {"audit":["التدقيق الداخلي","mgmtsystem.group_mgmtsystem_user_manager",["GRC01","GRC02","GRC03","GRC06","GRC08","GRC16"]],"review":["المراجعة الإدارية","mgmtsystem.group_mgmtsystem_manager",["GRC10","GRC11","GRC17"]],"risk":["المخاطر والامتثال","mgmtsystem.group_mgmtsystem_user_manager",["GRC04","GRC05","GRC07","GRC12","GRC13","GRC14","GRC15"]],"quality":["إدارة الجودة","mgmtsystem.group_mgmtsystem_viewer",["QMS01","QMS02","QMS03","QMS04","QMS05","QMS06"]],"control":["الرقابة المالية","account.group_account_manager",["GRC09","CTL01","CTL02","CTL03","CTL04","CTL05","CTL06"]]}
+WORKSPACES = {"audit":["التدقيق الداخلي","mgmtsystem.group_mgmtsystem_user_manager",["GRC01","GRC02","GRC03","GRC06","GRC08","GRC16"]],"review":["المراجعة الإدارية","mgmtsystem.group_mgmtsystem_manager",["GRC10","GRC11","GRC17","GRC18","GRC19"]],"risk":["المخاطر والامتثال","mgmtsystem.group_mgmtsystem_user_manager",["GRC04","GRC05","GRC07","GRC12","GRC13","GRC14","GRC15","GRC20","GRC21","GRC22","GRC23","GRC24","GRC25","GRC26","GRC27"]],"quality":["إدارة الجودة","mgmtsystem.group_mgmtsystem_viewer",["QMS01","QMS02","QMS03","QMS04","QMS05","QMS06"]],"control":["الرقابة المالية","account.group_account_manager",["GRC09","CTL01","CTL02","CTL03","CTL04","CTL05","CTL06"]]}
 WORKSPACE_SELECTION = [('overview', 'القيادة التنفيذية الشاملة')] + [(key, value[0]) for key, value in WORKSPACES.items()]
 VIEWER = 'mgmtsystem.group_mgmtsystem_viewer'
 
@@ -19,7 +22,7 @@ def kpi_group(definition):
         return VIEWER
     if definition.code.startswith('CTL') or definition.code == 'GRC09':
         return 'account.group_account_manager'
-    if definition.code in ('GRC10', 'GRC11', 'GRC17'):
+    if definition.code in ('GRC10', 'GRC11', 'GRC17', 'GRC18', 'GRC19'):
         return 'mgmtsystem.group_mgmtsystem_manager'
     return GROUPS[definition.area]
 
@@ -36,6 +39,7 @@ EXTRA_KPI_GROUPS = {
     **dict.fromkeys(('AST01','AST02'), 'maintenance.group_equipment_manager'),
     **dict.fromkeys(('MFG01','MFG02','MFG03'), 'mrp.group_mrp_manager'),
 }
+EXTRA_KPI_GROUPS.update(DEPARTMENT_EXTRA_GROUPS)
 
 def risk_reviewer(user):
     group = 'dmc_trade_quality.group_dmc_risk_reviewer'
@@ -53,12 +57,13 @@ def kpi_has_source_access(user, definition):
     extra = EXTRA_KPI_GROUPS.get(definition.code)
     if extra:
         groups.append(extra)
+    groups.extend(HR_EXTRA_GROUPS.get(definition.code, ()))
     for group in groups:
         found = user.env.ref(group, raise_if_not_found=False)
         if not found:
             # Optional modules missing from the registry are a source gap,
             # not evidence that an authorised dashboard owner lacks access.
-            if group in {'project.group_project_manager','maintenance.group_equipment_manager','mrp.group_mrp_manager'}:
+            if group in {'project.group_project_manager','maintenance.group_equipment_manager','mrp.group_mrp_manager',HR_RECRUITMENT}:
                 continue
             return False
         if not user.has_group(group):
@@ -417,6 +422,12 @@ class MetricEngine:
         return count, population
 
     def exception_metric_spec(self, code):
+        department = department_metric_spec(self, code)
+        if department:
+            return department
+        governance = governance_metric_spec(self, code)
+        if governance:
+            return governance
         company = self.company()
         risks = company + [('state','=','approved')]
         controls = company + [('risk_id.state','=','approved')]
@@ -537,6 +548,10 @@ class MetricEngine:
             raise ValidationError("رمز مؤشر غير معرّف.")
         if not kpi_has_source_access(self.env.user, definition):
             raise AccessError('صلاحية مصدر المؤشر مطلوبة.')
+        if k in HR_NATIVE_CODES:
+            return compute_hr_metric(self,k)
+        if k in DEPARTMENT_CODES:
+            return compute_department_metric(self,k)
         if k.startswith(("QMS","CTL")):
             return self._workspace_metric(k)
         exception = self.exception_metric_spec(k)

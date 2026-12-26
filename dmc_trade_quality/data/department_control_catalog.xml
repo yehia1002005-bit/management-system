@@ -1,0 +1,723 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo noupdate="1">
+  <record id="audit_control_department_v112_hrm_07" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_hrm" />
+    <field name="code">HRM-07</field>
+    <field name="sequence">70</field>
+    <field name="name">تخطيط القوى العاملة والموازنة</field>
+    <field name="expectation">تعتمد الإدارة خطة وظائف وتكاليف سنوية مرتبطة بالأهداف مع مراجعة الفجوات</field>
+    <field name="evidence">قارن الهيكل وخطة التوظيف وموازنة الأجور المعتمدة بقائمة الوظائف الشاغرة؛ اختبر مبررات الاستحداث والاستثناءات وتوقيع صاحب الصلاحية.</field>
+    <field name="reference">ISO 30414:2025 / COSO / IIA 13.6, 14.1–14.2</field>
+    <field name="dmc_assertion">authorization</field>
+    <field name="dmc_coso">environment</field>
+    <field name="dmc_risk_statement">توظيف غير مبرر أو فجوة في الكفاءات الحرجة</field>
+    <field name="dmc_control_design">تعتمد الإدارة خطة وظائف وتكاليف سنوية مرتبطة بالأهداف مع مراجعة الفجوات</field>
+    <field name="dmc_frequency">annual</field>
+    <field name="dmc_control_type">preventive</field>
+  </record>
+  <record id="audit_control_department_v112_hrm_08" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_hrm" />
+    <field name="code">HRM-08</field>
+    <field name="sequence">80</field>
+    <field name="name">طلبات الشواغر ومعايير الاختيار</field>
+    <field name="expectation">تعتمد الشواغر والوصف الوظيفي ومعايير التقييم قبل الإعلان وتوثق قرارات اللجنة</field>
+    <field name="evidence">اسحب عينة من طلبات الوظائف المقبولة والمرفوضة؛ طابق تاريخ اعتماد الشاغر، وصف الوظيفة، مصفوفة المفاضلة وإفصاح التعارض. أخف بيانات المتقدمين.</field>
+    <field name="reference">ISO 30414:2025 / COSO / IIA 13.6, 14.1–14.2</field>
+    <field name="dmc_assertion">authorization</field>
+    <field name="dmc_coso">activities</field>
+    <field name="dmc_risk_statement">توظيف غير مفوض أو تحيز في الاختيار</field>
+    <field name="dmc_control_design">تعتمد الشواغر والوصف الوظيفي ومعايير التقييم قبل الإعلان وتوثق قرارات اللجنة</field>
+    <field name="dmc_frequency">transaction</field>
+    <field name="dmc_control_type">preventive</field>
+  </record>
+  <record id="audit_control_department_v112_hrm_09" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_hrm" />
+    <field name="code">HRM-09</field>
+    <field name="sequence">90</field>
+    <field name="name">التحقق من المؤهلات والوثائق قبل التعيين</field>
+    <field name="expectation">يُثبت التحقق النظامي من المؤهلات والوثائق المناسبة للوظيفة قبل مباشرة العمل؛ تُطبق ضوابط خصوصية</field>
+    <field name="evidence">قارن سجل المقبولين وقائمة المباشرة بأدلة التحقق وتصريح العمل إن انطبق؛ راجع الاستثناءات دون نسخ وثائق الهوية.</field>
+    <field name="reference">ISO 30414:2025 / COSO / IIA 13.6, 14.1–14.2</field>
+    <field name="dmc_assertion">occurrence</field>
+    <field name="dmc_coso">activities</field>
+    <field name="dmc_risk_statement">تعيين دون مؤهلات أو وثائق مطلوبة</field>
+    <field name="dmc_control_design">يُثبت التحقق النظامي من المؤهلات والوثائق المناسبة للوظيفة قبل مباشرة العمل؛ تُطبق ضوابط خصوصية</field>
+    <field name="dmc_frequency">transaction</field>
+    <field name="dmc_control_type">preventive</field>
+  </record>
+  <record id="audit_control_department_v112_hrm_10" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_hrm" />
+    <field name="code">HRM-10</field>
+    <field name="sequence">100</field>
+    <field name="name">تجربة الموظف واعتماد التثبيت</field>
+    <field name="expectation">تُحدد مدة التجربة ومسؤول التقييم ومهلة القرار وفق العقد والسياسة والقانون المطبق</field>
+    <field name="evidence">اختر حالات انقضاء التجربة خلال الفترة وقارن التواريخ بقرار التقييم والاعتماد؛ اختبر الاستثناءات والشكاوى.</field>
+    <field name="reference">ISO 30414:2025 / COSO / IIA 13.6, 14.1–14.2</field>
+    <field name="dmc_assertion">cutoff</field>
+    <field name="dmc_coso">monitoring</field>
+    <field name="dmc_risk_statement">تثبيت أو إنهاء غير موثق أو متأخر</field>
+    <field name="dmc_control_design">تُحدد مدة التجربة ومسؤول التقييم ومهلة القرار وفق العقد والسياسة والقانون المطبق</field>
+    <field name="dmc_frequency">monthly</field>
+    <field name="dmc_control_type">detective</field>
+  </record>
+  <record id="audit_control_department_v112_hrm_11" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_hrm" />
+    <field name="code">HRM-11</field>
+    <field name="sequence">110</field>
+    <field name="name">سلامة بيانات الموظف والوظيفة ومركز التكلفة</field>
+    <field name="expectation">تُطابق ملفات الموظفين النشطين مع الهيكل والوظائف ومراكز التكلفة وموافقات التغيير</field>
+    <field name="evidence">استخرج سجل الموظفين النشطين حسب الشركة؛ قارن عينة بالعقد والهيكل ودليل مركز التكلفة، وافحص المفاتيح المكررة عبر مرجع مستعار.</field>
+    <field name="reference">ISO 30414:2025 / COSO / IIA 13.6, 14.1–14.2</field>
+    <field name="dmc_assertion">accuracy</field>
+    <field name="dmc_coso">activities</field>
+    <field name="dmc_risk_statement">توظيف وهمي أو تحريف معلومات تنظيمية</field>
+    <field name="dmc_control_design">تُطابق ملفات الموظفين النشطين مع الهيكل والوظائف ومراكز التكلفة وموافقات التغيير</field>
+    <field name="dmc_frequency">monthly</field>
+    <field name="dmc_control_type">detective</field>
+  </record>
+  <record id="audit_control_department_v112_hrm_12" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_hrm" />
+    <field name="code">HRM-12</field>
+    <field name="sequence">120</field>
+    <field name="name">تغيير راتب وبدلات وبيانات حساب الدفع</field>
+    <field name="expectation">تُعتمد التغييرات مستقلاً قبل سريانها ويُتحقق من طلب الموظف وقنوات الدفع المصرح بها</field>
+    <field name="evidence">اختبر جميع تغييرات حساب الدفع وعينة من تعديلات الأجر؛ طابق سجل التغيير بالطلب وسلطة المعتمد وفترة السريان؛ لا تضع رقم الحساب في ورقة العمل.</field>
+    <field name="reference">ISO 30414:2025 / COSO / IIA 13.6, 14.1–14.2</field>
+    <field name="dmc_assertion">authorization</field>
+    <field name="dmc_coso">activities</field>
+    <field name="dmc_risk_statement">تعديل احتيالي لبيانات الدفع أو التعويض</field>
+    <field name="dmc_control_design">تُعتمد التغييرات مستقلاً قبل سريانها ويُتحقق من طلب الموظف وقنوات الدفع المصرح بها</field>
+    <field name="dmc_frequency">transaction</field>
+    <field name="dmc_control_type">preventive</field>
+  </record>
+  <record id="audit_control_department_v112_hrm_13" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_hrm" />
+    <field name="code">HRM-13</field>
+    <field name="sequence">130</field>
+    <field name="name">وقت إضافي وتعديلات الحضور</field>
+    <field name="expectation">تُراجع سجلات الاستثناء والتعديل والعمل الإضافي من مشرف مستقل قبل إقفال كشف الوقت</field>
+    <field name="evidence">قارن ساعات فعلية بخطة الوردية والتصحيح المعتمد؛ أعد احتساب ساعات عينة وحدود السياسة، وافحص الحضور المفتوح بفترة غير اعتيادية دون افتراض غياب أو احتيال.</field>
+    <field name="reference">ISO 30414:2025 / COSO / IIA 13.6, 14.1–14.2</field>
+    <field name="dmc_assertion">accuracy</field>
+    <field name="dmc_coso">activities</field>
+    <field name="dmc_risk_statement">احتساب وقت أو أجر إضافي غير مؤيد</field>
+    <field name="dmc_control_design">تُراجع سجلات الاستثناء والتعديل والعمل الإضافي من مشرف مستقل قبل إقفال كشف الوقت</field>
+    <field name="dmc_frequency">monthly</field>
+    <field name="dmc_control_type">detective</field>
+  </record>
+  <record id="audit_control_department_v112_hrm_14" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_hrm" />
+    <field name="code">HRM-14</field>
+    <field name="sequence">140</field>
+    <field name="name">استحقاقات الإجازة والتسوية</field>
+    <field name="expectation">تُربط أنواع الإجازات بالسياسة المعتمدة والاستحقاق والحركات والموافقات</field>
+    <field name="evidence">طابق عينات الأرصدة الافتتاحية والمخصصات والمستهلكة والمتبقية، وراجع بطاقات الموظفين بأرقام عمل مرجعية لا بأسماء أو معلومات صحية.</field>
+    <field name="reference">ISO 30414:2025 / COSO / IIA 13.6, 14.1–14.2</field>
+    <field name="dmc_assertion">rights</field>
+    <field name="dmc_coso">activities</field>
+    <field name="dmc_risk_statement">أرصدة إجازات خاطئة أو مخالفة لحقوق العامل</field>
+    <field name="dmc_control_design">تُربط أنواع الإجازات بالسياسة المعتمدة والاستحقاق والحركات والموافقات</field>
+    <field name="dmc_frequency">monthly</field>
+    <field name="dmc_control_type">detective</field>
+  </record>
+  <record id="audit_control_department_v112_hrm_15" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_hrm" />
+    <field name="code">HRM-15</field>
+    <field name="sequence">150</field>
+    <field name="name">استقلال إعداد الرواتب وتحويلها</field>
+    <field name="expectation">يفصل إعداد المسير ومراجعته واعتماده عن إطلاق الدفعة البنكية؛ يتجمد إصدار المسير المعتمد</field>
+    <field name="evidence">طابق كشف موظفين مرمزاً بعينة مسيرات معتمدة ودفعة البنك وإجمالي الأستاذ؛ تحقق من اختلاف المعتمد والمنفذ وعدم تكرار الدفعة، دون نسخ رواتب فردية.</field>
+    <field name="reference">ISO 30414:2025 / COSO / IIA 13.6, 14.1–14.2</field>
+    <field name="dmc_assertion">authorization</field>
+    <field name="dmc_coso">activities</field>
+    <field name="dmc_risk_statement">موظف وهمي أو دفع مكرر أو تعديل كشف بعد الاعتماد</field>
+    <field name="dmc_control_design">يفصل إعداد المسير ومراجعته واعتماده عن إطلاق الدفعة البنكية؛ يتجمد إصدار المسير المعتمد</field>
+    <field name="dmc_frequency">monthly</field>
+    <field name="dmc_control_type">preventive</field>
+  </record>
+  <record id="audit_control_department_v112_hrm_16" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_hrm" />
+    <field name="code">HRM-16</field>
+    <field name="sequence">160</field>
+    <field name="name">مطابقة الاستقطاعات والمزايا النظامية</field>
+    <field name="expectation">تُحتسب الاشتراكات والضرائب والمزايا وفق التشريع النافذ والسياسة المعتمدة وتسوى مع الجهات والدفاتر</field>
+    <field name="evidence">أعد احتساب عينة مستقلة باستخدام جدول القواعد النافذة؛ طابق إجماليات استقطاعات الرواتب مع الالتزامات والتسويات ومواعيد الدفع.</field>
+    <field name="reference">ISO 30414:2025 / COSO / IIA 13.6, 14.1–14.2</field>
+    <field name="dmc_assertion">accuracy</field>
+    <field name="dmc_coso">activities</field>
+    <field name="dmc_risk_statement">استقطاع زائد أو التزامات غير مسددة</field>
+    <field name="dmc_control_design">تُحتسب الاشتراكات والضرائب والمزايا وفق التشريع النافذ والسياسة المعتمدة وتسوى مع الجهات والدفاتر</field>
+    <field name="dmc_frequency">monthly</field>
+    <field name="dmc_control_type">detective</field>
+  </record>
+  <record id="audit_control_department_v112_hrm_17" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_hrm" />
+    <field name="code">HRM-17</field>
+    <field name="sequence">170</field>
+    <field name="name">مخصص نهاية الخدمة والتسويات</field>
+    <field name="expectation">تُراجع التزامات نهاية الخدمة وفق القانون والعقود والسياسة المحاسبية المعتمدة</field>
+    <field name="evidence">افحص منهجية المخصص وافتراضاته، وأعد حساب عينة مغادرة، وطابق التسوية مع الأستاذ وإثبات الدفع؛ عند تطبيق IAS 19 وثق أساس القياس.</field>
+    <field name="reference">ISO 30414:2025 / COSO / IIA 13.6, 14.1–14.2</field>
+    <field name="dmc_assertion">valuation</field>
+    <field name="dmc_coso">monitoring</field>
+    <field name="dmc_risk_statement">تقليل أو تضخيم التزام الموظفين أو تأخر التسوية</field>
+    <field name="dmc_control_design">تُراجع التزامات نهاية الخدمة وفق القانون والعقود والسياسة المحاسبية المعتمدة</field>
+    <field name="dmc_frequency">quarterly</field>
+    <field name="dmc_control_type">detective</field>
+  </record>
+  <record id="audit_control_department_v112_hrm_18" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_hrm" />
+    <field name="code">HRM-18</field>
+    <field name="sequence">180</field>
+    <field name="name">السلف والقروض والاقتطاعات</field>
+    <field name="expectation">تصدر السلف بموافقة مستقلة وجدول استرداد وتطابق شهري للأرصدة</field>
+    <field name="evidence">اختر السلف المفتوحة والجديدة؛ افحص التفويض والسداد والحدود المعتمدة وأرصدة الأستاذ وربط التسوية النهائية.</field>
+    <field name="reference">ISO 30414:2025 / COSO / IIA 13.6, 14.1–14.2</field>
+    <field name="dmc_assertion">completeness</field>
+    <field name="dmc_coso">activities</field>
+    <field name="dmc_risk_statement">سلف غير معتمدة أو عدم استرداد أو تجاوز حد الاقتطاع</field>
+    <field name="dmc_control_design">تصدر السلف بموافقة مستقلة وجدول استرداد وتطابق شهري للأرصدة</field>
+    <field name="dmc_frequency">monthly</field>
+    <field name="dmc_control_type">detective</field>
+  </record>
+  <record id="audit_control_department_v112_hrm_19" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_hrm" />
+    <field name="code">HRM-19</field>
+    <field name="sequence">190</field>
+    <field name="name">أهداف الأداء والحوار والتظلم</field>
+    <field name="expectation">تُعتمد الأهداف مسبقاً وتوثق مراجعة المدير والمعايرة وحق الموظف في التظلم</field>
+    <field name="evidence">خذ عينة طبقية من تقييمات مكتملة ومتأخرة؛ افحص معيار الأداء ومرجع الاعتماد ومسار التظلم دون تقييم الأفراد في تقرير الإدارة.</field>
+    <field name="reference">ISO 30414:2025 / COSO / IIA 13.6, 14.1–14.2</field>
+    <field name="dmc_assertion">authorization</field>
+    <field name="dmc_coso">environment</field>
+    <field name="dmc_risk_statement">تقييم ذاتي غير موضوعي وقرارات وظيفية بلا أساس</field>
+    <field name="dmc_control_design">تُعتمد الأهداف مسبقاً وتوثق مراجعة المدير والمعايرة وحق الموظف في التظلم</field>
+    <field name="dmc_frequency">annual</field>
+    <field name="dmc_control_type">detective</field>
+  </record>
+  <record id="audit_control_department_v112_hrm_20" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_hrm" />
+    <field name="code">HRM-20</field>
+    <field name="sequence">200</field>
+    <field name="name">التدريب الإلزامي وتأهيل الوظائف الحرجة</field>
+    <field name="expectation">تُحدد مصفوفة كفاءة لكل وظيفة حرجة وتحظر التكليف عند انقضاء التأهيل حيث تفرض السياسة</field>
+    <field name="evidence">قارن مصفوفة الكفاءة وسجلات التدريب والتراخيص بتكليفات الوظائف الحرجة؛ تحقق من اختبار الكفاءة وفعالية التدريب.</field>
+    <field name="reference">ISO 30414:2025 / COSO / IIA 13.6, 14.1–14.2</field>
+    <field name="dmc_assertion">authorization</field>
+    <field name="dmc_coso">activities</field>
+    <field name="dmc_risk_statement">تكليف موظف غير مؤهل بمهمة خطرة أو رقابية</field>
+    <field name="dmc_control_design">تُحدد مصفوفة كفاءة لكل وظيفة حرجة وتحظر التكليف عند انقضاء التأهيل حيث تفرض السياسة</field>
+    <field name="dmc_frequency">quarterly</field>
+    <field name="dmc_control_type">preventive</field>
+  </record>
+  <record id="audit_control_department_v112_hrm_21" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_hrm" />
+    <field name="code">HRM-21</field>
+    <field name="sequence">210</field>
+    <field name="name">خطة الإحلال والاحتفاظ بالكفاءات</field>
+    <field name="expectation">تُعتمد خطة الإحلال وخطط نقل المعرفة وتُراجع على مستوى الوظيفة لا الشخص</field>
+    <field name="evidence">طابق الوظائف الحرجة مع خطة الإحلال وتغطية المعرفة ونتائج اختبار الجاهزية؛ لا تنشئ تصنيف خطورة فردياً.</field>
+    <field name="reference">ISO 30414:2025 / COSO / IIA 13.6, 14.1–14.2</field>
+    <field name="dmc_assertion">completeness</field>
+    <field name="dmc_coso">risk</field>
+    <field name="dmc_risk_statement">تعطل العمليات عند مغادرة وظائف حرجة</field>
+    <field name="dmc_control_design">تُعتمد خطة الإحلال وخطط نقل المعرفة وتُراجع على مستوى الوظيفة لا الشخص</field>
+    <field name="dmc_frequency">annual</field>
+    <field name="dmc_control_type">detective</field>
+  </record>
+  <record id="audit_control_department_v112_hrm_22" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_hrm" />
+    <field name="code">HRM-22</field>
+    <field name="sequence">220</field>
+    <field name="name">الشكاوى الوظيفية والسلوك وعدم الانتقام</field>
+    <field name="expectation">توجد قناة سرية مستقلة وقواعد تحقيق وتصعيد ومواعيد معالجة ومنع الانتقام</field>
+    <field name="evidence">راجع سجلاً إجمالياً مرمزاً للشكاوى وعينة مصرحاً بها من آجال المعالجة والفصل بين المحقق وصاحب القرار؛ لا تسجل تفاصيل حساسة.</field>
+    <field name="reference">ISO 30414:2025 / COSO / IIA 13.6, 14.1–14.2</field>
+    <field name="dmc_assertion">completeness</field>
+    <field name="dmc_coso">environment</field>
+    <field name="dmc_risk_statement">تجاوزات أخلاقية أو تسريب هوية المبلّغ</field>
+    <field name="dmc_control_design">توجد قناة سرية مستقلة وقواعد تحقيق وتصعيد ومواعيد معالجة ومنع الانتقام</field>
+    <field name="dmc_frequency">quarterly</field>
+    <field name="dmc_control_type">detective</field>
+  </record>
+  <record id="audit_control_department_v112_hrm_23" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_hrm" />
+    <field name="code">HRM-23</field>
+    <field name="sequence">230</field>
+    <field name="name">تسليم العهد وإبطال النفاذ عند المغادرة</field>
+    <field name="expectation">تتحقق الموارد البشرية والمالية وتقنية المعلومات من إغلاق العهد والنفاذ وتوثيق التسوية قبل إقفال الملف</field>
+    <field name="evidence">استخدم جميع حالات المغادرة في العينة الزمنية؛ قارن تاريخ المغادرة بإقرار تسليم العهد وسجل إبطال الصلاحيات والتسوية دون الاطلاع على كلمات المرور.</field>
+    <field name="reference">ISO 30414:2025 / COSO / IIA 13.6, 14.1–14.2</field>
+    <field name="dmc_assertion">cutoff</field>
+    <field name="dmc_coso">activities</field>
+    <field name="dmc_risk_statement">استمرار حساب أو عهدة بعد انتهاء الخدمة</field>
+    <field name="dmc_control_design">تتحقق الموارد البشرية والمالية وتقنية المعلومات من إغلاق العهد والنفاذ وتوثيق التسوية قبل إقفال الملف</field>
+    <field name="dmc_frequency">transaction</field>
+    <field name="dmc_control_type">preventive</field>
+  </record>
+  <record id="audit_control_department_v112_hrm_24" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_hrm" />
+    <field name="code">HRM-24</field>
+    <field name="sequence">240</field>
+    <field name="name">حماية تقارير رأس المال البشري وجودة القياس</field>
+    <field name="expectation">توثق تعريفات ودوريات مؤشرات الموارد البشرية ومصادرها وأساس حسابها مع نشر إجماليات فقط حسب التفويض</field>
+    <field name="evidence">أعد احتساب عينة مؤشرات القوى العاملة والتوظيف والدوران والغياب من مجتمع متفق عليه؛ افحص المقام والفترة وحجب الفئات الصغيرة ومصدر القانون والسياسة.</field>
+    <field name="reference">ISO 30414:2025 / COSO / IIA 13.6, 14.1–14.2</field>
+    <field name="dmc_assertion">presentation</field>
+    <field name="dmc_coso">information</field>
+    <field name="dmc_risk_statement">مؤشرات مضللة أو كشف بيانات فردية غير مطلوب</field>
+    <field name="dmc_control_design">توثق تعريفات ودوريات مؤشرات الموارد البشرية ومصادرها وأساس حسابها مع نشر إجماليات فقط حسب التفويض</field>
+    <field name="dmc_frequency">quarterly</field>
+    <field name="dmc_control_type">detective</field>
+  </record>
+  <record id="audit_control_department_v112_hrm_25" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_hrm" />
+    <field name="code">HRM-25</field>
+    <field name="sequence">250</field>
+    <field name="name">الإفصاح عن علاقات العمل والامتثال</field>
+    <field name="expectation">تحتفظ الإدارة بسجل التزامات مصدّق وعقود موظفين ومقاولين ونتائج مراجعة دورية</field>
+    <field name="evidence">طابق سجل الالتزامات والعقود ونتائج التفتيش؛ تحقق من الاجراءات التصحيحية والتواريخ دون افتراض مطلب قانوني غير متحقق.</field>
+    <field name="reference">ISO 30414:2025 / COSO / IIA 13.6, 14.1–14.2</field>
+    <field name="dmc_assertion">rights</field>
+    <field name="dmc_coso">monitoring</field>
+    <field name="dmc_risk_statement">عدم حصر الالتزامات العمالية أو استخدام مقاولين غير مستوفين</field>
+    <field name="dmc_control_design">تحتفظ الإدارة بسجل التزامات مصدّق وعقود موظفين ومقاولين ونتائج مراجعة دورية</field>
+    <field name="dmc_frequency">quarterly</field>
+    <field name="dmc_control_type">detective</field>
+  </record>
+  <record id="audit_control_department_v112_hrm_26" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_hrm" />
+    <field name="code">HRM-26</field>
+    <field name="sequence">260</field>
+    <field name="name">المساواة في فرص العمل والأجر</field>
+    <field name="expectation">تُحدد الأدوار ودرجات التقييم ومعايير التعويض؛ تُراجع الفروق بأدلة وظيفية عادلة دون قرارات آلية</field>
+    <field name="evidence">افحص إجماليات درجات الوظائف ومعايير التعويض ومراجعة الانحرافات؛ راجع عينات مصرحاً بها ومموهة، ولا تستنتج التمييز من مؤشر وحده.</field>
+    <field name="reference">ISO 30414:2025 / COSO / IIA 13.6, 14.1–14.2</field>
+    <field name="dmc_assertion">presentation</field>
+    <field name="dmc_coso">environment</field>
+    <field name="dmc_risk_statement">ممارسات تمييزية أو تفاوت غير مبرر في التعويض</field>
+    <field name="dmc_control_design">تُحدد الأدوار ودرجات التقييم ومعايير التعويض؛ تُراجع الفروق بأدلة وظيفية عادلة دون قرارات آلية</field>
+    <field name="dmc_frequency">annual</field>
+    <field name="dmc_control_type">detective</field>
+  </record>
+  <record id="audit_control_department_v112_gov_07" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_gov" />
+    <field name="code">GOV-07</field>
+    <field name="sequence">70</field>
+    <field name="name">تحديث مصفوفة التفويض واللجان</field>
+    <field name="expectation">تعتمد حدود التفويض وبدائل الغياب ومواعيد مراجعة اللجان قبل التطبيق</field>
+    <field name="evidence">طابق عينة قرارات تفويض مع تاريخ نفاذه، وراجع النصاب وتوثيق الامتناع عند التعارض وإغلاق القرارات.</field>
+    <field name="reference">IIA 13.6, 14.1–14.2 / COSO</field>
+    <field name="dmc_assertion">authorization</field>
+    <field name="dmc_coso">environment</field>
+    <field name="dmc_risk_statement">صلاحية قرار تجاوزت تفويضاً نافذاً</field>
+    <field name="dmc_control_design">تعتمد حدود التفويض وبدائل الغياب ومواعيد مراجعة اللجان قبل التطبيق</field>
+    <field name="dmc_frequency">annual</field>
+    <field name="dmc_control_type">preventive</field>
+  </record>
+  <record id="audit_control_department_v112_gov_08" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_gov" />
+    <field name="code">GOV-08</field>
+    <field name="sequence">80</field>
+    <field name="name">المساءلة عن الضوابط ومراجعة خطوط الدفاع</field>
+    <field name="expectation">تحدد الإدارة مالكي المخاطر والضوابط ومصادر الاطمئنان منفصلة عن التدقيق المستقل</field>
+    <field name="evidence">قارن خريطة المخاطر والضوابط بمصفوفة المسؤوليات وخطة التدقيق؛ تحقق من استقلال الأطراف وتغطية المخاطر الحرجة.</field>
+    <field name="reference">IIA 13.6, 14.1–14.2 / COSO</field>
+    <field name="dmc_assertion">completeness</field>
+    <field name="dmc_coso">monitoring</field>
+    <field name="dmc_risk_statement">تكرار مسؤوليات المراقبة أو غياب جهة مساءلة</field>
+    <field name="dmc_control_design">تحدد الإدارة مالكي المخاطر والضوابط ومصادر الاطمئنان منفصلة عن التدقيق المستقل</field>
+    <field name="dmc_frequency">annual</field>
+    <field name="dmc_control_type">detective</field>
+  </record>
+  <record id="audit_control_department_v112_pur_07" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_pur" />
+    <field name="code">PUR-07</field>
+    <field name="sequence">70</field>
+    <field name="name">تغيير بيانات المورد المصرفية</field>
+    <field name="expectation">التحقق بقناة موثقة مستقلة والموافقة المزدوجة قبل اعتماد حساب الدفع الجديد</field>
+    <field name="evidence">اختبر مجتمع تغييرات حسابات الموردين وعينة الدفعات التالية لهذه التغييرات؛ تحقق من دليل التأكيد دون نسخ بيانات الدفع.</field>
+    <field name="reference">SCOR DS / COSO / IIA 2024</field>
+    <field name="dmc_assertion">authorization</field>
+    <field name="dmc_coso">activities</field>
+    <field name="dmc_risk_statement">مدفوعات لحساب بديل احتيالي</field>
+    <field name="dmc_control_design">التحقق بقناة موثقة مستقلة والموافقة المزدوجة قبل اعتماد حساب الدفع الجديد</field>
+    <field name="dmc_frequency">transaction</field>
+    <field name="dmc_control_type">preventive</field>
+  </record>
+  <record id="audit_control_department_v112_pur_08" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_pur" />
+    <field name="code">PUR-08</field>
+    <field name="sequence">80</field>
+    <field name="name">تجزئة الطلبات وسقف التفويض</field>
+    <field name="expectation">تراجع الإدارة أوامر الشراء المرتبطة باحتياج واحد حسب الحدود المعتمدة</field>
+    <field name="evidence">جمع عينة أوامر متقاربة حسب مورد ومشروع ومركز تكلفة؛ فحص مبرر الشراء المجزأ ومرجع الموافقة مع مراعاة الشحنات المرحلية المشروعة.</field>
+    <field name="reference">SCOR DS / COSO / IIA 2024</field>
+    <field name="dmc_assertion">authorization</field>
+    <field name="dmc_coso">monitoring</field>
+    <field name="dmc_risk_statement">تجاوز سقف الترسية عبر أوامر متقاربة</field>
+    <field name="dmc_control_design">تراجع الإدارة أوامر الشراء المرتبطة باحتياج واحد حسب الحدود المعتمدة</field>
+    <field name="dmc_frequency">monthly</field>
+    <field name="dmc_control_type">detective</field>
+  </record>
+  <record id="audit_control_department_v112_imp_07" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_imp" />
+    <field name="code">IMP-07</field>
+    <field name="sequence">70</field>
+    <field name="name">مطابقة الرسوم والشهادات ومدة صلاحيتها</field>
+    <field name="expectation">تتبع التراخيص والشهادات والاستحقاق مع المراجعة قبل الشحن</field>
+    <field name="evidence">اختبر عينة شحنات مقابل سجل الوثائق ومواعيد التجديد والمراسلات وسبب توقف التخليص؛ طبق الالتزامات الموثقة فقط.</field>
+    <field name="reference">SCOR DS / COSO / IIA 2024</field>
+    <field name="dmc_assertion">rights</field>
+    <field name="dmc_coso">activities</field>
+    <field name="dmc_risk_statement">تكلفة تأخير أو مخالفة مستندات الاستيراد</field>
+    <field name="dmc_control_design">تتبع التراخيص والشهادات والاستحقاق مع المراجعة قبل الشحن</field>
+    <field name="dmc_frequency">transaction</field>
+    <field name="dmc_control_type">preventive</field>
+  </record>
+  <record id="audit_control_department_v112_pkg_07" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_pkg" />
+    <field name="code">PKG-07</field>
+    <field name="sequence">70</field>
+    <field name="name">التغيير المعتمد للمواصفة والوزن والحجم</field>
+    <field name="expectation">توثق مواصفة النسخة والتصحيح بمرجع قبل/بعد وإذن مستقل</field>
+    <field name="evidence">طابق تعديلات وزن/حجم العبوات مع سجل القياس وشهادة المعايرة وسبب التصحيح؛ لا تستنتج صحة تحويل غير مختبر.</field>
+    <field name="reference">ISO 9001:2026 / ISO 19011:2026 / COSO</field>
+    <field name="dmc_assertion">accuracy</field>
+    <field name="dmc_coso">activities</field>
+    <field name="dmc_risk_statement">تعديل القياس بعد الفحص أو فقد التتبع</field>
+    <field name="dmc_control_design">توثق مواصفة النسخة والتصحيح بمرجع قبل/بعد وإذن مستقل</field>
+    <field name="dmc_frequency">transaction</field>
+    <field name="dmc_control_type">detective</field>
+  </record>
+  <record id="audit_control_department_v112_sea_07" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_sea" />
+    <field name="code">SEA-07</field>
+    <field name="sequence">70</field>
+    <field name="name">متابعة رسوم التأخير والإعفاءات</field>
+    <field name="expectation">توثق أيام السماح وبدء وانتهاء الاستحقاق وتوافق الفاتورة مع العقد</field>
+    <field name="evidence">أعد حساب عينة رسوم التأخير من تواريخ الحوادث الفعلية والعقد والفاتورة والإعفاءات.</field>
+    <field name="reference">SCOR DS / COSO / IIA 2024</field>
+    <field name="dmc_assertion">accuracy</field>
+    <field name="dmc_coso">activities</field>
+    <field name="dmc_risk_statement">تكرار سداد رسوم التأخير أو غياب مطالبة مستحقة</field>
+    <field name="dmc_control_design">توثق أيام السماح وبدء وانتهاء الاستحقاق وتوافق الفاتورة مع العقد</field>
+    <field name="dmc_frequency">transaction</field>
+    <field name="dmc_control_type">detective</field>
+  </record>
+  <record id="audit_control_department_v112_prt_07" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_prt" />
+    <field name="code">PRT-07</field>
+    <field name="sequence">70</field>
+    <field name="name">تسويات الرسوم والضمانات والتأمينات</field>
+    <field name="expectation">تطابق المبالغ المدفوعة والضمانات مع بيان التخليص وتواريخ الاسترداد</field>
+    <field name="evidence">راجع سجل الضمانات المفتوحة والفواتير وعينة مستندات المخالصة؛ طابق مع الأستاذ وسجل المطالبات.</field>
+    <field name="reference">SCOR DS / COSO / IIA 2024</field>
+    <field name="dmc_assertion">completeness</field>
+    <field name="dmc_coso">monitoring</field>
+    <field name="dmc_risk_statement">ضمانات جمركية معلقة أو سداد رسوم مرتين</field>
+    <field name="dmc_control_design">تطابق المبالغ المدفوعة والضمانات مع بيان التخليص وتواريخ الاسترداد</field>
+    <field name="dmc_frequency">monthly</field>
+    <field name="dmc_control_type">detective</field>
+  </record>
+  <record id="audit_control_department_v112_trn_07" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_trn" />
+    <field name="code">TRN-07</field>
+    <field name="sequence">70</field>
+    <field name="name">صلاحية السائق والمركبة والحمولة المصرح بها</field>
+    <field name="expectation">تحقق قبل الرحلة من الصلاحيات الفنية والوثائق والحدود المعتمدة للمركبة</field>
+    <field name="evidence">افحص عينة تكليفات رحلات وبيانات ترخيص/فحص المركبة والسائق وخطة التحميل؛ راجع استثناءات الإذن.</field>
+    <field name="reference">SCOR DS / COSO / IIA 2024</field>
+    <field name="dmc_assertion">authorization</field>
+    <field name="dmc_coso">activities</field>
+    <field name="dmc_risk_statement">حادث بسبب مركبة أو سائق غير مؤهل أو حمل زائد</field>
+    <field name="dmc_control_design">تحقق قبل الرحلة من الصلاحيات الفنية والوثائق والحدود المعتمدة للمركبة</field>
+    <field name="dmc_frequency">transaction</field>
+    <field name="dmc_control_type">preventive</field>
+  </record>
+  <record id="audit_control_department_v112_gat_07" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_gat" />
+    <field name="code">GAT-07</field>
+    <field name="sequence">70</field>
+    <field name="name">فصل صلاحيات التصريح والتفتيش والخروج</field>
+    <field name="expectation">يتطلب مرور المركبة تصريحاً قابلاً للتحقق وفاحصاً مستقلاً وتوقيتاً غير قابل للتعديل دون أثر</field>
+    <field name="evidence">طابق عينة قيود دخول وخروج مع رقم التصريح ووقت الفحص وهوية المستخدم؛ راجع حالات رفض وفتح البوابة استثنائياً.</field>
+    <field name="reference">SCOR DS / COSO / IIA 2024</field>
+    <field name="dmc_assertion">occurrence</field>
+    <field name="dmc_coso">activities</field>
+    <field name="dmc_risk_statement">مرور غير مصرّح به أو فقد أثر التعديل</field>
+    <field name="dmc_control_design">يتطلب مرور المركبة تصريحاً قابلاً للتحقق وفاحصاً مستقلاً وتوقيتاً غير قابل للتعديل دون أثر</field>
+    <field name="dmc_frequency">daily</field>
+    <field name="dmc_control_type">detective</field>
+  </record>
+  <record id="audit_control_department_v112_inv_08" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_inv" />
+    <field name="code">INV-08</field>
+    <field name="sequence">80</field>
+    <field name="name">ضبط تحويلات الوحدات وتعديلات الأصناف</field>
+    <field name="expectation">تخضع تغييرات تعريف الصنف ووحداته ومواصفاته لاعتماد موثق وتوافق مع السجلات</field>
+    <field name="evidence">قارن سجل تغييرات وحدات القياس بعينة استلام وصرف وجرد؛ أعد حساب التحويلات حسب الصنف وليس معامل عام.</field>
+    <field name="reference">IAS 2 / SCOR DS / COSO</field>
+    <field name="dmc_assertion">accuracy</field>
+    <field name="dmc_coso">activities</field>
+    <field name="dmc_risk_statement">تحريف كمية أو تكلفة بسبب تعديل وحدة قياس أو مواصفة</field>
+    <field name="dmc_control_design">تخضع تغييرات تعريف الصنف ووحداته ومواصفاته لاعتماد موثق وتوافق مع السجلات</field>
+    <field name="dmc_frequency">transaction</field>
+    <field name="dmc_control_type">preventive</field>
+  </record>
+  <record id="audit_control_department_v112_inv_09" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_inv" />
+    <field name="code">INV-09</field>
+    <field name="sequence">90</field>
+    <field name="name">أمانة المخزون لدى الغير والقطع الزمني</field>
+    <field name="expectation">تسجل الحيازة والملكية والموقع بشكل مستقل ويؤكد الرصيد لدى الغير</field>
+    <field name="evidence">طابق سجلات المواقع الخارجية وحساب الأمانات بعينة مصادقات وأوامر انتقال الملكية حول إقفال الفترة.</field>
+    <field name="reference">IAS 2 / SCOR DS / COSO</field>
+    <field name="dmc_assertion">rights</field>
+    <field name="dmc_coso">activities</field>
+    <field name="dmc_risk_statement">إثبات مخزون غير مملوك أو إغفال ملكية لدى الغير</field>
+    <field name="dmc_control_design">تسجل الحيازة والملكية والموقع بشكل مستقل ويؤكد الرصيد لدى الغير</field>
+    <field name="dmc_frequency">quarterly</field>
+    <field name="dmc_control_type">detective</field>
+  </record>
+  <record id="audit_control_department_v112_sls_08" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_sls" />
+    <field name="code">SLS-08</field>
+    <field name="sequence">80</field>
+    <field name="name">اعتماد تعويض العميل والمرتجع المالي</field>
+    <field name="expectation">تربط الموافقة على المرتجع أو التعويض بالمستند الأصلي وتفصل عن الصرف</field>
+    <field name="evidence">راجع عينة إشعارات دائنة وتعويضات ومدفوعات رد؛ طابق السبب والموافقة والمرتجع أو تبرير عدم الرد المادي.</field>
+    <field name="reference">SCOR DS / COSO / IIA 2024</field>
+    <field name="dmc_assertion">authorization</field>
+    <field name="dmc_coso">activities</field>
+    <field name="dmc_risk_statement">إشعار دائن أو رد مبالغ دون مرتجع أو سبب صحيح</field>
+    <field name="dmc_control_design">تربط الموافقة على المرتجع أو التعويض بالمستند الأصلي وتفصل عن الصرف</field>
+    <field name="dmc_frequency">transaction</field>
+    <field name="dmc_control_type">preventive</field>
+  </record>
+  <record id="audit_control_department_v112_crd_09" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_crd" />
+    <field name="code">CRD-09</field>
+    <field name="sequence">90</field>
+    <field name="name">مراجعة جودة تقديرات الخسائر الائتمانية</field>
+    <field name="expectation">يوافق أصحاب الصلاحية على منهجية تقدير الخسائر وبياناتها وفرضياتها والتعديلات</field>
+    <field name="evidence">أعد احتساب عينة أعمار الذمم وتاريخ التحصيل اللاحق وفق منهجية المخصص المعتمدة؛ راجع الحساسية والتجاوزات ومواءمة المخصص.</field>
+    <field name="reference">IFRS 9 عند تطبيقه / COSO / IIA 2024</field>
+    <field name="dmc_assertion">valuation</field>
+    <field name="dmc_coso">monitoring</field>
+    <field name="dmc_risk_statement">مخصصات غير متسقة أو تقادم تصنيف الائتمان</field>
+    <field name="dmc_control_design">يوافق أصحاب الصلاحية على منهجية تقدير الخسائر وبياناتها وفرضياتها والتعديلات</field>
+    <field name="dmc_frequency">quarterly</field>
+    <field name="dmc_control_type">detective</field>
+  </record>
+  <record id="audit_control_department_v112_fin_07" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_fin" />
+    <field name="code">FIN-07</field>
+    <field name="sequence">70</field>
+    <field name="name">مراجعة قيود الأطراف ذات العلاقة والإفصاح</field>
+    <field name="expectation">تطابق الإدارة قائمة الأطراف ذات العلاقة مع العقود والدفاتر والإفصاحات بصورة مستقلة</field>
+    <field name="evidence">اقرأ قائمة الأطراف المصرّح بها وقارن عينة مع سجلات الموردين والعملاء والقيود، واختبر مبرر التقييم والإفصاح.</field>
+    <field name="reference">IFRS عند تطبيقها / COSO / IIA 2024</field>
+    <field name="dmc_assertion">presentation</field>
+    <field name="dmc_coso">information</field>
+    <field name="dmc_risk_statement">عدم تسجيل أو إفصاح معاملات أطراف ذات علاقة</field>
+    <field name="dmc_control_design">تطابق الإدارة قائمة الأطراف ذات العلاقة مع العقود والدفاتر والإفصاحات بصورة مستقلة</field>
+    <field name="dmc_frequency">quarterly</field>
+    <field name="dmc_control_type">detective</field>
+  </record>
+  <record id="audit_control_department_v112_trs_07" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_trs" />
+    <field name="code">TRS-07</field>
+    <field name="sequence">70</field>
+    <field name="name">إدارة تغيرات صلاحيات البنك ومستندات التحويل</field>
+    <field name="expectation">تراجع صلاحيات البنك وحدود التوقيع وتغييرات المستفيد بصورة مستقلة</field>
+    <field name="evidence">طابق قائمة حسابات البنك المصرح بها وسجل مستخدمي المنصة وعينة أوامر الدفع بتفويضات نافذة؛ لا تحفظ رموز الدخول.</field>
+    <field name="reference">IIA 13.6, 14.1–14.2 / COSO</field>
+    <field name="dmc_assertion">authorization</field>
+    <field name="dmc_coso">activities</field>
+    <field name="dmc_risk_statement">سيطرة منفردة أو حساب مصرفي غير مدرج</field>
+    <field name="dmc_control_design">تراجع صلاحيات البنك وحدود التوقيع وتغييرات المستفيد بصورة مستقلة</field>
+    <field name="dmc_frequency">quarterly</field>
+    <field name="dmc_control_type">detective</field>
+  </record>
+  <record id="audit_control_department_v112_ast_07" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_ast" />
+    <field name="code">AST-07</field>
+    <field name="sequence">70</field>
+    <field name="name">معاينة الأصول واختبار المؤشر الدال على الانخفاض</field>
+    <field name="expectation">تجرى معاينة دورية وتوثق حالة الأصل وقرارات الصيانة أو تقييم الانخفاض</field>
+    <field name="evidence">اختر عينة من السجل إلى الموقع وأخرى عكسية؛ راجع الأصل المعطل والمهجور وقرار القيمة الصادر من مختص.</field>
+    <field name="reference">ISO 55001 / IAS 16 عند تطبيقه / COSO</field>
+    <field name="dmc_assertion">valuation</field>
+    <field name="dmc_coso">monitoring</field>
+    <field name="dmc_risk_statement">أصل مفقود أو متوقف دون تقييم مناسب</field>
+    <field name="dmc_control_design">تجرى معاينة دورية وتوثق حالة الأصل وقرارات الصيانة أو تقييم الانخفاض</field>
+    <field name="dmc_frequency">annual</field>
+    <field name="dmc_control_type">detective</field>
+  </record>
+  <record id="audit_control_department_v112_qms_07" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_qms" />
+    <field name="code">QMS-07</field>
+    <field name="sequence">70</field>
+    <field name="name">التحقق من صلاحية أجهزة القياس والتوزيع الوثائقي</field>
+    <field name="expectation">تُراجع المعايرة قبل القياس وتتاح النسخة المعتمدة من المواصفة للمستخدم المخول</field>
+    <field name="evidence">طابق عينات فحص مع جهاز القياس وشهادة المعايرة وإصدار المواصفة وقت الفحص؛ تحقق من معالجة الفحوص المتأثرة.</field>
+    <field name="reference">ISO 9001:2026 / ISO 19011:2026 / COSO</field>
+    <field name="dmc_assertion">accuracy</field>
+    <field name="dmc_coso">activities</field>
+    <field name="dmc_risk_statement">نتيجة فحص غير موثوقة أو استخدام إصدار قديم</field>
+    <field name="dmc_control_design">تُراجع المعايرة قبل القياس وتتاح النسخة المعتمدة من المواصفة للمستخدم المخول</field>
+    <field name="dmc_frequency">quarterly</field>
+    <field name="dmc_control_type">preventive</field>
+  </record>
+  <record id="audit_control_department_v112_hse_07" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_hse" />
+    <field name="code">HSE-07</field>
+    <field name="sequence">70</field>
+    <field name="name">متابعة الحوادث المتأخرة ومشاركة العاملين</field>
+    <field name="expectation">تراجع التحقيقات وتشارك الفئات المعنية في تقييم المخاطر وتتحقق فعالية الإجراءات</field>
+    <field name="evidence">طابق عينات الحوادث وشبه الحوادث مع تقييم المخاطر وأدلة التحقيق وإغلاق الإجراءات ومشاركة العاملين دون كشف بيانات صحية.</field>
+    <field name="reference">ISO 45001 / ISO 19011:2026</field>
+    <field name="dmc_assertion">completeness</field>
+    <field name="dmc_coso">monitoring</field>
+    <field name="dmc_risk_statement">تكرار حادث بسبب معالجة شكلية أو ضعف الإبلاغ</field>
+    <field name="dmc_control_design">تراجع التحقيقات وتشارك الفئات المعنية في تقييم المخاطر وتتحقق فعالية الإجراءات</field>
+    <field name="dmc_frequency">monthly</field>
+    <field name="dmc_control_type">detective</field>
+  </record>
+  <record id="audit_control_department_v112_env_08" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_env" />
+    <field name="code">ENV-08</field>
+    <field name="sequence">80</field>
+    <field name="name">موثوقية قياس الأثر البيئي والموردين</field>
+    <field name="expectation">تحدد مصادر قياس الأثر وحدوده والمنهجية وتراجع التزام الموردين البيئي عند انطباقه</field>
+    <field name="evidence">أعد احتساب عينة مؤشرات الاستهلاك والمخلفات من سندات المصدر؛ افحص حدود القياس والتغطية ونواقص بيانات المتعاقدين.</field>
+    <field name="reference">ISO 14001 / ISO 19011:2026</field>
+    <field name="dmc_assertion">accuracy</field>
+    <field name="dmc_coso">information</field>
+    <field name="dmc_risk_statement">بيانات بيئية غير متسقة أو تجاهل آثار الخدمات المتعاقد عليها</field>
+    <field name="dmc_control_design">تحدد مصادر قياس الأثر وحدوده والمنهجية وتراجع التزام الموردين البيئي عند انطباقه</field>
+    <field name="dmc_frequency">quarterly</field>
+    <field name="dmc_control_type">detective</field>
+  </record>
+  <record id="audit_control_department_v112_it_07" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_it" />
+    <field name="code">IT-07</field>
+    <field name="sequence">70</field>
+    <field name="name">مراجعة امتيازات الأنظمة والحسابات الخدمية</field>
+    <field name="expectation">تعتمد الحسابات الخدمية والمميزة بمالك وصلاحيات محدودة ومراجعة وصول دورية</field>
+    <field name="evidence">طابق سجل الحسابات المميزة والخدمية مع طلبات النفاذ ومراجعة المالك؛ افحص حسابات المغادرين واستثناءات الوصول دون الاطلاع على الأسرار.</field>
+    <field name="reference">ISO/IEC 27001:2022 / IIA 2024 / COSO</field>
+    <field name="dmc_assertion">authorization</field>
+    <field name="dmc_coso">activities</field>
+    <field name="dmc_risk_statement">نفاذ غير مصرح أو فقد أثر قرارات الحسابات المميزة</field>
+    <field name="dmc_control_design">تعتمد الحسابات الخدمية والمميزة بمالك وصلاحيات محدودة ومراجعة وصول دورية</field>
+    <field name="dmc_frequency">quarterly</field>
+    <field name="dmc_control_type">detective</field>
+  </record>
+  <record id="audit_control_department_v112_kpi_07" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_kpi" />
+    <field name="code">KPI-07</field>
+    <field name="sequence">70</field>
+    <field name="name">مراجعة تغطية مؤشرات الإدارات ومقام القياس</field>
+    <field name="expectation">تحدد مؤشرات لكل إدارة بمقام واضح ومصدر معتمد وتقرير حالات نقص البيانات قبل تقدير الأداء</field>
+    <field name="evidence">راجع عينة بطاقات أداء عبر الموارد البشرية والشراء والمخزون والمبيعات والمالية؛ طابق سجلات المصدر وأهداف الإدارة، وتحقق من استبعاد الحالات غير المقاسة من نسبة الإنجاز.</field>
+    <field name="reference">IIA 13.6, 14.1–14.2 / COSO</field>
+    <field name="dmc_assertion">presentation</field>
+    <field name="dmc_coso">information</field>
+    <field name="dmc_risk_statement">إعلان أداء أخضر من عينة معدومة أو استبعاد إدارات</field>
+    <field name="dmc_control_design">تحدد مؤشرات لكل إدارة بمقام واضح ومصدر معتمد وتقرير حالات نقص البيانات قبل تقدير الأداء</field>
+    <field name="dmc_frequency">monthly</field>
+    <field name="dmc_control_type">detective</field>
+  </record>
+  <record id="audit_control_department_v112_cmp_07" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_cmp" />
+    <field name="code">CMP-07</field>
+    <field name="sequence">70</field>
+    <field name="name">نزاهة تعاملات الأطراف الثالثة والهدايا</field>
+    <field name="expectation">تعتمد آلية إفصاح ومراجعة التعاملات عالية المخاطر والهدايا وفق السياسة والالتزامات</field>
+    <field name="evidence">راجع سجل الإفصاحات والعقود وعينة مصروفات تمثيل، وطابق الموافقة المستقلة والاستثناءات؛ احفظ الأدلة بصورة سرية.</field>
+    <field name="reference">ISO 31000:2018 / COSO / IIA 2024</field>
+    <field name="dmc_assertion">authorization</field>
+    <field name="dmc_coso">environment</field>
+    <field name="dmc_risk_statement">رشوة أو تعارض مصالح في تعامل مورد أو وكيل</field>
+    <field name="dmc_control_design">تعتمد آلية إفصاح ومراجعة التعاملات عالية المخاطر والهدايا وفق السياسة والالتزامات</field>
+    <field name="dmc_frequency">quarterly</field>
+    <field name="dmc_control_type">detective</field>
+  </record>
+  <record id="audit_control_department_v112_fcm_20" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_fcm" />
+    <field name="code">FCM-20</field>
+    <field name="sequence">200</field>
+    <field name="name">تأمين تغييرات بيانات الأستاذ وحسابات التسوية</field>
+    <field name="expectation">تفصل الإدارة صلاحيات المحاسب والمراجع، وتوافق على تغييرات دليل الحسابات ومصفوفة التسويات</field>
+    <field name="evidence">اختبر عينة حسابات مضافة/معدلة وقيود إعادة تصنيف وتسويات فعلية، وطابق مرجع المراجعة وقطع الفترة.</field>
+    <field name="reference">IIA 13.6, 14.1–14.2 / COSO</field>
+    <field name="dmc_assertion">authorization</field>
+    <field name="dmc_coso">activities</field>
+    <field name="dmc_risk_statement">إخفاء أخطاء أو تحويل إطار التقارير بتعديل غير معتمد</field>
+    <field name="dmc_control_design">تفصل الإدارة صلاحيات المحاسب والمراجع، وتوافق على تغييرات دليل الحسابات ومصفوفة التسويات</field>
+    <field name="dmc_frequency">monthly</field>
+    <field name="dmc_control_type">detective</field>
+  </record>
+  <record id="audit_control_department_v112_con_09" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_con" />
+    <field name="code">CON-09</field>
+    <field name="sequence">90</field>
+    <field name="name">إدارة ضمانات المشاريع والالتزامات المحتملة</field>
+    <field name="expectation">تسجل الضمانات والمحتجزات ومواعيد الإفراج والمطالبات ويراجع أثرها المالي</field>
+    <field name="evidence">طابق عينة عقود ومستخلصات مع سجل الضمانات وتواريخ انتهاء وصلاحية قرار الإفراج والمبالغ الفعلية.</field>
+    <field name="reference">IFRS 15 عند تطبيقه / ISO 9001:2026 / COSO</field>
+    <field name="dmc_assertion">rights</field>
+    <field name="dmc_coso">monitoring</field>
+    <field name="dmc_risk_statement">ضمان أو احتجاز مالي منسي أو مطالبة غير محسوبة</field>
+    <field name="dmc_control_design">تسجل الضمانات والمحتجزات ومواعيد الإفراج والمطالبات ويراجع أثرها المالي</field>
+    <field name="dmc_frequency">monthly</field>
+    <field name="dmc_control_type">detective</field>
+  </record>
+  <record id="audit_control_department_v112_wlt_11" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_wlt" />
+    <field name="code">WLT-11</field>
+    <field name="sequence">110</field>
+    <field name="name">تقييم تجاوز حدود الاستثمارات والسيولة</field>
+    <field name="expectation">تراجع الأصول والاستثمارات مقابل سياسة تركّز وسيولة وموافقة مستقلة عند التجاوز</field>
+    <field name="evidence">طابق عينة أصول أو محفظة مع حدود التخصيص المعتمدة ومصدر التقييم وقرارات المعالجة؛ لا تُعد افتراضات عوائد بلا مصدر.</field>
+    <field name="reference">ISO 55001 / IFRS عند تطبيقها / COSO</field>
+    <field name="dmc_assertion">valuation</field>
+    <field name="dmc_coso">risk</field>
+    <field name="dmc_risk_statement">استثمار يفوق حد المخاطر المعتمد أو غير قابل للتقييم</field>
+    <field name="dmc_control_design">تراجع الأصول والاستثمارات مقابل سياسة تركّز وسيولة وموافقة مستقلة عند التجاوز</field>
+    <field name="dmc_frequency">monthly</field>
+    <field name="dmc_control_type">detective</field>
+  </record>
+  <record id="audit_control_department_v112_mfg_09" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_mfg" />
+    <field name="code">MFG-09</field>
+    <field name="sequence">90</field>
+    <field name="name">تغيير قوائم المواد وتكاليفها دون تخويل</field>
+    <field name="expectation">تُراجع إصدار قائمة المواد والمسارات وموافقة تغييرات الإنتاج قبل الاستخدام</field>
+    <field name="evidence">اختبر أوامر إنتاج قبل وبعد تغيير معتمد؛ طابق النسخة والكميات القياسية والفعلية وأسباب الانحرافات.</field>
+    <field name="reference">IAS 2 / ISO 9001:2026 / COSO</field>
+    <field name="dmc_assertion">accuracy</field>
+    <field name="dmc_coso">activities</field>
+    <field name="dmc_risk_statement">خلل تكلفة أو مواصفة بسبب تغيير غير معتمد</field>
+    <field name="dmc_control_design">تُراجع إصدار قائمة المواد والمسارات وموافقة تغييرات الإنتاج قبل الاستخدام</field>
+    <field name="dmc_frequency">transaction</field>
+    <field name="dmc_control_type">preventive</field>
+  </record>
+  <record id="audit_control_department_v112_tfc_12" model="dmc.audit.control">
+    <field name="process_id" ref="audit_process_tfc" />
+    <field name="code">TFC-12</field>
+    <field name="sequence">120</field>
+    <field name="name">سلامة قياس أسعار البيع والتكلفة عبر العملات</field>
+    <field name="expectation">تطابق العملة وتاريخ السعر والكمية والتكلفة المرحلة على مستوى المعاملة</field>
+    <field name="evidence">أعد احتساب عينة هوامش من الفواتير وتكلفة المبيعات والمرتجعات وأسعار صرف الترحيل؛ لا تستخدم التكلفة الحالية لإثبات هامش تاريخي.</field>
+    <field name="reference">IAS 2 / IFRS 15 عند تطبيقهما / COSO</field>
+    <field name="dmc_assertion">valuation</field>
+    <field name="dmc_coso">activities</field>
+    <field name="dmc_risk_statement">هامش مضلل بسبب تحويل خاطئ أو تكلفة غير مرتبطة</field>
+    <field name="dmc_control_design">تطابق العملة وتاريخ السعر والكمية والتكلفة المرحلة على مستوى المعاملة</field>
+    <field name="dmc_frequency">monthly</field>
+    <field name="dmc_control_type">detective</field>
+  </record>
+</odoo>

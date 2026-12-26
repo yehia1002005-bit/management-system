@@ -32,3 +32,5 @@ from . import quality_professional
 from . import quality_professional_p1
 from . import audit_qaip
 from . import risk_erm
+
+from . import department_review

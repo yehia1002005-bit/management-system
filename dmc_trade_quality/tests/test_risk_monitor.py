@@ -131,9 +131,48 @@ class TestRiskMonitor(TransactionCase):
         self.env['hr.attendance'].create({'employee_id':emp.id,'check_in':fields.Datetime.now()-timedelta(hours=30)})
         w=self.env['dmc.risk.monitor'].create({'kind':'people','department_id':d.id})
         w.action_calculate()
-        self.assertEqual(w.population,1)
+        self.assertEqual(w.population,3) # one attendance + two active employee rule checks
         self.assertEqual(w.line_ids.department_id,d)
-        self.assertNotIn(emp.name,w.line_ids.reference)
+        open_line=w.line_ids.filtered(lambda x:x.people_rule=='open_attendance')
+        job_line=w.line_ids.filtered(lambda x:x.people_rule=='employee_job')
+        self.assertEqual(open_line.count,1)
+        self.assertEqual(job_line.count,1)
+        self.assertNotIn(emp.name,' '.join(w.line_ids.mapped('reference')))
+        self.assertEqual(open_line.action_source()['res_model'],'hr.attendance')
+        self.assertIn(emp.id,self.env['hr.employee'].search(job_line.action_source()['domain']).ids)
+    def test_hr_monitor_company_privacy_and_current_source(self):
+        c=self.env.company
+        d=self.env['hr.department'].create({'name':'QA HR source privacy','company_id':c.id})
+        job=self.env['hr.job'].create({'name':'QA HR role','company_id':c.id})
+        active=self.env['hr.employee'].create({'name':'QA HR secret active','department_id':d.id,'job_id':job.id,'company_id':c.id})
+        source_user=new_test_user(self.env,login='qa_hr_112_reader',groups='base.group_user,mgmtsystem.group_mgmtsystem_viewer,hr.group_hr_manager,hr_attendance.group_hr_attendance_manager',company_id=c.id)
+        departed_user=new_test_user(self.env,login='qa_hr_112_departed',groups='base.group_user',company_id=c.id)
+        departed=self.env['hr.employee'].create({'name':'QA HR secret departed','department_id':d.id,'job_id':job.id,'company_id':c.id,'user_id':departed_user.id})
+        departed.with_context(no_wizard=True).action_archive()
+        departed.departure_date=fields.Date.today()-timedelta(days=2)
+        other=self.env['res.company'].create({'name':'QA HR other company'})
+        self.env['hr.employee'].with_company(other).create({'name':'QA outside HR employee','company_id':other.id})
+        w=self.env['dmc.risk.monitor'].with_user(source_user).create({'kind':'people','department_id':d.id})
+        w.action_calculate()
+        self.assertEqual(w.population,3) # 2 active rule checks + 1 known departure
+        signal=w.line_ids
+        self.assertEqual(signal.people_rule,'departure_access')
+        self.assertEqual(signal.count,1)
+        self.assertNotIn(departed.name,signal.reference)
+        action=signal.action_source()
+        self.assertEqual(action['res_model'],'hr.employee')
+        self.assertEqual(self.env['hr.employee'].with_context(active_test=False).search(action['domain']),departed)
+        self.assertFalse(self.env['dmc.risk.monitor'].with_user(self.viewer).search([('id','=',w.id)]))
+        self.assertFalse(self.env['dmc.risk.monitor.line'].with_user(self.viewer).search([('id','=',signal.id)]))
+        # An authorized HR source manager can view the aggregate; losing either
+        # required role must prevent access on the next request and drill-through.
+        source_user.write({'group_ids':[fields.Command.unlink(self.env.ref('hr_attendance.group_hr_attendance_manager').id)]})
+        self.env.invalidate_all()
+        if not source_user.has_group('hr_attendance.group_hr_attendance_manager'):
+            with self.assertRaises(AccessError):
+                w.with_user(source_user).read(['note'])
+            with self.assertRaises(AccessError):
+                signal.with_user(source_user).action_source()
     def test_collection_alerts_repeat_safe(self):
         l=self._entry(self.partner,100,20)
         c=self.env['dmc.collection.case'].with_user(self.manager).create({'move_line_id':l.id,'assigned_id':self.manager.id,'next_followup':self.today-timedelta(days=8),'promise_date':self.today-timedelta(days=2),'promise_amount':50,'note':'QA pending'})
@@ -325,7 +364,7 @@ class TestRiskMonitor(TransactionCase):
             self.assertEqual(set(wizard.line_ids.mapped('code')), set(codes))
             self.assertIn(label, action['name'])
             payload = json.loads(wizard.dashboard_chart_data)
-            self.assertEqual(len(payload['operations']), 2)
+            self.assertEqual(len(payload['operations']), 3 if key in ('review','risk') else 2)
             for plot in payload['operations']:
                 if not plot.get('unavailable'):
                     self.assertEqual(sum(s['count'] for s in plot['segments']), plot['total'])
@@ -334,6 +373,11 @@ class TestRiskMonitor(TransactionCase):
             wizard = model.browse(action['res_id'])
             self.assertTrue(wizard.calculated_at)
             self.assertTrue(all(row.area == area for row in wizard.line_ids))
+            charts = json.loads(wizard.dashboard_chart_data)['operations']
+            self.assertGreaterEqual(len(charts),2)
+            for plot in charts:
+                if not plot.get('unavailable'):
+                    self.assertEqual(sum(s['count'] for s in plot['segments']),plot['total'])
         action = model.action_open_workspace('overview')
         overview = model.browse(action['res_id'])
         cards = json.loads(overview.dashboard_chart_data)['cards']

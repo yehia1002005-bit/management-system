@@ -21,7 +21,8 @@
     <xpath expr="//header/button[@name='button_close']" position="attributes"><attribute name="invisible">state != 'open' or dmc_process_id</attribute></xpath>
     <xpath expr="//header/field[@name='state']" position="attributes"><attribute name="invisible">dmc_process_id</attribute></xpath>
     <xpath expr="//header" position="inside">
-      <button name="action_dmc_load" type="object" string="تحميل برنامج الاختبارات" invisible="not dmc_process_id or dmc_stage != 'plan' or line_ids" groups="mgmtsystem.group_mgmtsystem_manager"/>
+      <field name="dmc_catalog_sync_needed" invisible="1" groups="mgmtsystem.group_mgmtsystem_manager"/>
+      <button name="action_dmc_load" type="object" string="تحميل أو تحديث برنامج الاختبارات" invisible="not dmc_catalog_sync_needed" groups="mgmtsystem.group_mgmtsystem_manager"/>
       <button name="action_dmc_start" type="object" string="بدء العمل الميداني" invisible="not dmc_process_id or dmc_stage != 'plan'" groups="mgmtsystem.group_mgmtsystem_auditor" class="oe_highlight"/>
       <button name="action_dmc_submit" type="object" string="تقديم التقرير للمراجعة" invisible="not dmc_process_id or dmc_stage != 'fieldwork'" groups="mgmtsystem.group_mgmtsystem_auditor" class="oe_highlight"/>
       <button name="action_dmc_return" type="object" string="إعادة لاستكمال العمل" invisible="not dmc_process_id or dmc_stage != 'review'" groups="mgmtsystem.group_mgmtsystem_user_manager"/>

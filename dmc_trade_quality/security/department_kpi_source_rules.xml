@@ -1,0 +1,16 @@
+<odoo>
+  <record id="dmc_department_kpi_snapshot_security" model="ir.rule">
+    <field name="name">صلاحيات مصادر مؤشرات المشاريع والأصول والتصنيع (snapshot)</field>
+    <field name="model_id" ref="model_dmc_grc_review_kpi"/>
+    <field name="global" eval="True"/>
+    <field name="perm_read" eval="True"/><field name="perm_write" eval="False"/><field name="perm_create" eval="False"/><field name="perm_unlink" eval="False"/>
+    <field name="domain_force">['|',('code','not in',([] if user.env.ref('project.group_project_manager',raise_if_not_found=False) and user.has_group('project.group_project_manager') else ['CON03','CON04','CON05'])+([] if user.env.ref('maintenance.group_equipment_manager',raise_if_not_found=False) and user.has_group('maintenance.group_equipment_manager') else ['AST03','AST04','AST05'])+([] if user.env.ref('mrp.group_mrp_manager',raise_if_not_found=False) and user.has_group('mrp.group_mrp_manager') else ['MFG04','MFG05','MFG06'])),'&amp;',('review_id.dmc_stage','=','issued'),('review_id.dmc_board_reader_ids','in',[user.id])]</field>
+  </record>
+  <record id="dmc_department_kpi_target_security" model="ir.rule">
+    <field name="name">صلاحيات مصادر مؤشرات المشاريع والأصول والتصنيع (target)</field>
+    <field name="model_id" ref="model_dmc_trade_kpi_target"/>
+    <field name="global" eval="True"/>
+    <field name="perm_read" eval="True"/><field name="perm_write" eval="False"/><field name="perm_create" eval="False"/><field name="perm_unlink" eval="False"/>
+    <field name="domain_force">[('definition_id.code','not in',([] if user.env.ref('project.group_project_manager',raise_if_not_found=False) and user.has_group('project.group_project_manager') else ['CON03','CON04','CON05'])+([] if user.env.ref('maintenance.group_equipment_manager',raise_if_not_found=False) and user.has_group('maintenance.group_equipment_manager') else ['AST03','AST04','AST05'])+([] if user.env.ref('mrp.group_mrp_manager',raise_if_not_found=False) and user.has_group('mrp.group_mrp_manager') else ['MFG04','MFG05','MFG06']))]</field>
+  </record>
+</odoo>

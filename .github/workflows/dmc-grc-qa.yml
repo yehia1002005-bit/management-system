@@ -2,7 +2,7 @@ name: DMC GRC 19 Quality Gate
 
 on:
   push:
-    branches: ["dmc/grc-19.0.1.11.7-qa", "dmc/grc-19.0.1.11.8-ui-qa", "dmc/grc-19.0.1.11.9-staging-qa", "deploy/grc-19.0.1.11.9-standalone", "deploy/grc-19.0.1.11.10-standalone", "deploy/grc-19.0.1.11.11-standalone"]
+    branches: ["dmc/grc-19.0.1.11.7-qa", "dmc/grc-19.0.1.11.8-ui-qa", "dmc/grc-19.0.1.11.9-staging-qa", "deploy/grc-19.0.1.11.9-standalone", "deploy/grc-19.0.1.11.10-standalone", "deploy/grc-19.0.1.11.11-standalone", "deploy/grc-19.0.1.11.12-standalone"]
   workflow_dispatch:
 
 permissions:
@@ -30,7 +30,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/grc-deps" "$RUNNER_TEMP/grc-old"
-          git archive 6869d8a5b7ecaa9ae712c4bd047fa6074fd2ba4b | tar -x -C "$RUNNER_TEMP/grc-old"
+          git archive 237cf115b2172ec44feca1bd82e7ca16aab0e2d2 | tar -x -C "$RUNNER_TEMP/grc-old"
           docker network create grcqa
           docker volume create grcqa-data
           docker run -d --name grcqa-db --network grcqa -e POSTGRES_USER=odoo -e POSTGRES_PASSWORD=odoo -e POSTGRES_DB=postgres postgres:16
@@ -58,7 +58,7 @@ jobs:
             run_odoo "$GITHUB_WORKSPACE" -u base_external_dbsource,dmc_trade_quality,document_knowledge,document_page,document_page_approval,document_page_environment_manual,document_page_environmental_aspect,document_page_health_safety_manual,document_page_procedure,document_page_quality_manual,document_page_work_instruction,kpi,mgmtsystem,mgmtsystem_action,mgmtsystem_audit,mgmtsystem_environment,mgmtsystem_hazard,mgmtsystem_hazard_risk,mgmtsystem_health_safety,mgmtsystem_info_security_manual,mgmtsystem_information_security,mgmtsystem_kpi,mgmtsystem_manual,mgmtsystem_nonconformity,mgmtsystem_nonconformity_hr,mgmtsystem_nonconformity_repair,mgmtsystem_partner,mgmtsystem_quality,mgmtsystem_review,mgmtsystem_risk,mgmtsystem_security_event,mgmtsystem_survey --test-enable --test-tags=/dmc_trade_quality 2>&1 | tee qa-logs/result.log
           elif test "$SCENARIO" = full_settings; then
             FULL=dmc_trade_quality,document_page_approval,document_page_environment_manual,document_page_environmental_aspect,document_page_health_safety_manual,document_page_work_instruction,mgmtsystem_environment,mgmtsystem_hazard,mgmtsystem_health_safety,mgmtsystem_info_security_manual,mgmtsystem_information_security,mgmtsystem_kpi,mgmtsystem_security_event,mgmtsystem_partner,mgmtsystem_nonconformity_repair,mgmtsystem_survey
-            run_odoo "$GITHUB_WORKSPACE" -i "$FULL" --load-language=ar_001 --test-enable --test-tags=/dmc_trade_quality,/document_page_approval 2>&1 | tee qa-logs/result.log
+            run_odoo "$GITHUB_WORKSPACE" -i "$FULL,project,maintenance,mrp,hr_recruitment,hr_skills" --load-language=ar_001 --test-enable --test-tags=/dmc_trade_quality,/document_page_approval 2>&1 | tee qa-logs/result.log
           else
             run_odoo "$GITHUB_WORKSPACE" -i dmc_trade_quality --load-language=ar_001 --test-enable --test-tags=/dmc_trade_quality 2>&1 | tee qa-logs/result.log
           fi
@@ -69,7 +69,9 @@ jobs:
           matches = re.findall(r"(\d+) failed, (\d+) error\(s\) of (\d+) tests",log)
           assert matches, "No completed Odoo test summary"
           failed, errors, ran = map(int,matches[-1])
-          assert failed == errors == 0 and ran >= 84, (failed,errors,ran)
+          import os
+          expected=122 if os.environ["SCENARIO"]=="full_settings" else 106
+          assert failed == errors == 0 and ran >= expected, (failed,errors,ran,expected)
           print(f"Verified Odoo tests: {ran}, failures: {failed}, errors: {errors}")
           PYCODE
       - name: Verify actual installed configuration modules
@@ -99,6 +101,10 @@ jobs:
               if 'description' in module._fields:
                   assert 'y.alnajjar@outlook.sa' in module.description, module.name
           print("DEVELOPER METADATA VERIFIED: 32 modules; Arabic title and summary, author name only, website empty, email in description")
+          assert env["dmc.trade.kpi.definition"].search_count([])==154
+          assert env["dmc.trade.kpi.definition"].search_count([("area","=","hr")])==32
+          assert env["dmc.audit.control"].search_count([])==235
+          print("DEPARTMENT CATALOG VERIFIED: 154 unique KPI definitions and 235 audit controls")
           print("SETTINGS MODULES VERIFIED:",len(names), "installed and enabled")
           PYCODE
       - uses: actions/upload-artifact@v4

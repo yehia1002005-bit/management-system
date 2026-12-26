@@ -1,0 +1,8 @@
+<odoo>
+  <record id="dmc_review_process_coverage_company_rule" model="ir.rule">
+    <field name="name">مصفوفة مراجعة العمليات حسب الشركة</field>
+    <field name="model_id" ref="model_dmc_review_process_coverage"/>
+    <field name="global" eval="True"/>
+    <field name="domain_force">[('company_id','in',company_ids)]</field>
+  </record>
+</odoo>

@@ -1,0 +1,43 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+  <record id="hr_kpi_target_source" model="ir.rule">
+    <field name="name">حماية قراءة مؤشرات الموارد البشرية حسب اختصاص المصدر</field>
+    <field name="domain_force">['|',('definition_id.area','!=','hr'),'&amp;',('definition_id.area','in',['hr'] if user.has_group('hr.group_hr_manager') else []),('definition_id.code','not in',(['HR02','HR04','HR06','HR14','HR15','HR16'] if not user.has_group('hr_attendance.group_hr_attendance_manager') else [])+(['HR03','HR04','HR13'] if not user.has_group('hr_holidays.group_hr_holidays_manager') else [])+(['HR18','HR19','HR20'] if not (user.env.ref('hr_recruitment.group_hr_recruitment_manager',raise_if_not_found=False) and user.has_group('hr_recruitment.group_hr_recruitment_manager')) else [])+(['HR27','HR28','HR30'] if not user.has_group('account.group_account_manager') else []))]</field>
+    <field name="model_id" ref="model_dmc_trade_kpi_target" />
+    <field name="global" eval="True" />
+    <field name="perm_read" eval="True" />
+    <field name="perm_write" eval="False" />
+    <field name="perm_create" eval="False" />
+    <field name="perm_unlink" eval="False" />
+  </record>
+  <record id="hr_kpi_evidence_source" model="ir.rule">
+    <field name="name">حماية قراءة مؤشرات الموارد البشرية حسب اختصاص المصدر</field>
+    <field name="domain_force">['|',('area','!=','hr'),'&amp;',('area','in',['hr'] if user.has_group('hr.group_hr_manager') else []),('code','not in',(['HR02','HR04','HR06','HR14','HR15','HR16'] if not user.has_group('hr_attendance.group_hr_attendance_manager') else [])+(['HR03','HR04','HR13'] if not user.has_group('hr_holidays.group_hr_holidays_manager') else [])+(['HR18','HR19','HR20'] if not (user.env.ref('hr_recruitment.group_hr_recruitment_manager',raise_if_not_found=False) and user.has_group('hr_recruitment.group_hr_recruitment_manager')) else [])+(['HR27','HR28','HR30'] if not user.has_group('account.group_account_manager') else []))]</field>
+    <field name="model_id" ref="model_dmc_trade_kpi_evidence" />
+    <field name="global" eval="True" />
+    <field name="perm_read" eval="True" />
+    <field name="perm_write" eval="False" />
+    <field name="perm_create" eval="False" />
+    <field name="perm_unlink" eval="False" />
+  </record>
+  <record id="hr_kpi_review_snapshot_source" model="ir.rule">
+    <field name="name">حماية قراءة مؤشرات الموارد البشرية حسب اختصاص المصدر</field>
+    <field name="domain_force">['|','|',('definition_id.area','!=','hr'),'&amp;',('definition_id.area','in',['hr'] if user.has_group('hr.group_hr_manager') else []),('code','not in',(['HR02','HR04','HR06','HR14','HR15','HR16'] if not user.has_group('hr_attendance.group_hr_attendance_manager') else [])+(['HR03','HR04','HR13'] if not user.has_group('hr_holidays.group_hr_holidays_manager') else [])+(['HR18','HR19','HR20'] if not (user.env.ref('hr_recruitment.group_hr_recruitment_manager',raise_if_not_found=False) and user.has_group('hr_recruitment.group_hr_recruitment_manager')) else [])+(['HR27','HR28','HR30'] if not user.has_group('account.group_account_manager') else [])),'&amp;',('review_id.dmc_stage','=','issued'),('review_id.dmc_board_reader_ids','in',[user.id])]</field>
+    <field name="model_id" ref="model_dmc_grc_review_kpi" />
+    <field name="global" eval="True" />
+    <field name="perm_read" eval="True" />
+    <field name="perm_write" eval="False" />
+    <field name="perm_create" eval="False" />
+    <field name="perm_unlink" eval="False" />
+  </record>
+  <record id="hr_kpi_result_source" model="ir.rule">
+    <field name="name">حماية قراءة مؤشرات الموارد البشرية حسب اختصاص المصدر</field>
+    <field name="domain_force">['|','|',('area','!=','hr'),'&amp;',('area','in',['hr'] if user.has_group('hr.group_hr_manager') else []),('code','not in',(['HR02','HR04','HR06','HR14','HR15','HR16'] if not user.has_group('hr_attendance.group_hr_attendance_manager') else [])+(['HR03','HR04','HR13'] if not user.has_group('hr_holidays.group_hr_holidays_manager') else [])+(['HR18','HR19','HR20'] if not (user.env.ref('hr_recruitment.group_hr_recruitment_manager',raise_if_not_found=False) and user.has_group('hr_recruitment.group_hr_recruitment_manager')) else [])+(['HR27','HR28','HR30'] if not user.has_group('account.group_account_manager') else [])),'&amp;',('status','in',['restricted','no_data','blocked']),('target_set','=',False)]</field>
+    <field name="model_id" ref="model_dmc_trade_kpi_result" />
+    <field name="global" eval="True" />
+    <field name="perm_read" eval="True" />
+    <field name="perm_write" eval="False" />
+    <field name="perm_create" eval="False" />
+    <field name="perm_unlink" eval="False" />
+  </record>
+</odoo>

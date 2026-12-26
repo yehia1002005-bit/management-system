@@ -1,0 +1,16 @@
+<odoo>
+  <record id="dmc_review_snapshot_process_coverage_access" model="ir.rule">
+    <field name="name">مؤشرات مصفوفة المراجعة حسب الدور أو التفويض</field>
+    <field name="model_id" ref="model_dmc_grc_review_kpi"/>
+    <field name="global" eval="True"/>
+    <field name="perm_read" eval="True"/><field name="perm_write" eval="False"/><field name="perm_create" eval="False"/><field name="perm_unlink" eval="False"/>
+    <field name="domain_force">['|',('code','not in',[] if user.has_group('mgmtsystem.group_mgmtsystem_manager') else ['GRC18','GRC19']),'&amp;',('review_id.dmc_stage','=','issued'),('review_id.dmc_board_reader_ids','in',[user.id])]</field>
+  </record>
+  <record id="dmc_target_process_coverage_access" model="ir.rule">
+    <field name="name">أهداف مؤشرات مصفوفة المراجعة حسب الدور</field>
+    <field name="model_id" ref="model_dmc_trade_kpi_target"/>
+    <field name="global" eval="True"/>
+    <field name="perm_read" eval="True"/><field name="perm_write" eval="False"/><field name="perm_create" eval="False"/><field name="perm_unlink" eval="False"/>
+    <field name="domain_force">[('definition_id.code','not in',[] if user.has_group('mgmtsystem.group_mgmtsystem_manager') else ['GRC18','GRC19'])]</field>
+  </record>
+</odoo>

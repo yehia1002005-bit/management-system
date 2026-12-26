@@ -1,0 +1,315 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+  <record id="kpi_hr07" model="dmc.trade.kpi.definition">
+    <field name="code">HR07</field>
+    <field name="area">hr</field>
+    <field name="name">تغطية عقود الموظفين والعمال السارية</field>
+    <field name="unit">pct</field>
+    <field name="basis">snapshot</field>
+    <field name="direction">high</field>
+    <field name="formula">الموظفون والعمال النشطون ذوو عقد بدأ في أو قبل اليوم ولم ينتهِ ÷ جميع الموظفين والعمال النشطين × 100</field>
+    <field name="source">hr.employee / current_version_id.contract_date_start, contract_date_end, employee_type</field>
+    <field name="reference">ISO 30414:2025 / ISO 30409:2016</field>
+    <field name="limitation">مؤشر اكتمال تواريخ العقود الحالية وليس تحققًا قانونيًا من صحة العقد أو توقيعه؛ يستبعد أنواع المتعاقدين والطلاب والمتدربين.</field>
+  </record>
+  <record id="kpi_hr08" model="dmc.trade.kpi.definition">
+    <field name="code">HR08</field>
+    <field name="area">hr</field>
+    <field name="name">عقود منتهية لموظفين وعمال نشطين</field>
+    <field name="unit">count</field>
+    <field name="basis">snapshot</field>
+    <field name="direction">low</field>
+    <field name="formula">عدد الموظفين والعمال النشطين الذين انتهى تاريخ عقدهم قبل اليوم</field>
+    <field name="source">hr.employee.current_version_id.contract_date_end</field>
+    <field name="reference">ISO 30414:2025 / COSO</field>
+    <field name="limitation">إشارة تحتاج مراجعة التجديد أو الإنهاء؛ ليست إثباتًا لمخالفة قانونية.</field>
+  </record>
+  <record id="kpi_hr09" model="dmc.trade.kpi.definition">
+    <field name="code">HR09</field>
+    <field name="area">hr</field>
+    <field name="name">عقود تستحق التجديد خلال 30 يومًا</field>
+    <field name="unit">count</field>
+    <field name="basis">snapshot</field>
+    <field name="direction">neutral</field>
+    <field name="formula">عدد الموظفين والعمال النشطين الذين بدأت عقودهم ويحل تاريخ انتهاء عقدهم من اليوم إلى اليوم + 30 يومًا</field>
+    <field name="source">hr.employee.current_version_id.contract_date_end</field>
+    <field name="reference">ISO 30409:2016</field>
+    <field name="limitation">نافذة متابعة ثابتة لا تحل محل إشعارات تجديد العقود المحلية؛ لا يقيس تجديدات فعلية.</field>
+  </record>
+  <record id="kpi_hr10" model="dmc.trade.kpi.definition">
+    <field name="code">HR10</field>
+    <field name="area">hr</field>
+    <field name="name">ملفات العاملين دون إدارة محددة</field>
+    <field name="unit">count</field>
+    <field name="basis">snapshot</field>
+    <field name="direction">low</field>
+    <field name="formula">عدد سجلات العاملين النشطين دون إدارة في نسخة الموظف الحالية</field>
+    <field name="source">hr.employee.current_version_id.department_id</field>
+    <field name="reference">ISO 30409:2016 / COSO</field>
+    <field name="limitation">إشارة اكتمال تصنيف الهيكل فقط؛ تحقق من الاستثناءات التنظيمية المصرح بها.</field>
+  </record>
+  <record id="kpi_hr11" model="dmc.trade.kpi.definition">
+    <field name="code">HR11</field>
+    <field name="area">hr</field>
+    <field name="name">ملفات العاملين دون وظيفة محددة</field>
+    <field name="unit">count</field>
+    <field name="basis">snapshot</field>
+    <field name="direction">low</field>
+    <field name="formula">عدد سجلات العاملين النشطين دون وظيفة في النسخة الحالية</field>
+    <field name="source">hr.employee.current_version_id.job_id</field>
+    <field name="reference">ISO 30409:2016</field>
+    <field name="limitation">لا تقيس جودة الوصف الوظيفي أو شغل الشواغر المعتمدة.</field>
+  </record>
+  <record id="kpi_hr12" model="dmc.trade.kpi.definition">
+    <field name="code">HR12</field>
+    <field name="area">hr</field>
+    <field name="name">تصاريح العمل المسجلة المنتهية أو المستحقة قريبًا</field>
+    <field name="unit">count</field>
+    <field name="basis">snapshot</field>
+    <field name="direction">low</field>
+    <field name="formula">عدد العاملين النشطين ذوي تاريخ انتهاء تصريح مسجل يحل خلال 30 يومًا أو انقضى</field>
+    <field name="source">hr.employee.work_permit_expiration_date</field>
+    <field name="reference">ISO 30414:2025 / COSO</field>
+    <field name="limitation">المقام ملفات تحمل تاريخ تصريح فعلي؛ لا يفترض وجوب تصريح لكل عامل؛ فراغ البيانات ليس امتثالًا.</field>
+  </record>
+  <record id="kpi_hr13" model="dmc.trade.kpi.definition">
+    <field name="code">HR13</field>
+    <field name="area">hr</field>
+    <field name="name">طلبات الإجازة المتأخرة في الموافقة</field>
+    <field name="unit">count</field>
+    <field name="basis">snapshot</field>
+    <field name="direction">low</field>
+    <field name="formula">طلبات الإجازة التي بدأ تاريخها قبل اليوم وما زالت بانتظار الموافقة الأولى أو الثانية</field>
+    <field name="source">hr.leave.state, request_date_from</field>
+    <field name="reference">ضوابط الموافقة / ISO 30414:2025</field>
+    <field name="limitation">مجتمع القياس جميع الطلبات التي بدأ تاريخها قبل اليوم عدا الملغاة؛ تأخر القرار ليس رفضًا أو غيابًا.</field>
+  </record>
+  <record id="kpi_hr14" model="dmc.trade.kpi.definition">
+    <field name="code">HR14</field>
+    <field name="area">hr</field>
+    <field name="name">حصة سجلات الحضور ذات إدخال يدوي</field>
+    <field name="unit">pct</field>
+    <field name="basis">period</field>
+    <field name="direction">neutral</field>
+    <field name="formula">السجلات المكتملة التي سُجل دخولها أو خروجها يدويًا ÷ جميع سجلات الحضور المكتملة بتاريخ السجل داخل الفترة × 100</field>
+    <field name="source">hr.attendance.in_mode, out_mode, date</field>
+    <field name="reference">ISO 30414:2025 / COSO</field>
+    <field name="limitation">إشارة رقابية للمراجعة بالعينة لا تدل على تزوير؛ تاریخ السجل من نظام الحضور وليس عدد الموظفين.</field>
+  </record>
+  <record id="kpi_hr15" model="dmc.trade.kpi.definition">
+    <field name="code">HR15</field>
+    <field name="area">hr</field>
+    <field name="name">سجلات ساعات إضافية موجبة بانتظار الموافقة</field>
+    <field name="unit">count</field>
+    <field name="basis">snapshot</field>
+    <field name="direction">low</field>
+    <field name="formula">عدد سجلات الحضور المكتملة ذات ساعات إضافية موجبة وحالة انتظار الموافقة في آخر 30 يومًا حتى اليوم</field>
+    <field name="source">hr.attendance.overtime_hours, overtime_status</field>
+    <field name="reference">ISO 30414:2025 / COSO</field>
+    <field name="limitation">عدد سجلات الحضور لا عدد طلبات أو موظفين؛ لا يحسب ساعات العمل الإضافية المستحقة للدفع.</field>
+  </record>
+  <record id="kpi_hr16" model="dmc.trade.kpi.definition">
+    <field name="code">HR16</field>
+    <field name="area">hr</field>
+    <field name="name">ساعات إضافية موجبة معتمدة في الحضور</field>
+    <field name="unit">hour</field>
+    <field name="basis">period</field>
+    <field name="direction">neutral</field>
+    <field name="formula">مجموع validated_overtime_hours الموجبة للسجلات المكتملة بحالة معتمد وتاريخ حضور داخل الفترة</field>
+    <field name="source">hr.attendance.validated_overtime_hours, overtime_status</field>
+    <field name="reference">ISO 30414:2025</field>
+    <field name="limitation">حسب حالة الاعتماد الحالية؛ ليس تكلفة الأجر أو إثبات تسوية الرواتب؛ قد تتغير الحالة لاحقًا.</field>
+  </record>
+  <record id="kpi_hr17" model="dmc.trade.kpi.definition">
+    <field name="code">HR17</field>
+    <field name="area">hr</field>
+    <field name="name">بدايات العقود المؤرخة المسجلة في الفترة</field>
+    <field name="unit">count</field>
+    <field name="basis">period</field>
+    <field name="direction">neutral</field>
+    <field name="formula">عدد الأزواج الفريدة من الموظف وتاريخ بداية عقد في الفترة من إصدارات العقود المؤرخة النشطة</field>
+    <field name="source">hr.version.employee_id, contract_date_start</field>
+    <field name="reference">ISO 30414:2025 / ISO/TS 30421:2021</field>
+    <field name="limitation">يشمل إعادة التوظيف والعقود الجديدة ولا يمثل صافي التعيينات؛ النسخ المكررة لا تضاعف البداية؛ يعتمد على اكتمال تاريخ العقود المسجل.</field>
+  </record>
+  <record id="kpi_hr18" model="dmc.trade.kpi.definition">
+    <field name="code">HR18</field>
+    <field name="area">hr</field>
+    <field name="name">عدد الشواغر المستهدفة في التوظيف</field>
+    <field name="unit">count</field>
+    <field name="basis">snapshot</field>
+    <field name="direction">neutral</field>
+    <field name="formula">مجموع حقل هدف التوظيف للوظائف النشطة التابعة للشركة</field>
+    <field name="source">hr.job.no_of_recruitment / hr_recruitment</field>
+    <field name="reference">ISO 30409:2016 / ISO 30405:2023</field>
+    <field name="limitation">اختياري؛ يتطلب تطبيق التوظيف وصلاحية مديره. عدد مستهدف مدخل في أودو وليس اعتماد ميزانية القوى العاملة.</field>
+  </record>
+  <record id="kpi_hr19" model="dmc.trade.kpi.definition">
+    <field name="code">HR19</field>
+    <field name="area">hr</field>
+    <field name="name">طلبات التوظيف الواردة ذات وظيفة محددة</field>
+    <field name="unit">count</field>
+    <field name="basis">period</field>
+    <field name="direction">neutral</field>
+    <field name="formula">عدد طلبات التوظيف المرتبطة بوظيفة في الشركة والمُنشأة داخل الفترة، بما فيها المؤرشفة</field>
+    <field name="source">hr.applicant.create_date, job_id</field>
+    <field name="reference">ISO 30405:2023 / ISO/TS 30430:2021</field>
+    <field name="limitation">اختياري؛ وحدة القياس طلب لا مرشح فريد؛ تاريخ الاستلام في النظام لا وقت وصول خارجي.</field>
+  </record>
+  <record id="kpi_hr20" model="dmc.trade.kpi.definition">
+    <field name="code">HR20</field>
+    <field name="area">hr</field>
+    <field name="name">متوسط الأيام من تسجيل الطلب إلى مرحلة التعيين</field>
+    <field name="unit">day</field>
+    <field name="basis">period</field>
+    <field name="direction">low</field>
+    <field name="formula">متوسط الفرق بالأيام بين تاريخ إنشاء الطلب وتاريخ التعيين لسجلات المرحلة المصنفة كتعيين التي أقفلت داخل الفترة</field>
+    <field name="source">hr.applicant.create_date, date_closed, stage_id.hired_stage</field>
+    <field name="reference">ISO 30405:2023 / ISO/TS 30430:2021</field>
+    <field name="limitation">اختياري؛ مؤشر زمن مسار الطلب وليس time-to-fill من اعتماد الشاغر؛ إذا رجعت حالة المرشح أو لم ترصد التواريخ الأصلية تتغير النتيجة.</field>
+  </record>
+  <record id="kpi_hr21" model="dmc.trade.kpi.definition">
+    <field name="code">HR21</field>
+    <field name="area">hr</field>
+    <field name="name">عدد المشاركين ذوي سجلات دورات منتهية مسجلة</field>
+    <field name="unit">count</field>
+    <field name="basis">period</field>
+    <field name="direction">neutral</field>
+    <field name="formula">عدد العاملين الفريدين الذين يوجد لهم سجل دورة بتاريخ نهاية داخل الفترة وحتى اليوم</field>
+    <field name="source">hr.resume.line.employee_id, line_type_id.is_course, date_end</field>
+    <field name="reference">ISO 30422:2022 / ISO/TS 30428:2021</field>
+    <field name="limitation">اختياري؛ يعتمد على سجلات الدورات في ملف العامل؛ لا يثبت حضورًا أو كفاءة أو نسبة امتثال لخطة التدريب.</field>
+  </record>
+  <record id="kpi_hr22" model="dmc.trade.kpi.definition">
+    <field name="code">HR22</field>
+    <field name="area">hr</field>
+    <field name="name">تغطية الوظائف المعتمدة المشغولة</field>
+    <field name="unit">pct</field>
+    <field name="basis">verified</field>
+    <field name="direction">high</field>
+    <field name="formula">الوظائف المشغولة ضمن خطة معتمدة ÷ إجمالي الوظائف المعتمدة القابلة للإشغال × 100</field>
+    <field name="source">خطة القوى العاملة المعتمدة وقائمة إشغال الوظائف المطابقة</field>
+    <field name="reference">ISO 30409:2016</field>
+    <field name="limitation">يتطلب مصدرًا موثقًا واعتمادًا مستقلًا لنفس الشركة والفترة. لا يحسب تجاوز الملاك أو مجموع ساعات FTE من عدد السجلات.</field>
+  </record>
+  <record id="kpi_hr23" model="dmc.trade.kpi.definition">
+    <field name="code">HR23</field>
+    <field name="area">hr</field>
+    <field name="name">نسبة تقييمات الأداء المستحقة المنجزة في موعدها</field>
+    <field name="unit">pct</field>
+    <field name="basis">verified</field>
+    <field name="direction">high</field>
+    <field name="formula">التقييمات المستحقة والمنجزة في الموعد ÷ جميع تقييمات الأداء المستحقة بالفترة × 100</field>
+    <field name="source">Odoo Appraisals أو سجل التقييمات المعتمد / خطة الاستحقاق</field>
+    <field name="reference">ISO 30414:2025</field>
+    <field name="limitation">يقاس مجتمع الاستحقاق بما فيه المتأخر والمعلق؛ لا يخلط مع متوسط درجات التقييم. يحتاج تقريرًا معتمدًا لا يفترض توافر تطبيق Enterprise.</field>
+  </record>
+  <record id="kpi_hr24" model="dmc.trade.kpi.definition">
+    <field name="code">HR24</field>
+    <field name="area">hr</field>
+    <field name="name">الوفاء بمتطلبات التدريب الإلزامي المستحقة</field>
+    <field name="unit">pct</field>
+    <field name="basis">verified</field>
+    <field name="direction">high</field>
+    <field name="formula">متطلبات التدريب المنجزة وفق الدليل وفي الموعد ÷ جميع متطلبات التدريب المستحقة × 100</field>
+    <field name="source">مصفوفة المهارات وخطة التدريب الإلزامي وأدلة الإنجاز</field>
+    <field name="reference">ISO 30422:2022 / ISO/TS 30428:2021</field>
+    <field name="limitation">يتطلب ربط المتطلب بالعامل والوظيفة واعتماد سجل الإنجاز؛ لا يستخدم السيرة الذاتية وحدها.</field>
+  </record>
+  <record id="kpi_hr25" model="dmc.trade.kpi.definition">
+    <field name="code">HR25</field>
+    <field name="area">hr</field>
+    <field name="name">متوسط ساعات التدريب الرسمي لكل مكافئ دوام كامل</field>
+    <field name="unit">hour</field>
+    <field name="basis">verified</field>
+    <field name="direction">high</field>
+    <field name="formula">إجمالي ساعات التدريب الرسمي الموثقة ÷ متوسط مكافئ الدوام الكامل للفترة FTE</field>
+    <field name="source">تقرير حضور التدريب الفعلي وتقرير FTE المعتمد</field>
+    <field name="reference">ISO 30422:2022 / ISO/TS 30428:2021</field>
+    <field name="limitation">تتطلب ساعات فعلية ومقام FTE مطابق للفترة لا مجرد عدد الموظفين أو الدورات.</field>
+  </record>
+  <record id="kpi_hr26" model="dmc.trade.kpi.definition">
+    <field name="code">HR26</field>
+    <field name="area">hr</field>
+    <field name="name">تغطية الوظائف الحرجة بخطة تعاقب جاهزة</field>
+    <field name="unit">pct</field>
+    <field name="basis">verified</field>
+    <field name="direction">high</field>
+    <field name="formula">الوظائف الحرجة ذات بديل جاهز معتمد ÷ جميع الوظائف الحرجة المعتمدة × 100</field>
+    <field name="source">خطة التعاقب والوظائف الحرجة وقرارات الجاهزية</field>
+    <field name="reference">ISO 30414:2025 / ISO 30409:2016</field>
+    <field name="limitation">يجب توثيق مستوى الجاهزية وتاريخ صلاحية الخطة؛ لا يكفي تعيين اسم بديل.</field>
+  </record>
+  <record id="kpi_hr27" model="dmc.trade.kpi.definition">
+    <field name="code">HR27</field>
+    <field name="area">hr</field>
+    <field name="name">تكلفة القوى العاملة لكل مكافئ دوام كامل</field>
+    <field name="unit">money</field>
+    <field name="basis">verified</field>
+    <field name="direction">neutral</field>
+    <field name="formula">تكلفة القوى العاملة المعتمدة المطابقة للأستاذ ÷ متوسط FTE للفترة</field>
+    <field name="source">تقرير الرواتب والتكاليف المطابقة للأستاذ وتقارير FTE</field>
+    <field name="reference">ISO 30414:2025</field>
+    <field name="limitation">يتطلب مدير الموارد البشرية ومدير المحاسبة ومصدرًا معتمدًا؛ يعرّف نطاق التكاليف والسياسة والعملة، ولا يستخرج تكلفة من قيمة عقد أو راتب منفرد.</field>
+  </record>
+  <record id="kpi_hr28" model="dmc.trade.kpi.definition">
+    <field name="code">HR28</field>
+    <field name="area">hr</field>
+    <field name="name">نسبة بنود الرواتب المختبرة ذات فروق غير معالجة</field>
+    <field name="unit">pct</field>
+    <field name="basis">verified</field>
+    <field name="direction">low</field>
+    <field name="formula">بنود الرواتب المختبرة التي لم تعالج فروقها ÷ جميع البنود المختبرة × 100</field>
+    <field name="source">مطابقة كشف الرواتب مع الأستاذ وسجل الفروق وأدلة الاختبار</field>
+    <field name="reference">COSO / ISO 30414:2025</field>
+    <field name="limitation">يتطلب صلاحية مدير المحاسبة؛ لا يعمم نتيجة العينة على مجتمع كامل دون منهج تدقيق ولا يغير أي قيد أو راتب.</field>
+  </record>
+  <record id="kpi_hr29" model="dmc.trade.kpi.definition">
+    <field name="code">HR29</field>
+    <field name="area">hr</field>
+    <field name="name">نسبة الاستجابات الإيجابية لاستبيان ارتباط العاملين</field>
+    <field name="unit">pct</field>
+    <field name="basis">verified</field>
+    <field name="direction">neutral</field>
+    <field name="formula">عدد المستجيبين الفريدين ذوي إجابة إيجابية بحسب سياسة الاستبيان ÷ جميع المستجيبين الفريدين ذوي الإجابة الصالحة × 100</field>
+    <field name="source">ملخص استبيان مجمع مجهول الهوية، عشرة مستجيبين على الأقل</field>
+    <field name="reference">ISO 30414:2025</field>
+    <field name="limitation">يتطلب مصدرًا مجمعًا لا يمكن منه تحديد الأفراد؛ لا يسجل نصًا شخصيًا أو نتائج فردية؛ لا يعادل رضا جميع العاملين.</field>
+  </record>
+  <record id="kpi_hr30" model="dmc.trade.kpi.definition">
+    <field name="code">HR30</field>
+    <field name="area">hr</field>
+    <field name="name">إيراد المبيعات الدفتري لكل مكافئ دوام كامل</field>
+    <field name="unit">money</field>
+    <field name="basis">verified</field>
+    <field name="direction">neutral</field>
+    <field name="formula">إيراد المبيعات الدفتري المعتمد بعملة الشركة ÷ متوسط FTE للفترة</field>
+    <field name="source">الأستاذ العام بعد المطابقة وتقرير FTE المعتمد</field>
+    <field name="reference">ISO 30414:2025</field>
+    <field name="limitation">يتطلب صلاحية مدير المحاسبة؛ مؤشر إنتاجية إجمالي للشركة لا لتقييم أفراد؛ الإيراد ليس ربحًا أو مخرجات مادية.</field>
+  </record>
+  <record id="kpi_hr31" model="dmc.trade.kpi.definition">
+    <field name="code">HR31</field>
+    <field name="area">hr</field>
+    <field name="name">تغطية مراجعة عدالة الأجور وفق الخطة</field>
+    <field name="unit">pct</field>
+    <field name="basis">verified</field>
+    <field name="direction">high</field>
+    <field name="formula">مجموعات الوظائف التي استكملت مراجعة سياسة الأجور بالموعد ÷ مجموعات الوظائف المشمولة بخطة المراجعة المستحقة × 100</field>
+    <field name="source">خطة مراجعة الأجور ومجموعات الوظائف وملخص القرارات المعتمدة</field>
+    <field name="reference">ISO 30414:2025 / COSO</field>
+    <field name="limitation">قياس إنجاز إجراء رقابي وليس دليل انعدام فجوة الأجور أو الامتثال القانوني؛ لا يتضمن رواتب أفراد.</field>
+  </record>
+  <record id="kpi_hr32" model="dmc.trade.kpi.definition">
+    <field name="code">HR32</field>
+    <field name="area">hr</field>
+    <field name="name">تغطية ضوابط اكتمال ملفات العاملين النظامية</field>
+    <field name="unit">pct</field>
+    <field name="basis">verified</field>
+    <field name="direction">high</field>
+    <field name="formula">ملفات العاملين التي استوفت ضوابط الملف القانونية المعتمدة ÷ ملفات العاملين المشمولة بنطاق الفحص × 100</field>
+    <field name="source">سجل متطلبات التوظيف المحلية وقائمة اختبار ملفات العاملين</field>
+    <field name="reference">ISO 30414:2025 / COSO</field>
+    <field name="limitation">التغطية وفق القانون والسياسات المحلية التي تعتمدها الشركة؛ لا تجمع وثائق الهوية أو الإقامات في دليل KPI؛ استخدم نتيجة مجمعة من فحص مصرح به.</field>
+  </record>
+</odoo>

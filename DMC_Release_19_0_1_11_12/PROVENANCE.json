@@ -1,7 +1,7 @@
 {
-  "version": "19.0.1.11.11",
-  "status": "localized visual identity staging candidate",
-  "based_on_commit": "d95cdbc91d95330066df2074e7be69b086f2ce86",
+  "version": "19.0.1.11.12",
+  "status": "departmental KPI and audit/control staging candidate",
+  "based_on_commit": "237cf115b2172ec44feca1bd82e7ca16aab0e2d2",
   "module_count": 32,
   "configuration_visible_modules": [
     "document_page_approval",
@@ -58,7 +58,7 @@
     "dmc_trade_quality": {
       "name": "إدارة الجودة والأداء والتدقيق المؤسسي",
       "summary": "إدارة التدقيق الداخلي والمراجعة الإدارية والمخاطر والامتثال والرقابة المالية والجودة ومؤشرات الأداء من خلال لوحات متابعة مترابطة مع أودو.",
-      "version": "19.0.1.11.11",
+      "version": "19.0.1.11.12",
       "author": "Yahya alnajjar",
       "maintainer": "Yahya alnajjar <y.alnajjar@outlook.sa>",
       "website": "",
@@ -522,196 +522,208 @@
     "package_differences": "Arabic catalog, localized version metadata and description page; upstream approval business logic unchanged."
   },
   "previous_release_qa": {
-    "run_id": 51871715732,
+    "run_id": 51986655580,
     "clean": 84,
     "upgrade": 84,
     "full_settings": 100,
     "errors": 0,
     "metadata_modules": 32,
-    "settings": 19,
-    "local_runtime": "successful actual unattended scheduler and three app details, Arabic settings"
+    "settings": 19
   },
-  "previous_release_commit": "6869d8a5b7ecaa9ae712c4bd047fa6074fd2ba4b",
-  "previous_release_branch": "deploy/grc-19.0.1.11.10-standalone",
-  "base_standalone_commit": "d4d3a234e9439f37afaa1d47b6002dd5a0f1ce72",
+  "previous_release_commit": "237cf115b2172ec44feca1bd82e7ca16aab0e2d2",
+  "previous_release_branch": "deploy/grc-19.0.1.11.11-standalone",
+  "base_standalone_commit": "237cf115b2172ec44feca1bd82e7ca16aab0e2d2",
   "module_metadata": {
     "base_external_dbsource": {
       "version": "19.0.1.0.3",
-      "previous_version": "19.0.1.0.2",
+      "previous_version": "19.0.1.0.3",
       "license": "LGPL-3"
     },
     "dmc_trade_quality": {
-      "version": "19.0.1.11.11",
-      "previous_version": "19.0.1.11.10",
+      "version": "19.0.1.11.12",
+      "previous_version": "19.0.1.11.11",
       "license": "AGPL-3"
     },
     "document_knowledge": {
       "version": "19.0.1.0.3",
-      "previous_version": "19.0.1.0.2",
+      "previous_version": "19.0.1.0.3",
       "license": "AGPL-3"
     },
     "document_page": {
       "version": "19.0.1.0.5",
-      "previous_version": "19.0.1.0.4",
+      "previous_version": "19.0.1.0.5",
       "license": "AGPL-3"
     },
     "document_page_approval": {
       "version": "19.0.1.0.3",
-      "previous_version": "19.0.1.0.2",
+      "previous_version": "19.0.1.0.3",
       "license": "AGPL-3"
     },
     "document_page_environment_manual": {
       "version": "19.0.1.0.4",
-      "previous_version": "19.0.1.0.3",
+      "previous_version": "19.0.1.0.4",
       "license": "AGPL-3"
     },
     "document_page_environmental_aspect": {
       "version": "19.0.1.0.4",
-      "previous_version": "19.0.1.0.3",
+      "previous_version": "19.0.1.0.4",
       "license": "AGPL-3"
     },
     "document_page_health_safety_manual": {
       "version": "19.0.1.0.4",
-      "previous_version": "19.0.1.0.3",
+      "previous_version": "19.0.1.0.4",
       "license": "AGPL-3"
     },
     "document_page_procedure": {
       "version": "19.0.1.0.4",
-      "previous_version": "19.0.1.0.3",
+      "previous_version": "19.0.1.0.4",
       "license": "AGPL-3"
     },
     "document_page_quality_manual": {
       "version": "19.0.1.0.4",
-      "previous_version": "19.0.1.0.3",
+      "previous_version": "19.0.1.0.4",
       "license": "AGPL-3"
     },
     "document_page_work_instruction": {
       "version": "19.0.1.0.4",
-      "previous_version": "19.0.1.0.3",
+      "previous_version": "19.0.1.0.4",
       "license": "AGPL-3"
     },
     "kpi": {
       "version": "19.0.1.0.4",
-      "previous_version": "19.0.1.0.3",
+      "previous_version": "19.0.1.0.4",
       "license": "AGPL-3"
     },
     "mgmtsystem": {
       "version": "19.0.1.2.4",
-      "previous_version": "19.0.1.2.3",
+      "previous_version": "19.0.1.2.4",
       "license": "AGPL-3"
     },
     "mgmtsystem_action": {
       "version": "19.0.1.0.5",
-      "previous_version": "19.0.1.0.4",
+      "previous_version": "19.0.1.0.5",
       "license": "AGPL-3"
     },
     "mgmtsystem_audit": {
       "version": "19.0.1.0.5",
-      "previous_version": "19.0.1.0.4",
+      "previous_version": "19.0.1.0.5",
       "license": "AGPL-3"
     },
     "mgmtsystem_environment": {
       "version": "19.0.1.0.4",
-      "previous_version": "19.0.1.0.3",
+      "previous_version": "19.0.1.0.4",
       "license": "AGPL-3"
     },
     "mgmtsystem_hazard": {
       "version": "19.0.2.0.4",
-      "previous_version": "19.0.2.0.3",
+      "previous_version": "19.0.2.0.4",
       "license": "AGPL-3"
     },
     "mgmtsystem_hazard_risk": {
       "version": "19.0.2.0.4",
-      "previous_version": "19.0.2.0.3",
+      "previous_version": "19.0.2.0.4",
       "license": "AGPL-3"
     },
     "mgmtsystem_health_safety": {
       "version": "19.0.1.0.4",
-      "previous_version": "19.0.1.0.3",
+      "previous_version": "19.0.1.0.4",
       "license": "AGPL-3"
     },
     "mgmtsystem_info_security_manual": {
       "version": "19.0.1.0.4",
-      "previous_version": "19.0.1.0.3",
+      "previous_version": "19.0.1.0.4",
       "license": "AGPL-3"
     },
     "mgmtsystem_information_security": {
       "version": "19.0.1.0.4",
-      "previous_version": "19.0.1.0.3",
+      "previous_version": "19.0.1.0.4",
       "license": "AGPL-3"
     },
     "mgmtsystem_kpi": {
       "version": "19.0.1.0.3",
-      "previous_version": "19.0.1.0.2",
+      "previous_version": "19.0.1.0.3",
       "license": "AGPL-3"
     },
     "mgmtsystem_manual": {
       "version": "19.0.1.0.6",
-      "previous_version": "19.0.1.0.5",
+      "previous_version": "19.0.1.0.6",
       "license": "AGPL-3"
     },
     "mgmtsystem_nonconformity": {
       "version": "19.0.1.2.3",
-      "previous_version": "19.0.1.2.2",
+      "previous_version": "19.0.1.2.3",
       "license": "AGPL-3"
     },
     "mgmtsystem_nonconformity_hr": {
       "version": "19.0.1.0.5",
-      "previous_version": "19.0.1.0.4",
+      "previous_version": "19.0.1.0.5",
       "license": "AGPL-3"
     },
     "mgmtsystem_nonconformity_repair": {
       "version": "19.0.1.0.4",
-      "previous_version": "19.0.1.0.3",
+      "previous_version": "19.0.1.0.4",
       "license": "AGPL-3"
     },
     "mgmtsystem_partner": {
       "version": "19.0.1.0.3",
-      "previous_version": "19.0.1.0.2",
+      "previous_version": "19.0.1.0.3",
       "license": "AGPL-3"
     },
     "mgmtsystem_quality": {
       "version": "19.0.1.0.4",
-      "previous_version": "19.0.1.0.3",
+      "previous_version": "19.0.1.0.4",
       "license": "AGPL-3"
     },
     "mgmtsystem_review": {
       "version": "19.0.1.2.5",
-      "previous_version": "19.0.1.2.4",
+      "previous_version": "19.0.1.2.5",
       "license": "AGPL-3"
     },
     "mgmtsystem_risk": {
       "version": "19.0.1.0.4",
-      "previous_version": "19.0.1.0.3",
+      "previous_version": "19.0.1.0.4",
       "license": "AGPL-3"
     },
     "mgmtsystem_security_event": {
       "version": "19.0.2.0.3",
-      "previous_version": "19.0.2.0.2",
+      "previous_version": "19.0.2.0.3",
       "license": "AGPL-3"
     },
     "mgmtsystem_survey": {
       "version": "19.0.1.0.3",
-      "previous_version": "19.0.1.0.2",
+      "previous_version": "19.0.1.0.3",
       "license": "AGPL-3"
     }
   },
   "qa": {
-    "static_validation": "passed: Arabic names and summaries in 32 manifests, six new icons, unchanged technical identifiers, license, dependency and operational files except release version",
-    "runtime": "pending"
+    "static_validation": "passed: Python/XML manifests & unique catalog codes, zero duplicate add-on directories",
+    "runtime": "independent Odoo 19 Community with PostgreSQL 16.2; 122/122 full clean with project/maintenance/MRP/recruitment/skills, 106/106 prior full 1.11.11 retained upgrade. Browser details in QA_RESULTS_AR.md.",
+    "company_odoosh_staging": "not executed"
   },
-  "previous_release_zip_sha256": "9a5d8ceda1006ffb3cfb789f025cd959aaccb4957e7ce40f92efa890d3d6fa5b",
+  "previous_release_zip_sha256": "6a2131a3fb6756620c6c3e64afb7287ae1e164a669a0a57edfd298dd4ecb4a33",
   "payload_integrity": {
-    "file_count_excluding_provenance": 1797,
-    "algorithm": "SHA-256 of UTF-8 lines <hex sha256>  <relative path>\\n, path-sorted, excluding PROVENANCE.json",
-    "digest": "d917a4dac9fbec19a7bd79b9c7146e34985f482154fe2f5e7f7bbd79455c3a5a"
+    "file_count_excluding_provenance": 1820,
+    "algorithm": "SHA-256 of UTF-8 lines <hex sha256>  <relative path>\n, path-sorted, excluding PROVENANCE.json",
+    "digest": "16b5261cfddf3bf3131759511cbfb2021a5ba155419f5f9e278272d82be58490"
   },
-  "display_icon_replacements": [
-    "base_external_dbsource",
-    "dmc_trade_quality",
-    "document_page",
-    "document_page_approval",
-    "kpi",
-    "mgmtsystem_nonconformity_repair"
-  ]
+  "optional_odoo_sources_tested": [
+    "project",
+    "maintenance",
+    "mrp",
+    "hr_recruitment",
+    "hr_skills"
+  ],
+  "departmental_coverage": {
+    "definitions": 154,
+    "HR_definitions": 32,
+    "control_test_templates": 235,
+    "HR_control_templates": 26,
+    "domains": 26,
+    "dashboards": 18,
+    "new_native_readers": 55,
+    "new_independent_evidence_definitions": 11,
+    "new_manual_control_templates": 48,
+    "HR_monitor_checks": 4,
+    "management_review_process_scope": "active catalogue filtered by company sectors"
+  }
 }

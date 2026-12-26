@@ -4,11 +4,12 @@
 from math import isfinite
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError, ValidationError
-from .performance import GROUPS
+from .performance import GROUPS, kpi_has_source_access
+from .hr_kpi import HR_EVIDENCE_COMPONENTS, HR_EVIDENCE_PERCENTAGES
 from .audit import guard_initial_defaults
 
 FINANCE_CODES = {'INV05', 'INV06', 'COL05', 'FIN07'}
-PCT_CODES = {'INV04', 'HR04', 'HR05', 'SAL05', 'PUR06', 'TRA04'}
+PCT_CODES = {'INV04', 'HR04', 'HR05', 'SAL05', 'PUR06', 'TRA04'} | HR_EVIDENCE_PERCENTAGES
 APPROVER = 'mgmtsystem.group_mgmtsystem_user_manager'
 METRICS = {
     'INV04': ('بنود الجرد المطابقة للتوقع وفق السماحية المعتمدة', 'إجمالي البنود التي جرى عدّها فعليًا'),
@@ -26,6 +27,7 @@ METRICS = {
     'COL05': ('متوسط الذمم التجارية الافتتاحية والختامية × أيام الفترة', 'صافي الفواتير الآجلة بعملة الشركة شامل الضرائب'),
     'FIN07': ('قيمة المخزون الختامية الدفترية من الحسابات المعتمدة', 'لا ينطبق'),
 }
+METRICS.update(HR_EVIDENCE_COMPONENTS)
 
 class KPIEvidence(models.Model):
     _name = 'dmc.trade.kpi.evidence'
@@ -76,6 +78,8 @@ class KPIEvidence(models.Model):
                 raise ValidationError('هذا المؤشر ليس من المؤشرات التي تقبل مصدرًا معتمدًا.')
             if r.company_id not in self.env.companies or not self.env.user.has_group(GROUPS[r.area]):
                 raise AccessError('يلزم أن تكون مديرًا للتطبيق المصدر ولديك صلاحية الشركة.')
+            if r.area == 'hr' and not kpi_has_source_access(self.env.user, r.definition_id):
+                raise AccessError('صلاحية مصادر الموارد البشرية الأصلية مطلوبة.')
             if r.code in FINANCE_CODES and not self.env.user.has_group('account.group_account_manager'):
                 raise AccessError('يلزم اختصاص مدير المحاسبة لمراجعة القياس المالي.')
 
@@ -170,6 +174,10 @@ class KPIEvidence(models.Model):
         num,den,n=self._native_inputs() if self.code in FINANCE_CODES else (self.numerator,self.denominator,self.sample_count)
         if not all(isfinite(v) for v in (num,den)) or den<=0 or num<0 or n<=0:
             raise ValidationError('يلزم مقام موجب، بسط غير سالب، وعدد حقيقي من سجلات المصدر.')
+        if self.code in {'HR22','HR23','HR24','HR26','HR28','HR31','HR32'} and (num!=int(num) or den!=int(den) or n!=int(den)):
+            raise ValidationError('يلزم عدد صحيح للبسط والمقام وتطابق عدد سجلات المجتمع مع المقام في مؤشرات التغطية.')
+        if self.code == 'HR29' and (n < 10 or den < 10 or den != int(den) or num != int(num) or n != int(den)):
+            raise ValidationError('يلزم عشرة مستجيبين فريدين على الأقل وبيانات مجمعة مجهولة الهوية فقط.')
         if self.code in PCT_CODES-{'HR05'} and num>den:
             raise ValidationError('البسط لا يجوز أن يتجاوز المقام لهذا المؤشر.')
         value=num/den*(100 if self.code in PCT_CODES else 1)

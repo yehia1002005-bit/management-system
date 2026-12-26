@@ -39,13 +39,51 @@ class TestCorporateAudit(TransactionCase):
         a.write({'dmc_summary':'QA conclusion, limited scope','dmc_actual_hours':18,'dmc_hours_evidence':'QA time record'})
     def test_01_catalog_and_plan(self):
         self.assertEqual(self.env['dmc.audit.process'].search_count([]),26)
-        self.assertEqual(self.env['dmc.audit.control'].search_count([]),187)
-        self.assertEqual(len(self.audit.line_ids),7)
+        self.assertEqual(self.env['dmc.audit.control'].search_count([]),235)
+        self.assertEqual(len(self.audit.line_ids),9)
         self.assertEqual(self.audit.dmc_risk_score,20)
         self.assertEqual(self.audit.dmc_risk_level,'critical')
         with self.assertRaises(AccessError):self.program.action_approve()
         with self.assertRaises(ValidationError):self.audit.with_user(self.auditor).action_dmc_start()
         with self.assertRaises(ValidationError):self.audit.action_dmc_load()
+    def _add_catalog_control(self, suffix):
+        return self.env['dmc.audit.control'].create({'process_id':self.process.id,
+            'code':'QA-SYNC-'+suffix,'name':'QA control added after initial load',
+            'expectation':'QA approved criterion','evidence':'QA evidence testing',
+            'reference':'QA synthetic control'})
+    def test_catalog_update_preserves_draft_lines_and_approved_scope(self):
+        old=self.audit.line_ids
+        first=self._add_catalog_control('DRAFT')
+        self.assertTrue(self.audit.dmc_catalog_sync_needed)
+        with self.assertRaises(ValidationError):
+            self.program.with_user(self.reviewer).action_approve()
+        self.audit.action_dmc_load()
+        self.assertEqual(self.audit.line_ids-old,self.audit.line_ids.filtered(lambda l:l.dmc_control_id==first))
+        self.assertEqual(old,self.audit.line_ids & old)
+        self.assertFalse(self.audit.dmc_catalog_sync_needed)
+        self.program.with_user(self.reviewer).action_approve()
+        frozen=self.audit.line_ids
+        second=self._add_catalog_control('AFTER-APPROVAL')
+        self.assertFalse(self.audit.dmc_catalog_sync_needed)
+        with self.assertRaises(ValidationError):
+            self.audit.action_dmc_load()
+        self.audit.with_user(self.auditor).action_dmc_start()
+        self.assertEqual(self.audit.line_ids,frozen)
+        self.assertNotIn(second,self.audit.line_ids.dmc_control_id)
+        self.assertEqual(self.audit.dmc_stage,'fieldwork')
+    def test_department_catalog_hr_and_sector_coverage(self):
+        new=self.env['dmc.audit.control'].search([('code','in',[
+            'HRM-%02d'%n for n in range(7,27)])])
+        self.assertEqual(len(new),20)
+        self.assertEqual(new.process_id,self.env.ref('dmc_trade_quality.audit_process_hrm'))
+        self.assertTrue(all(c.dmc_risk_statement and c.dmc_control_design and c.dmc_assertion
+                            and c.dmc_frequency and c.evidence and 'ISO 30414:2025' in c.reference
+                            for c in new))
+        self.assertFalse(new.filtered('dmc_analysis_rule'))
+        refs=self.env['ir.model.data'].search([('module','=','dmc_trade_quality'),
+            ('name','=like','audit_control_department_v112_%')])
+        self.assertEqual(len(refs),48)
+        self.assertEqual(len(self.env['dmc.audit.control'].browse(refs.mapped('res_id')).process_id),26)
     def test_controlled_audit_conversion_guards_effective_state(self):
         model=self.env['mgmtsystem.audit']
         legacy=model.create({'name':'QA legacy conversion','date':fields.Datetime.now(),'company_id':self.env.company.id})
@@ -256,9 +294,9 @@ class TestCorporateAudit(TransactionCase):
         review=self.env['mgmtsystem.review'].create({'name':'QA management review','date':fields.Datetime.now(),'company_id':c.id,'dmc_managed':True,'dmc_period_from':today.replace(day=1),'dmc_period_to':today,'dmc_reviewer_id':chair.id,'user_ids':[fields.Command.set([chair.id,self.env.uid])],'dmc_audit_ids':[fields.Command.set(a.ids)],'dmc_risk_ids':[fields.Command.set(self.program.dmc_risk_ids.ids)],'dmc_input_notes':'QA actual inputs','dmc_board_ref':'QA minutes','dmc_board_file':base64.b64encode(b'QA only, no real governance approval'),'conclusion':'QA conclusion'})
         review.write(dict({name:"QA synthetic evidence only" for name in review._structured_inputs},dmc_unscheduled_reason="QA unscheduled test"))
         review.action_dmc_snapshot()
-        self.assertEqual(len(review.dmc_snapshot_ids),88)
+        self.assertEqual(len(review.dmc_snapshot_ids),154)
         snapshot_codes = review.dmc_snapshot_ids.mapped('code')
-        self.assertEqual(len(set(snapshot_codes)),88)
+        self.assertEqual(len(set(snapshot_codes)),154)
         self.assertEqual(set(snapshot_codes),set(self.env['dmc.trade.kpi.definition'].search([]).mapped('code')))
         self.assertTrue({f'QMS{i:02d}' for i in range(1,7)} | {f'CTL{i:02d}' for i in range(1,7)} <= set(snapshot_codes))
         result=review.dmc_snapshot_ids.filtered(lambda l:l.code=='GRC02')

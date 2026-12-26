@@ -1,0 +1,363 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<odoo noupdate="1">
+  <record id="kpi_department_inv08" model="dmc.trade.kpi.definition">
+    <field name="code">INV08</field>
+    <field name="area">inventory</field>
+    <field name="unit">count</field>
+    <field name="basis">snapshot</field>
+    <field name="direction">low</field>
+    <field name="name">مواضع المخزون المتأخرة عن الجرد المجدول</field>
+    <field name="formula">عدد سجلات المخزون الموجب المملوك في مواقع داخلية التي لها تاريخ جرد سابق لليوم</field>
+    <field name="source">stock.quant.inventory_date</field>
+    <field name="limitation">لا يمثل عدد الأصناف أو دقة الجرد؛ يستثني المواقع بلا موعد جرد.</field>
+    <field name="reference">SCOR DS / COSO</field>
+  </record>
+  <record id="kpi_department_inv09" model="dmc.trade.kpi.definition">
+    <field name="code">INV09</field>
+    <field name="area">inventory</field>
+    <field name="unit">count</field>
+    <field name="basis">snapshot</field>
+    <field name="direction">neutral</field>
+    <field name="name">بنود جرد مسجلة ولم تطبق</field>
+    <field name="formula">عدد سجلات المخزون المملوك في المواقع الداخلية التي تم تحديد كمية الجرد عليها</field>
+    <field name="source">stock.quant.inventory_quantity_set</field>
+    <field name="limitation">لقطة عمل معلّق؛ لا يثبت فرق الجرد قبل تطبيقه.</field>
+    <field name="reference">SCOR DS / COSO</field>
+  </record>
+  <record id="kpi_department_inv10" model="dmc.trade.kpi.definition">
+    <field name="code">INV10</field>
+    <field name="area">inventory</field>
+    <field name="unit">pct</field>
+    <field name="basis">snapshot</field>
+    <field name="direction">neutral</field>
+    <field name="name">نسبة مواضع المخزون الموجب ذات حجوزات</field>
+    <field name="formula">سجلات المخزون الموجب المملوك ذات حجز موجب ÷ جميع سجلات المخزون الموجب المملوك في المواقع الداخلية × 100</field>
+    <field name="source">stock.quant.reserved_quantity</field>
+    <field name="limitation">نسبة سجلات لا نسبة كميات ولا قيمة؛ لا تجمع وحدات مختلفة.</field>
+    <field name="reference">SCOR DS / COSO</field>
+  </record>
+  <record id="kpi_department_sal07" model="dmc.trade.kpi.definition">
+    <field name="code">SAL07</field>
+    <field name="area">sales</field>
+    <field name="unit">count</field>
+    <field name="basis">snapshot</field>
+    <field name="direction">low</field>
+    <field name="name">عروض الأسعار المفتوحة المنتهية</field>
+    <field name="formula">عدد عروض الأسعار في المسودة أو المرسلة التي لها تاريخ صلاحية قبل اليوم</field>
+    <field name="source">sale.order.validity_date</field>
+    <field name="limitation">حسب الصلاحية المسجلة الحالية؛ يستثني العروض بلا موعد.</field>
+    <field name="reference">SCOR DS / COSO</field>
+  </record>
+  <record id="kpi_department_sal08" model="dmc.trade.kpi.definition">
+    <field name="code">SAL08</field>
+    <field name="area">sales</field>
+    <field name="unit">count</field>
+    <field name="basis">snapshot</field>
+    <field name="direction">neutral</field>
+    <field name="name">أوامر البيع الجاهزة للفوترة</field>
+    <field name="formula">عدد أوامر البيع المؤكدة المصنفة في أودو بأنها بانتظار الفوترة</field>
+    <field name="source">sale.order.invoice_status</field>
+    <field name="limitation">لا يفيد أن موعد إصدار الفاتورة قد انقضى؛ يخضع لسياسة فوترة الصنف.</field>
+    <field name="reference">SCOR DS / COSO</field>
+  </record>
+  <record id="kpi_department_sal09" model="dmc.trade.kpi.definition">
+    <field name="code">SAL09</field>
+    <field name="area">sales</field>
+    <field name="unit">pct</field>
+    <field name="basis">snapshot</field>
+    <field name="direction">low</field>
+    <field name="name">نسبة عروض الأسعار المفتوحة بلا تاريخ صلاحية</field>
+    <field name="formula">العروض المفتوحة بلا تاريخ صلاحية ÷ جميع العروض المفتوحة × 100</field>
+    <field name="source">sale.order.validity_date</field>
+    <field name="limitation">إشارة جودة البيانات؛ لا تثبت مخالفة ما لم تعتمد الشركة سياسة الصلاحية.</field>
+    <field name="reference">COSO / SCOR DS</field>
+  </record>
+  <record id="kpi_department_pur07" model="dmc.trade.kpi.definition">
+    <field name="code">PUR07</field>
+    <field name="area">purchase</field>
+    <field name="unit">hour</field>
+    <field name="basis">period</field>
+    <field name="direction">low</field>
+    <field name="name">متوسط زمن إنشاء طلب الشراء حتى اعتماده</field>
+    <field name="formula">متوسط ساعات إنشاء سجل طلب السعر إلى تاريخ اعتماد أمر الشراء خلال الفترة</field>
+    <field name="source">purchase.order.create_date / date_approve</field>
+    <field name="limitation">زمن تقويمي داخل أودو؛ ليس مدة اختيار المورد أو استلام البضاعة. لا يحتسب تواريخ غير متسقة.</field>
+    <field name="reference">SCOR DS</field>
+  </record>
+  <record id="kpi_department_pur08" model="dmc.trade.kpi.definition">
+    <field name="code">PUR08</field>
+    <field name="area">purchase</field>
+    <field name="unit">count</field>
+    <field name="basis">snapshot</field>
+    <field name="direction">neutral</field>
+    <field name="name">أوامر الشراء بانتظار فواتير الموردين</field>
+    <field name="formula">عدد أوامر الشراء المؤكدة بحالة انتظار الفاتورة في أودو</field>
+    <field name="source">purchase.order.invoice_status</field>
+    <field name="limitation">لا يعني تأخر المورد؛ يتأثر بسياسة الفوترة والكميات المستلمة.</field>
+    <field name="reference">SCOR DS / COSO</field>
+  </record>
+  <record id="kpi_department_pur09" model="dmc.trade.kpi.definition">
+    <field name="code">PUR09</field>
+    <field name="area">purchase</field>
+    <field name="unit">pct</field>
+    <field name="basis">period</field>
+    <field name="direction">neutral</field>
+    <field name="name">نسبة أوامر الشراء دون تأكيد استلام المورد للأمر</field>
+    <field name="formula">أوامر الشراء المعتمدة خلال الفترة التي لا تحمل علامة إقرار المورد بالاستلام وقت القياس ÷ جميع المعتمدة خلال الفترة × 100</field>
+    <field name="source">purchase.order.acknowledged</field>
+    <field name="limitation">علامة تشغيلية قابلة للتحديث؛ لا تثبت عدم تواصل المورد ولا التأخر.</field>
+    <field name="reference">SCOR DS</field>
+  </record>
+  <record id="kpi_department_log06" model="dmc.trade.kpi.definition">
+    <field name="code">LOG06</field>
+    <field name="area">logistics</field>
+    <field name="unit">hour</field>
+    <field name="basis">period</field>
+    <field name="direction">low</field>
+    <field name="name">متوسط دورة حركة التسليم</field>
+    <field name="formula">متوسط ساعات إنشاء حركة التسليم إلى تنفيذها خلال الفترة</field>
+    <field name="source">stock.picking.create_date / date_done</field>
+    <field name="limitation">زمن الحركة المخزنية لا زمن التسليم من قبول العميل إلى إثبات الاستلام.</field>
+    <field name="reference">SCOR DS</field>
+  </record>
+  <record id="kpi_department_log07" model="dmc.trade.kpi.definition">
+    <field name="code">LOG07</field>
+    <field name="area">logistics</field>
+    <field name="unit">count</field>
+    <field name="basis">period</field>
+    <field name="direction">neutral</field>
+    <field name="name">حركات استرجاع العملاء المنجزة المرتبطة بتسليم</field>
+    <field name="formula">عدد حركات الاستلام المكتملة من موقع عميل إلى موقع داخلي أو عبور والمرتبطة بتسليم صادر أصلي</field>
+    <field name="source">stock.picking.return_id</field>
+    <field name="limitation">يقتصر على حركات أودو المرتبطة بمرجع الاسترجاع؛ لا يمثل معدل إرجاع المنتج.</field>
+    <field name="reference">SCOR DS Return</field>
+  </record>
+  <record id="kpi_department_log08" model="dmc.trade.kpi.definition">
+    <field name="code">LOG08</field>
+    <field name="area">logistics</field>
+    <field name="unit">count</field>
+    <field name="basis">snapshot</field>
+    <field name="direction">low</field>
+    <field name="name">تسليمات تنتظر توافر البضاعة أو عملية سابقة</field>
+    <field name="formula">عدد حركات التسليم المفتوحة المؤكدة بحالة انتظار المخزون أو عملية أخرى</field>
+    <field name="source">stock.picking.state</field>
+    <field name="limitation">مجتمع القياس حركات التسليم غير المسودة وغير الملغاة وغير المكتملة؛ لا يمثل عدد أوامر العملاء.</field>
+    <field name="reference">SCOR DS</field>
+  </record>
+  <record id="kpi_department_tra07" model="dmc.trade.kpi.definition">
+    <field name="code">TRA07</field>
+    <field name="area">transport</field>
+    <field name="unit">count</field>
+    <field name="basis">snapshot</field>
+    <field name="direction">neutral</field>
+    <field name="name">مركبات نشطة بلا سائق معيّن</field>
+    <field name="formula">عدد مركبات الأسطول النشطة التي لا يحدد سجلها سائقا حاليا</field>
+    <field name="source">fleet.vehicle.driver_id</field>
+    <field name="limitation">قد تكون احتياطية عمدا؛ ليس دليلا على نقص القدرة أو عدم الامتثال.</field>
+    <field name="reference">ISO 55001:2024 / SCOR DS</field>
+  </record>
+  <record id="kpi_department_tra08" model="dmc.trade.kpi.definition">
+    <field name="code">TRA08</field>
+    <field name="area">transport</field>
+    <field name="unit">count</field>
+    <field name="basis">snapshot</field>
+    <field name="direction">neutral</field>
+    <field name="name">خدمات الأسطول المفتوحة</field>
+    <field name="formula">عدد سجلات خدمات المركبات غير المؤرشفة في حالة جديدة أو قيد العمل</field>
+    <field name="source">fleet.vehicle.log.services.state</field>
+    <field name="limitation">لا يقيس التأخر أو مدة توقف المركبة؛ يتطلب سجل تعطل معتمد لذلك.</field>
+    <field name="reference">ISO 55001:2024</field>
+  </record>
+  <record id="kpi_department_col10" model="dmc.trade.kpi.definition">
+    <field name="code">COL10</field>
+    <field name="area">collections</field>
+    <field name="unit">money</field>
+    <field name="basis">snapshot</field>
+    <field name="direction">low</field>
+    <field name="name">قيمة الذمم المتأخرة من يوم إلى 30 يوما</field>
+    <field name="formula">مجموع الرصيد الموجب المتبقي للذمم المدينة المرحلة المستحقة قبل اليوم بفترة 1–30 يوما</field>
+    <field name="source">account.move.line.amount_residual / date_maturity</field>
+    <field name="limitation">تعرض إجمالي موجب بعملة الشركة؛ ليس مخصص خسائر ائتمانية. التاريخ الحالي وليس أرصدة تاريخية.</field>
+    <field name="reference">COSO / ISO 31000</field>
+  </record>
+  <record id="kpi_department_col11" model="dmc.trade.kpi.definition">
+    <field name="code">COL11</field>
+    <field name="area">collections</field>
+    <field name="unit">money</field>
+    <field name="basis">snapshot</field>
+    <field name="direction">low</field>
+    <field name="name">قيمة الذمم المتأخرة 31–60 يوما</field>
+    <field name="formula">مجموع الرصيد الموجب المتبقي للذمم المدينة المرحلة المستحقة قبل اليوم بفترة 31–60 يوما</field>
+    <field name="source">account.move.line.amount_residual / date_maturity</field>
+    <field name="limitation">تعرض إجمالي موجب بعملة الشركة؛ لا يضم أرصدة دائنة غير مسواة.</field>
+    <field name="reference">COSO / ISO 31000</field>
+  </record>
+  <record id="kpi_department_col12" model="dmc.trade.kpi.definition">
+    <field name="code">COL12</field>
+    <field name="area">collections</field>
+    <field name="unit">money</field>
+    <field name="basis">snapshot</field>
+    <field name="direction">low</field>
+    <field name="name">قيمة الذمم المتأخرة 61–90 يوما</field>
+    <field name="formula">مجموع الرصيد الموجب المتبقي للذمم المدينة المرحلة المستحقة قبل اليوم بفترة 61–90 يوما</field>
+    <field name="source">account.move.line.amount_residual / date_maturity</field>
+    <field name="limitation">تعرض إجمالي موجب بعملة الشركة؛ لا يضم أرصدة دائنة غير مسواة.</field>
+    <field name="reference">COSO / ISO 31000</field>
+  </record>
+  <record id="kpi_department_col13" model="dmc.trade.kpi.definition">
+    <field name="code">COL13</field>
+    <field name="area">collections</field>
+    <field name="unit">money</field>
+    <field name="basis">snapshot</field>
+    <field name="direction">low</field>
+    <field name="name">قيمة الذمم المتأخرة أكثر من 90 يوما</field>
+    <field name="formula">مجموع الرصيد الموجب المتبقي للذمم المدينة المرحلة المستحقة قبل اليوم بأكثر من 90 يوما</field>
+    <field name="source">account.move.line.amount_residual / date_maturity</field>
+    <field name="limitation">تعرض إجمالي موجب بعملة الشركة؛ لا يمثل مخصص IFRS 9.</field>
+    <field name="reference">COSO / ISO 31000</field>
+  </record>
+  <record id="kpi_department_fin08" model="dmc.trade.kpi.definition">
+    <field name="code">FIN08</field>
+    <field name="area">finance</field>
+    <field name="unit">money</field>
+    <field name="basis">snapshot</field>
+    <field name="direction">neutral</field>
+    <field name="name">الرصيد الدفتري لحسابات النقد والبنوك المصنفة</field>
+    <field name="formula">مجموع أرصدة القيود المرحلة حتى اليوم لحسابات النوع asset_cash بعملة الشركة</field>
+    <field name="source">account.move.line.balance / account_id.account_type</field>
+    <field name="limitation">تصنيف Odoo فقط؛ ليس تقرير تدفقات نقدية أو إثبات رصيد مصرفي مطابق أو IFRS نقد وما في حكمه.</field>
+    <field name="reference">COSO / IAS 7 (مرجع مفاهيمي)</field>
+  </record>
+  <record id="kpi_department_fin09" model="dmc.trade.kpi.definition">
+    <field name="code">FIN09</field>
+    <field name="area">finance</field>
+    <field name="unit">money</field>
+    <field name="basis">snapshot</field>
+    <field name="direction">neutral</field>
+    <field name="name">إجمالي الذمم الدائنة المفتوحة ذات الأرصدة الدائنة</field>
+    <field name="formula">سالب مجموع المتبقي السالب على سطور الذمم الدائنة المرحلة حتى اليوم</field>
+    <field name="source">account.move.line.amount_residual</field>
+    <field name="limitation">إجمالي رصيد دائن وليس صافي الدائنين؛ يستثني الأرصدة المدينة غير المسواة.</field>
+    <field name="reference">COSO</field>
+  </record>
+  <record id="kpi_department_fin10" model="dmc.trade.kpi.definition">
+    <field name="code">FIN10</field>
+    <field name="area">finance</field>
+    <field name="unit">money</field>
+    <field name="basis">snapshot</field>
+    <field name="direction">low</field>
+    <field name="name">إجمالي الذمم الدائنة المتأخرة</field>
+    <field name="formula">سالب مجموع المتبقي السالب على سطور الذمم الدائنة المرحلة المستحقة قبل اليوم</field>
+    <field name="source">account.move.line.amount_residual / date_maturity</field>
+    <field name="limitation">مبلغ الدائنين الإجمالي وليس رصيدا تاريخيا؛ يؤخذ من المجتمع الدائن المفتوح.</field>
+    <field name="reference">COSO</field>
+  </record>
+  <record id="kpi_department_con03" model="dmc.trade.kpi.definition">
+    <field name="code">CON03</field>
+    <field name="area">construction</field>
+    <field name="unit">pct</field>
+    <field name="basis">period</field>
+    <field name="direction">high</field>
+    <field name="name">المهام المستحقة المنجزة في الموعد المسجل</field>
+    <field name="formula">المهام غير الملغاة ذات موعد في الفترة حان حتى الآن والمنجزة بتاريخ لا يتجاوز الموعد ÷ المهام المستحقة ذاتها × 100</field>
+    <field name="source">project.task.date_deadline / date_end</field>
+    <field name="limitation">المهام غير المؤرشفة؛ الموعد الحالي وليس أساسا زمنيا معتمدا؛ لا يمثل EVM أو تقدم العقد.</field>
+    <field name="reference">ISO 21502:2020</field>
+  </record>
+  <record id="kpi_department_con04" model="dmc.trade.kpi.definition">
+    <field name="code">CON04</field>
+    <field name="area">construction</field>
+    <field name="unit">count</field>
+    <field name="basis">snapshot</field>
+    <field name="direction">low</field>
+    <field name="name">مهام المشاريع المفتوحة غير المسندة</field>
+    <field name="formula">عدد المهام المفتوحة في المشاريع دون مستخدم معيّن</field>
+    <field name="source">project.task.user_ids</field>
+    <field name="limitation">المهام غير المؤرشفة؛ لا يعني عدم وجود مسؤول عمل خارج أودو.</field>
+    <field name="reference">ISO 21502:2020</field>
+  </record>
+  <record id="kpi_department_con05" model="dmc.trade.kpi.definition">
+    <field name="code">CON05</field>
+    <field name="area">construction</field>
+    <field name="unit">pct</field>
+    <field name="basis">snapshot</field>
+    <field name="direction">neutral</field>
+    <field name="name">نسبة مهام المشاريع المفتوحة بلا موعد نهائي</field>
+    <field name="formula">المهام المفتوحة التي ليس لها موعد نهائي ÷ جميع المهام المفتوحة في المشاريع × 100</field>
+    <field name="source">project.task.date_deadline</field>
+    <field name="limitation">المهام غير المؤرشفة؛ قد تكون قائمة أعمال غير ملتزم بموعدها بعد.</field>
+    <field name="reference">ISO 21502:2020</field>
+  </record>
+  <record id="kpi_department_ast03" model="dmc.trade.kpi.definition">
+    <field name="code">AST03</field>
+    <field name="area">assets</field>
+    <field name="unit">count</field>
+    <field name="basis">snapshot</field>
+    <field name="direction">low</field>
+    <field name="name">طلبات الصيانة الوقائية المفتوحة المتجاوزة للموعد</field>
+    <field name="formula">عدد طلبات الصيانة الوقائية المفتوحة وغير المؤرشفة التي تجاوزت نهاية الموعد المجدول</field>
+    <field name="source">maintenance.request.schedule_end</field>
+    <field name="limitation">المجتمع هو الطلبات الوقائية المفتوحة المجدولة فقط؛ لا يفيد نسبة الامتثال لجدول الوقاية السنوي.</field>
+    <field name="reference">ISO 55001:2024</field>
+  </record>
+  <record id="kpi_department_ast04" model="dmc.trade.kpi.definition">
+    <field name="code">AST04</field>
+    <field name="area">assets</field>
+    <field name="unit">pct</field>
+    <field name="basis">period</field>
+    <field name="direction">neutral</field>
+    <field name="name">نسبة الصيانة الوقائية من طلبات الصيانة المغلقة</field>
+    <field name="formula">طلبات الصيانة الوقائية المغلقة في الفترة ÷ جميع طلبات الصيانة غير المؤرشفة المغلقة في الفترة × 100</field>
+    <field name="source">maintenance.request.maintenance_type / close_date</field>
+    <field name="limitation">مزيج الطلبات المغلقة بعددها لا بساعات أو تكلفتها؛ لا يقيس فعالية الصيانة الوقائية.</field>
+    <field name="reference">ISO 55001:2024</field>
+  </record>
+  <record id="kpi_department_ast05" model="dmc.trade.kpi.definition">
+    <field name="code">AST05</field>
+    <field name="area">assets</field>
+    <field name="unit">day</field>
+    <field name="basis">period</field>
+    <field name="direction">low</field>
+    <field name="name">متوسط زمن إغلاق طلب الصيانة التصحيحية</field>
+    <field name="formula">متوسط الأيام التقويمية بين طلب الصيانة التصحيحية وتاريخ إغلاقه في الفترة</field>
+    <field name="source">maintenance.request.request_date / close_date</field>
+    <field name="limitation">لا يمثل MTTR أو توقف المعدة؛ يعتمد تاريخ الطلب والإغلاق بدقة اليوم. يستثني المؤرشف.</field>
+    <field name="reference">ISO 55001:2024</field>
+  </record>
+  <record id="kpi_department_mfg04" model="dmc.trade.kpi.definition">
+    <field name="code">MFG04</field>
+    <field name="area">manufacturing</field>
+    <field name="unit">count</field>
+    <field name="basis">snapshot</field>
+    <field name="direction">low</field>
+    <field name="name">أوامر التصنيع المفتوحة المتجاوزة لموعد الالتزام</field>
+    <field name="formula">عدد أوامر التصنيع المؤكدة أو قيد التنفيذ أو قيد الإغلاق ذات موعد التزام سابق للحظة القياس</field>
+    <field name="source">mrp.production.date_deadline</field>
+    <field name="limitation">موعد الالتزام الحالي وليس خط أساس غير قابل للتغيير.</field>
+    <field name="reference">ISO 22400-1 / SCOR DS Transform</field>
+  </record>
+  <record id="kpi_department_mfg05" model="dmc.trade.kpi.definition">
+    <field name="code">MFG05</field>
+    <field name="area">manufacturing</field>
+    <field name="unit">pct</field>
+    <field name="basis">snapshot</field>
+    <field name="direction">low</field>
+    <field name="name">نسبة أوامر التصنيع المفتوحة ذات مكونات متأخرة أو غير متاحة</field>
+    <field name="formula">الأوامر المفتوحة ذات مكونات وحالة توفر متأخر أو غير متاح ÷ جميع الأوامر المفتوحة ذات مكونات × 100</field>
+    <field name="source">mrp.production.components_availability_state</field>
+    <field name="limitation">توقع النظام وقت القياس؛ لا يثبت توقف خط الإنتاج أو ساعات الفاقد.</field>
+    <field name="reference">ISO 22400-1 / SCOR DS Transform</field>
+  </record>
+  <record id="kpi_department_mfg06" model="dmc.trade.kpi.definition">
+    <field name="code">MFG06</field>
+    <field name="area">manufacturing</field>
+    <field name="unit">pct</field>
+    <field name="basis">period</field>
+    <field name="direction">high</field>
+    <field name="name">أوامر التصنيع المستحقة المنجزة في موعد الالتزام المسجل</field>
+    <field name="formula">الأوامر ذات موعد التزام حل خلال الفترة حتى الآن والمكتملة بموعد لا يتجاوز الالتزام ÷ جميع الأوامر المؤكدة أو قيد التنفيذ أو الإغلاق أو المكتملة ذات موعد مستحق × 100</field>
+    <field name="source">mrp.production.date_deadline / date_finished</field>
+    <field name="limitation">موعد الالتزام الحالي؛ لا يمثل الالتزام بجدول أصلي معتمد أو OEE.</field>
+    <field name="reference">ISO 22400-1 / SCOR DS Transform</field>
+  </record>
+</odoo>

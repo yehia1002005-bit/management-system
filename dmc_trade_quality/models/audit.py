@@ -110,11 +110,13 @@ class AuditProgram(models.Model):
         self.ensure_one(); self.check_access('write'); lock(self)
         if self.state!='draft' or not self.env.user.has_group(MANAGER) or self.prepared_by==self.env.user:
             raise AccessError('يتطلب اعتماد البرنامج مراجعًا مستقلاً مخولًا.')
+        lock(self.engagement_ids)
         if not self.engagement_ids or any(not a.dmc_process_id or not a.dmc_scope or not a.dmc_objective or not a.dmc_criteria or not a.dmc_planned_end or not a.date or not a.auditor_user_ids or not a.dmc_reviewer_id for a in self.engagement_ids):
             raise ValidationError('استكمل المهمة أو المهام المخططة ونطاقها وأهدافها ومعاييرها والفريق قبل الاعتماد.')
         for a in self.engagement_ids:
             a._dmc_validate_plan()
-            if not a.line_ids or set(a.line_ids.dmc_control_id.ids)!=set(a.dmc_process_id.control_ids.filtered('active').ids):
+            if (not a.line_ids or len(a.line_ids)!=len(a.line_ids.dmc_control_id) or
+                    set(a.line_ids.dmc_control_id.ids)!=set(a.dmc_process_id.control_ids.filtered('active').ids)):
                 raise ValidationError('استكمل برنامج الاختبارات الرقابية لكل مهمة قبل الاعتماد.')
         return super().write({'state':'approved','approved_by':self.env.user.id,'approved_at':fields.Datetime.now()})
     def action_close(self):
@@ -142,6 +144,7 @@ class Audit(models.Model):
     dmc_summary=fields.Text(string='الاستنتاج العام وحدود نطاق التدقيق')
     dmc_submitted_by=fields.Many2one('res.users',readonly=True,copy=False,string='مقدّم التقرير')
     dmc_issued_by=fields.Many2one('res.users',readonly=True,copy=False,string='معتمد التقرير')
+    dmc_catalog_sync_needed=fields.Boolean(compute='_compute_catalog_sync_needed',string='تحديث برنامج الاختبارات مطلوب')
     dmc_progress=fields.Float(compute='_compute_progress',string='إنجاز الاختبارات (%)')
     dmc_open_findings=fields.Integer(compute='_compute_progress',string='ملاحظات لم تغلق')
     dmc_overdue_findings=fields.Integer(compute='_compute_progress',string='ملاحظات متأخرة')
@@ -153,6 +156,12 @@ class Audit(models.Model):
             score=a.dmc_likelihood*a.dmc_impact
             a.dmc_risk_score=score
             a.dmc_risk_level='critical' if score>=20 else 'high' if score>=12 else 'medium' if score>=6 else 'low'
+    @api.depends('dmc_stage','dmc_program_id.state','dmc_process_id.control_ids.active','line_ids.dmc_control_id')
+    def _compute_catalog_sync_needed(self):
+        for a in self:
+            a.dmc_catalog_sync_needed=bool(
+                a.dmc_process_id and a.dmc_stage=='plan' and a.dmc_program_id.state=='draft'
+                and a.dmc_process_id.control_ids.filtered('active')-a.line_ids.dmc_control_id)
     @api.depends('line_ids','line_ids.dmc_result','line_ids.dmc_finding_id.state','line_ids.dmc_due_date')
     def _compute_progress(self):
         today=fields.Date.context_today(self)
@@ -235,21 +244,34 @@ class Audit(models.Model):
                 for a in controlled:a._dmc_require_assigned()
         return super().write(vals)
     def action_dmc_load(self):
-        self.ensure_one(); self.check_access('write');lock(self)
-        if not self.dmc_process_id or self.dmc_stage!='plan' or not self.dmc_program_id or self.dmc_program_id.state!='draft':
+        self.ensure_one(); self.check_access('write')
+        if not self.dmc_process_id or not self.dmc_program_id:
             raise ValidationError('تحميل الاختبارات قبل اعتماد خطة البرنامج فقط.')
-        if self.line_ids:
-            raise ValidationError('تم تحميل الاختبارات مسبقًا.')
-        values=[fields.Command.create({'name':c.name,'seq':c.sequence,'company_id':self.company_id.id,'dmc_control_id':c.id,'dmc_control_code':c.code,'dmc_expectation':c.expectation,'dmc_evidence_method':c.evidence,'dmc_reference':c.reference}) for c in self.dmc_process_id.control_ids.filtered('active')]
-        if not values:raise ValidationError('العملية لا تحتوي على معايير اختبار نشطة.')
+        # Match the approval lock order and recheck after acquiring locks.
+        lock(self.dmc_program_id); lock(self)
+        self.check_access('write')
+        if self.dmc_stage!='plan' or self.dmc_program_id.state!='draft':
+            raise ValidationError('تحميل الاختبارات قبل اعتماد خطة البرنامج فقط.')
+        active=self.dmc_process_id.control_ids.filtered('active')
+        existing=self.line_ids.dmc_control_id
+        if len(self.line_ids)!=len(existing) or existing-active:
+            raise ValidationError('تتضمن المسودة اختبارات مكررة أو غير نشطة؛ راجعها مع مدير التدقيق قبل التحديث.')
+        missing=active-existing
+        if not missing:
+            raise ValidationError('تم تحميل الاختبارات مسبقًا.' if existing else 'العملية لا تحتوي على معايير اختبار نشطة.')
+        values=[fields.Command.create({'name':c.name,'seq':c.sequence,'company_id':self.company_id.id,'dmc_control_id':c.id,'dmc_control_code':c.code,'dmc_expectation':c.expectation,'dmc_evidence_method':c.evidence,'dmc_reference':c.reference}) for c in missing]
+        # Add new catalogue requirements only to a draft; never rewrite past evidence.
         return super(Audit,self).write({'line_ids':values})
     def action_dmc_start(self):
         self.ensure_one();self._dmc_require_assigned(); lock(self)
         self._dmc_validate_plan()
         if self.dmc_stage!='plan' or self.dmc_program_id.state!='approved' or not self.line_ids:
             raise ValidationError('اعتمد البرنامج وحمّل برنامج الاختبارات قبل العمل الميداني.')
-        if set(self.line_ids.dmc_control_id.ids)!=set(self.dmc_process_id.control_ids.filtered('active').ids):
-            raise ValidationError('برنامج الاختبارات ناقص؛ راجع قائمة الرقابة قبل اعتماد الخطة.')
+        # The independently approved plan was checked against the active catalogue at
+        # approval. Control library upgrades must not invalidate a frozen engagement.
+        if (len(self.line_ids)!=len(self.line_ids.dmc_control_id) or
+                any(l.dmc_control_id.process_id!=self.dmc_process_id for l in self.line_ids)):
+            raise ValidationError('قائمة الاختبارات المعتمدة غير سليمة؛ راجع برنامج التدقيق.')
         return super(Audit,self).write({'dmc_stage':'fieldwork'})
     def action_dmc_submit(self):
         self.ensure_one();self._dmc_require_assigned();lock(self)

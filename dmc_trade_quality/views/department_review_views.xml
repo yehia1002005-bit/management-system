@@ -1,0 +1,38 @@
+<odoo>
+  <record id="dmc_review_process_coverage_list" model="ir.ui.view">
+    <field name="name">dmc.review.process.coverage.list</field><field name="model">dmc.review.process.coverage</field>
+    <field name="arch" type="xml"><list create="0" delete="0" decoration-warning="status == 'data_gap'" decoration-danger="status == 'action'" decoration-success="status == 'satisfactory'">
+      <field name="process_code"/><field name="process_name"/><field name="owner_id"/><field name="status" widget="badge"/><field name="evidence_ref"/><field name="decision_id"/><field name="company_id" optional="hide"/>
+    </list></field>
+  </record>
+  <record id="dmc_review_process_coverage_form" model="ir.ui.view">
+    <field name="name">dmc.review.process.coverage.form</field><field name="model">dmc.review.process.coverage</field>
+    <field name="arch" type="xml"><form create="0" delete="0"><sheet><field name="review_stage" invisible="1"/>
+      <div class="alert alert-info" role="alert">يقتصر هذا الملخص على النتيجة المؤسسية غير السرية. احتفظ بأسماء الموظفين وتفاصيل الرواتب والأرصدة والأدلة الحساسة في التطبيقات الأصلية ذات الصلاحيات المناسبة.</div>
+      <group><group><field name="review_id"/><field name="company_id"/><field name="process_code"/><field name="process_name"/></group>
+      <group><field name="owner_id" readonly="review_stage != 'draft'" domain="[('company_ids','in',[company_id])]"/><field name="status" readonly="review_stage != 'draft'"/><field name="decision_id" readonly="review_stage != 'draft'" domain="[('review_id','=',review_id)]" options="{'no_create': True}"/></group></group>
+      <group><field name="evidence_ref" readonly="review_stage != 'draft'"/><field name="summary" readonly="review_stage != 'draft'"/></group>
+    </sheet></form></field>
+  </record>
+  <record id="dmc_review_process_coverage_parent" model="ir.ui.view">
+    <field name="name">mgmtsystem.review.process.coverage.form</field><field name="model">mgmtsystem.review</field>
+    <field name="inherit_id" ref="dmc_review_management_form"/>
+    <field name="arch" type="xml"><xpath expr="//notebook" position="inside">
+      <page string="مراجعة الإدارات والعمليات" invisible="not dmc_managed">
+        <group><field name="dmc_process_review_required"/><field name="dmc_process_review_count"/><field name="dmc_process_review_completed"/></group>
+        <button name="action_dmc_initialize_process_review" type="object" string="تهيئة / تحديث نطاق جميع العمليات" class="oe_highlight" invisible="dmc_stage != 'draft'"/>
+        <button name="action_dmc_open_process_review" type="object" string="فتح مصفوفة التقييم والقرارات" invisible="not dmc_process_review_count"/>
+        <field name="dmc_process_review_ids" readonly="1"><list create="0" edit="0" delete="0"><field name="process_code"/><field name="process_name"/><field name="status"/><field name="owner_id"/><field name="decision_id"/></list></field>
+      </page>
+    </xpath></field>
+  </record>
+  <record id="dmc_review_process_coverage_settings" model="ir.ui.view">
+    <field name="name">res.config.settings.dmc.review.process.coverage</field><field name="model">res.config.settings</field>
+    <field name="inherit_id" ref="dmc_res_config_settings_sector"/>
+    <field name="arch" type="xml"><xpath expr="//block[@name='dmc_business_sectors']" position="after">
+      <block name="dmc_process_review_policy" title="حوكمة مراجعة الإدارات">
+        <setting string="إلزام مصفوفة مراجعة جميع العمليات" help="فعّل بعد اعتماد نطاق العمليات. تظل المراجعات السابقة محفوظة. لا تعد نتيجة غير مثبتة مطابقة؛ اربط نقص الأدلة بإجراء تصحيحي."><field name="dmc_require_process_review"/></setting>
+      </block>
+    </xpath></field>
+  </record>
+</odoo>

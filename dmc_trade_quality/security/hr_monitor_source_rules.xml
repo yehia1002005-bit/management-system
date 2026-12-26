@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+  <record id="dmc_hr_monitor_source_privacy" model="ir.rule">
+    <field name="name">خصوصية نتائج الرقابة على الموارد البشرية</field>
+    <field name="model_id" ref="model_dmc_risk_monitor"/>
+    <field name="global" eval="True"/>
+    <field name="perm_read" eval="True"/><field name="perm_write" eval="True"/>
+    <field name="perm_create" eval="False"/><field name="perm_unlink" eval="False"/>
+    <field name="domain_force">[(1,'=',1)] if user.has_group('hr.group_hr_manager') and user.has_group('hr_attendance.group_hr_attendance_manager') else [('kind','!=','people')]</field>
+  </record>
+  <record id="dmc_hr_monitor_line_source_privacy" model="ir.rule">
+    <field name="name">خصوصية إشارات الرقابة على الموارد البشرية</field>
+    <field name="model_id" ref="model_dmc_risk_monitor_line"/>
+    <field name="global" eval="True"/>
+    <field name="perm_read" eval="True"/><field name="perm_write" eval="True"/>
+    <field name="perm_create" eval="False"/><field name="perm_unlink" eval="False"/>
+    <field name="domain_force">[(1,'=',1)] if user.has_group('hr.group_hr_manager') and user.has_group('hr_attendance.group_hr_attendance_manager') else [('monitor_id.kind','!=','people')]</field>
+  </record>
+</odoo>

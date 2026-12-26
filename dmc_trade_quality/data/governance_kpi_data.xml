@@ -1,0 +1,123 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+  <record id="kpi_grc18" model="dmc.trade.kpi.definition">
+    <field name="code">GRC18</field>
+    <field name="name">مجالات المراجعات المفتوحة غير المقيمة</field>
+    <field name="area">grc</field>
+    <field name="unit">count</field>
+    <field name="basis">snapshot</field>
+    <field name="direction">low</field>
+    <field name="formula">عدد مجالات المراجعة المؤسسية المفتوحة التي لا تزال دون تقييم</field>
+    <field name="source">dmc.review.process.coverage</field>
+    <field name="reference">ISO 9001 / ISO 19011:2026</field>
+    <field name="limitation">تقتصر على المحاضر التي هُيئت مصفوفتها؛ لا يثبت اكتمال كل المراجعات غير المهيأة.</field>
+  </record>
+  <record id="kpi_grc19" model="dmc.trade.kpi.definition">
+    <field name="code">GRC19</field>
+    <field name="name">نسبة المجالات ذات نقص الأدلة في المحاضر الصادرة</field>
+    <field name="area">grc</field>
+    <field name="unit">pct</field>
+    <field name="basis">period</field>
+    <field name="direction">low</field>
+    <field name="formula">مجالات المحاضر الصادرة في الفترة ذات أدلة غير كافية ÷ المجالات المنطبقة في المحاضر ذات مصفوفة موثقة × 100</field>
+    <field name="source">dmc.review.process.coverage</field>
+    <field name="reference">ISO 9001 / COSO</field>
+    <field name="limitation">محاضر بلا مصفوفة لا تدخل المجتمع. النقص ليس عدم مطابقة مثبتة، ويتطلب إجراء.</field>
+  </record>
+  <record id="kpi_grc20" model="dmc.trade.kpi.definition">
+    <field name="code">GRC20</field>
+    <field name="name">خطط معالجة المخاطر المتأخرة غير المعتمدة</field>
+    <field name="area">grc</field>
+    <field name="unit">count</field>
+    <field name="basis">snapshot</field>
+    <field name="direction">low</field>
+    <field name="formula">عدد المعالجات لخطر معتمد تجاوز موعدها ولم تعتمد نتيجة التنفيذ والتحقق</field>
+    <field name="source">dmc.erm.treatment</field>
+    <field name="reference">ISO 31000:2018 / COSO ERM</field>
+    <field name="limitation">لا يشمل المخاطر التي لم تسجل لها خطة معالجة. اعتماد نتيجة التنفيذ لا يعني أن المعالجة فعالة.</field>
+  </record>
+  <record id="kpi_grc21" model="dmc.trade.kpi.definition">
+    <field name="code">GRC21</field>
+    <field name="name">نسبة نتائج تحقق الالتزام المتضمنة قصورًا</field>
+    <field name="area">grc</field>
+    <field name="unit">pct</field>
+    <field name="basis">period</field>
+    <field name="direction">low</field>
+    <field name="formula">نتائج التحقق المعتمدة الجزئية أو غير الملتزمة ÷ كامل نتائج التحقق المعتمدة في الفترة × 100</field>
+    <field name="source">dmc.erm.compliance.check</field>
+    <field name="reference">COSO / ISO 31000:2018</field>
+    <field name="limitation">يقيس التحققات المسجلة، لا مستوى الامتثال القانوني لجميع المتطلبات.</field>
+  </record>
+  <record id="kpi_grc22" model="dmc.trade.kpi.definition">
+    <field name="code">GRC22</field>
+    <field name="name">قراءات مؤشرات المخاطر الحرجة المعتمدة</field>
+    <field name="area">grc</field>
+    <field name="unit">count</field>
+    <field name="basis">period</field>
+    <field name="direction">low</field>
+    <field name="formula">عدد قراءات KRI المعتمدة في الفترة والتي تجاوزت حد التصعيد الحرج الخاص بإصدارها</field>
+    <field name="source">dmc.erm.kri.reading</field>
+    <field name="reference">ISO 31000:2018 / COSO ERM</field>
+    <field name="limitation">يقيس القراءات وليس عدد المخاطر المختلفة؛ لا يثبت التغطية عند غياب القراءات.</field>
+  </record>
+  <record id="kpi_grc23" model="dmc.trade.kpi.definition">
+    <field name="code">GRC23</field>
+    <field name="name">نسبة اختبارات الاستمرارية خارج حدود الاستعادة</field>
+    <field name="area">grc</field>
+    <field name="unit">pct</field>
+    <field name="basis">period</field>
+    <field name="direction">low</field>
+    <field name="formula">تمارين الاستعادة المعتمدة في الفترة التي أخفقت في حدود RTO أو RPO ÷ كل التمارين المعتمدة × 100</field>
+    <field name="source">dmc.erm.continuity.test</field>
+    <field name="reference">ISO 22301 / ISO 31000:2018</field>
+    <field name="limitation">لا يدل على أداء الاستعادة الحقيقية خارج نطاق التمارين المختبرة.</field>
+  </record>
+  <record id="kpi_grc24" model="dmc.trade.kpi.definition">
+    <field name="code">GRC24</field>
+    <field name="name">حوادث السلامة المهنية والخسائر المعتمدة</field>
+    <field name="area">grc</field>
+    <field name="unit">count</field>
+    <field name="basis">period</field>
+    <field name="direction">low</field>
+    <field name="formula">عدد الأحداث المعتمدة من نوع حادث أو خسارة في فئة الصحة والسلامة حسب تاريخ الحادث</field>
+    <field name="source">dmc.erm.incident</field>
+    <field name="reference">ISO 45001:2018</field>
+    <field name="limitation">يقيس الأحداث المعتمدة المسجلة فقط؛ لا يمثل معدل إصابات دون ساعات تعرض معتمدة. يستثني الوقائع الوشيكة.</field>
+  </record>
+  <record id="kpi_grc25" model="dmc.trade.kpi.definition">
+    <field name="code">GRC25</field>
+    <field name="name">الحوادث والخسائر البيئية المعتمدة</field>
+    <field name="area">grc</field>
+    <field name="unit">count</field>
+    <field name="basis">period</field>
+    <field name="direction">low</field>
+    <field name="formula">عدد الأحداث المعتمدة من نوع حادث أو خسارة في فئة البيئة حسب تاريخ الحدث</field>
+    <field name="source">dmc.erm.incident</field>
+    <field name="reference">ISO 14001:2026</field>
+    <field name="limitation">لا يمثل إجمالي الانبعاثات أو الالتزام البيئي؛ الوقائع الوشيكة مستثناة.</field>
+  </record>
+  <record id="kpi_grc26" model="dmc.trade.kpi.definition">
+    <field name="code">GRC26</field>
+    <field name="name">حوادث وخسائر تقنية المعلومات المعتمدة</field>
+    <field name="area">grc</field>
+    <field name="unit">count</field>
+    <field name="basis">period</field>
+    <field name="direction">low</field>
+    <field name="formula">عدد الأحداث المعتمدة من نوع حادث أو خسارة في فئة التقنية وأمن المعلومات</field>
+    <field name="source">dmc.erm.incident</field>
+    <field name="reference">ISO/IEC 27001:2022</field>
+    <field name="limitation">لا يقيس جميع حوادث الأمن المرصودة أو وقت التوقف؛ الوقائع الوشيكة مستثناة.</field>
+  </record>
+  <record id="kpi_grc27" model="dmc.trade.kpi.definition">
+    <field name="code">GRC27</field>
+    <field name="name">الحوادث والخسائر المرتبطة بالموارد البشرية المعتمدة</field>
+    <field name="area">grc</field>
+    <field name="unit">count</field>
+    <field name="basis">period</field>
+    <field name="direction">low</field>
+    <field name="formula">عدد الأحداث المعتمدة من نوع حادث أو خسارة في فئة الموارد البشرية</field>
+    <field name="source">dmc.erm.incident</field>
+    <field name="reference">ISO 30414:2025 / ISO 31000:2018</field>
+    <field name="limitation">مؤشر سجل المخاطر وليس معدل شكاوى أو تفاصيل الموظفين؛ لا تُعرض أي بيانات شخصية في لوحة المؤشرات.</field>
+  </record>
+</odoo>
