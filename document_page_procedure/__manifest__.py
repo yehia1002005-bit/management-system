@@ -3,14 +3,15 @@
 
 {
     "name": "Document Management - Wiki - Procedures",
-    "version": "19.0.1.0.2",
-    "author": "Yahya alnajjar, Savoir-faire Linux, Gray Matter Logic, Odoo Community Association (OCA)",
-    "maintainer": "Yahya alnajjar <y.alnajjar@outlook.sa>",
-    "website": "https://github.com/OCA/management-system",
+    "version": '19.0.1.0.3',
+    "author": 'Yahya alnajjar',
+    "maintainer": 'Yahya alnajjar <y.alnajjar@outlook.sa>',
+    "website": '',
     "license": "AGPL-3",
     "category": "Management Systems",
     "depends": ["document_page", "mgmtsystem"],
     "data": ["data/document_page_procedure.xml", "views/document_page_procedure.xml"],
     "demo": ["demo/document_page_procedure.xml"],
     "installable": True,
+    'description': 'تنظيم وتوثيق الإجراءات التشغيلية والإدارية وفق هيكل الوثائق المعتمد.\n\nالتطوير والدعم الفني: Yahya alnajjar\ny.alnajjar@outlook.sa',
 }

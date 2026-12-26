@@ -136,15 +136,9 @@ class MgmtsystemConfigSettings(models.TransientModel):
         available = classified["module"].mapped("name")
         not_available = set(to_install) - set(available)
         if not_available:
-            url = (
-                "https://github.com/OCA/management-system/issues"
-                "?q=is%3Aissue%20state%3Aopen%20migration%20to%20version"
-            )
             msg = self.env._(
-                "The following modules are not available: %(addons)s"
-                "\nLearn more on the corresponding Github issue"
-                " and consider contributing:\n",
+                "The following modules are not available: %(addons)s",
                 addons=", ".join(not_available),
             )
-            raise exceptions.UserError(msg + url)
+            raise exceptions.UserError(msg)
         return super().execute()

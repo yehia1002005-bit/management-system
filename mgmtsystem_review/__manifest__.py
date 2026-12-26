@@ -3,10 +3,10 @@
 
 {
     "name": "Management System - Review",
-    "version": "19.0.1.2.3",
-    "author": "Yahya alnajjar, Savoir-faire Linux, Odoo Community Association (OCA)",
-    "maintainer": "Yahya alnajjar <y.alnajjar@outlook.sa>",
-    "website": "https://github.com/OCA/management-system",
+    "version": '19.0.1.2.4',
+    "author": 'Yahya alnajjar',
+    "maintainer": 'Yahya alnajjar <y.alnajjar@outlook.sa>',
+    "website": '',
     "license": "AGPL-3",
     "category": "Management System",
     "depends": ["mgmtsystem_nonconformity"],
@@ -20,4 +20,5 @@
         "report/report.xml",
     ],
     "installable": True,
+    'description': 'تنظيم اجتماعات المراجعة الإدارية ومخرجاتها وقراراتها ومتابعتها.\n\nالتطوير والدعم الفني: Yahya alnajjar\ny.alnajjar@outlook.sa',
 }

@@ -5,10 +5,10 @@
 {
     "name": "Management System - Nonconformity HR",
     "summary": "Bridge module between hr and mgmsystem and",
-    "version": "19.0.1.0.3",
-    "author": "Yahya alnajjar, Associazione PNLUG - Gruppo Odoo, Gray Matter Logic, Odoo Community Association (OCA)",
-    "maintainer": "Yahya alnajjar <y.alnajjar@outlook.sa>",
-    "website": "https://github.com/OCA/management-system",
+    "version": '19.0.1.0.4',
+    "author": 'Yahya alnajjar',
+    "maintainer": 'Yahya alnajjar <y.alnajjar@outlook.sa>',
+    "website": '',
     "license": "AGPL-3",
     "category": "Management Systems",
     "depends": ["hr", "mgmtsystem_nonconformity"],
@@ -16,4 +16,5 @@
     "application": False,
     "installable": True,
     "auto_install": True,
+    'description': 'ربط حالات عدم المطابقة بالموارد البشرية والمسؤوليات المعنية.\n\nالتطوير والدعم الفني: Yahya alnajjar\ny.alnajjar@outlook.sa',
 }

@@ -1,2 +1,1 @@
-This module enables you to manage your customer satisfaction surveys and
-their answers.
+ربط الاستبيانات بأنظمة الإدارة وتوظيفها في عمليات التقييم.

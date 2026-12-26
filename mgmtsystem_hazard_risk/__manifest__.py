@@ -2,10 +2,10 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 {
     "name": "Hazard Risk",
-    "version": "19.0.2.0.2",
-    "author": "Yahya alnajjar, Savoir-faire Linux, Gray Matter Logic, Odoo Community Association (OCA)",
-    "maintainer": "Yahya alnajjar <y.alnajjar@outlook.sa>",
-    "website": "https://github.com/OCA/management-system",
+    "version": '19.0.2.0.3',
+    "author": 'Yahya alnajjar',
+    "maintainer": 'Yahya alnajjar <y.alnajjar@outlook.sa>',
+    "website": '',
     "license": "AGPL-3",
     "category": "Management Systems",
     "depends": ["mgmtsystem_hazard", "mgmtsystem_risk", "hr"],
@@ -21,4 +21,5 @@
         "views/res_config_settings_views.xml",
     ],
     "installable": True,
+    'description': 'ربط الأخطار بتقييم المخاطر ومتابعة الضوابط ذات الصلة.\n\nالتطوير والدعم الفني: Yahya alnajjar\ny.alnajjar@outlook.sa',
 }

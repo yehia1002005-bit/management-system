@@ -3,10 +3,10 @@
 
 {
     "name": "Document Page Approval",
-    "version": "19.0.1.0.1",
-    "author": "Yahya alnajjar, Savoir-faire Linux, Odoo Community Association (OCA)",
-    "maintainer": "Yahya alnajjar <y.alnajjar@outlook.sa>",
-    "website": "https://github.com/OCA/knowledge",
+    "version": '19.0.1.0.2',
+    "author": 'Yahya alnajjar',
+    "maintainer": 'Yahya alnajjar <y.alnajjar@outlook.sa>',
+    "website": '',
     "license": "AGPL-3",
     "category": "Knowledge Management",
     "depends": ["document_page", "mail"],
@@ -23,4 +23,5 @@
     "post_init_hook": "post_init_hook",
     "uninstall_hook": "uninstall_hook",
     "installable": True,
+    'description': 'ضبط مراجعة الوثائق واعتمادها ومتابعة سجل الإصدارات.\n\nالتطوير والدعم الفني: Yahya alnajjar\ny.alnajjar@outlook.sa',
 }

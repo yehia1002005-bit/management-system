@@ -1,2 +1,1 @@
-This module allows you to define connections to foreign databases using
-ODBC, Firebird, Oracle Client or SQLAlchemy.
+تهيئة اتصالات مصادر البيانات الخارجية واستخدامها في عمليات التكامل المصرح بها.

@@ -3,15 +3,16 @@
 
 {
     "name": "Quality Manual",
-    "version": "19.0.1.0.2",
+    "version": '19.0.1.0.3',
     "category": "Management Systems",
-    "author": "Yahya alnajjar, OpenERP SA, Gray Matter Logic, Odoo Community Association (OCA)",
-    "maintainer": "Yahya alnajjar <y.alnajjar@outlook.sa>",
-    "website": "https://github.com/OCA/management-system",
+    "author": 'Yahya alnajjar',
+    "maintainer": 'Yahya alnajjar <y.alnajjar@outlook.sa>',
+    "website": '',
     "license": "AGPL-3",
     "depends": ["mgmtsystem_manual"],
     "data": ["data/document_page.xml"],
     "installable": True,
     "auto_install": False,
     "images": ["static/description/quality_manual_form.png"],
+    'description': 'تنظيم دليل إدارة الجودة وقوالبه، مع مراجعة المحتوى قبل اعتماده.\n\nالتطوير والدعم الفني: Yahya alnajjar\ny.alnajjar@outlook.sa',
 }

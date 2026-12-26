@@ -3,14 +3,14 @@
 
 {
     "name": "Feared Events",
-    "version": "19.0.2.0.1",
-    "author": "Yahya alnajjar, Savoir-faire Linux, Gray Matter Logic, Odoo Community Association (OCA)",
-    "maintainer": "Yahya alnajjar <y.alnajjar@outlook.sa>",
-    "website": "https://github.com/OCA/management-system",
+    "version": '19.0.2.0.2',
+    "author": 'Yahya alnajjar',
+    "maintainer": 'Yahya alnajjar <y.alnajjar@outlook.sa>',
+    "website": '',
     "license": "AGPL-3",
     "category": "Management Systems",
     "development_status": "Beta",
-    "maintainers": ["max3903"],
+    
     "depends": [
         "mgmtsystem",
         "document_page",
@@ -37,4 +37,5 @@
     ],
     "demo": ["demo/mgmtsystem_security_event.xml"],
     "installable": True,
+    'description': 'توثيق الأحداث الأمنية المحتملة وتحليل سيناريوهاتها ومخاطرها.\n\nالتطوير والدعم الفني: Yahya alnajjar\ny.alnajjar@outlook.sa',
 }

@@ -20,10 +20,10 @@
           </setting>
         </block>
         <block title="بيانات الإصدار والدعم الفني" name="dmc_release_support">
-          <setting string="التطوير والتعريب" help="نظام الإدارة المؤسسية — تطوير وتجهيز النسخة العربية مع حفظ حقوق المطورين الأصليين.">
+          <setting string="التطوير والتعريب">
             <div class="text-muted" dir="ltr">Yahya alnajjar</div>
             <div dir="ltr">y.alnajjar@outlook.sa</div>
-            <div class="text-muted" dir="ltr">19.0.1.11.9</div>
+            <div class="text-muted" dir="ltr">19.0.1.11.10</div>
           </setting>
         </block>
       </xpath>

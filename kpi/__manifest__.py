@@ -3,9 +3,9 @@
 
 {
     "name": "Key Performance Indicators",
-    "version": "19.0.1.0.2",
-    "author": "Savoir-faire Linux, Gray Matter Logic, Odoo Community Association (OCA)",
-    "website": "https://github.com/OCA/reporting-engine",
+    "version": '19.0.1.0.3',
+    "author": 'Yahya alnajjar',
+    "website": '',
     "license": "AGPL-3",
     "category": "Report",
     "depends": ["base_external_dbsource", "spreadsheet_dashboard"],
@@ -30,5 +30,7 @@
         "images/kpi_range.png",
     ],
     "development_status": "Beta",
-    "maintainers": ["max3903"],
+    
+    'maintainer': 'Yahya alnajjar <y.alnajjar@outlook.sa>',
+    'description': 'تعريف مؤشرات الأداء وإدارة مصادرها ومتابعة نتائج القياس.\n\nالتطوير والدعم الفني: Yahya alnajjar\ny.alnajjar@outlook.sa',
 }

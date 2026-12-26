@@ -3,10 +3,10 @@
 
 {
     "name": "Management System - Action",
-    "version": "19.0.1.0.3",
-    "author": "Yahya alnajjar, Savoir-faire Linux, Camptocamp, Gray Matter Logic, Odoo Community Association (OCA)",
-    "maintainer": "Yahya alnajjar <y.alnajjar@outlook.sa>",
-    "website": "https://github.com/OCA/management-system",
+    "version": '19.0.1.0.4',
+    "author": 'Yahya alnajjar',
+    "maintainer": 'Yahya alnajjar <y.alnajjar@outlook.sa>',
+    "website": '',
     "license": "AGPL-3",
     "category": "Management Systems",
     "depends": ["mgmtsystem", "mail"],
@@ -25,4 +25,5 @@
     ],
     "demo": ["demo/mgmtsystem_action.xml"],
     "installable": True,
+    'description': 'إدارة الإجراءات الفورية والتصحيحية والوقائية وفرص التحسين ومتابعتها.\n\nالتطوير والدعم الفني: Yahya alnajjar\ny.alnajjar@outlook.sa',
 }

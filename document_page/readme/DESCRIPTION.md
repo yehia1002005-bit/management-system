@@ -1,1 +1,1 @@
-This module allows you to write web pages for internal documentation.
+إنشاء صفحات الوثائق وتنظيمها في هيكل معرفي مع الاحتفاظ بتاريخ التعديلات.

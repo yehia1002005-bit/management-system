@@ -4,10 +4,10 @@
 {
     "name": "Risks",
     "summary": "Manage risks probability and severity",
-    "version": "19.0.1.0.2",
-    "author": "Yahya alnajjar, Gray Matter Logic, Odoo Community Association (OCA)",
-    "maintainer": "Yahya alnajjar <y.alnajjar@outlook.sa>",
-    "website": "https://github.com/OCA/management-system",
+    "version": '19.0.1.0.3',
+    "author": 'Yahya alnajjar',
+    "maintainer": 'Yahya alnajjar <y.alnajjar@outlook.sa>',
+    "website": '',
     "license": "AGPL-3",
     "category": "Management Systems",
     "depends": [
@@ -24,4 +24,5 @@
         "demo/mgmtsystem_risk_severity.xml",
     ],
     "installable": True,
+    'description': 'تقييم المخاطر باستخدام احتمالية الحدوث وشدة الأثر.\n\nالتطوير والدعم الفني: Yahya alnajjar\ny.alnajjar@outlook.sa',
 }

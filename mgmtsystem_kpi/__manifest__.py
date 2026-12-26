@@ -3,10 +3,10 @@
 
 {
     "name": "Key Performance Indicators",
-    "version": "19.0.1.0.1",
-    "author": "Yahya alnajjar, Savoir-faire Linux, Gray Matter Logic, Odoo Community Association (OCA)",
-    "maintainer": "Yahya alnajjar <y.alnajjar@outlook.sa>",
-    "website": "https://github.com/OCA/management-system",
+    "version": '19.0.1.0.2',
+    "author": 'Yahya alnajjar',
+    "maintainer": 'Yahya alnajjar <y.alnajjar@outlook.sa>',
+    "website": '',
     "license": "AGPL-3",
     "category": "Management Systems",
     "depends": ["mgmtsystem", "kpi"],
@@ -14,5 +14,6 @@
         "views/menu.xml",
     ],
     "development_status": "Beta",
-    "maintainers": ["max3903"],
+    
+    'description': 'ربط مؤشرات الأداء بأنظمة الإدارة ومتابعة عمليات القياس.\n\nالتطوير والدعم الفني: Yahya alnajjar\ny.alnajjar@outlook.sa',
 }

@@ -1,2 +1,1 @@
-This module is the base for any knowledge and document management
-application.
+تنظيم المعرفة المؤسسية وتصنيف الوثائق وإدارة الوصول إليها.

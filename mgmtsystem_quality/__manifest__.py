@@ -3,10 +3,10 @@
 {
     "name": "Quality Management System",
     "summary": "Manage your quality management system",
-    "version": "19.0.1.0.2",
-    "author": "Yahya alnajjar, Savoir-faire Linux, Gray Matter Logic, Odoo Community Association (OCA)",
-    "maintainer": "Yahya alnajjar <y.alnajjar@outlook.sa>",
-    "website": "https://github.com/OCA/management-system",
+    "version": '19.0.1.0.3',
+    "author": 'Yahya alnajjar',
+    "maintainer": 'Yahya alnajjar <y.alnajjar@outlook.sa>',
+    "website": '',
     "license": "AGPL-3",
     "category": "Management Systems",
     "depends": [
@@ -18,5 +18,6 @@
     "data": ["data/mgmtsystem_system.xml"],
     "installable": True,
     "application": True,
-    "maintainers": ["max3903"],
+    
+    'description': 'تنظيم نظام إدارة الجودة ومتابعة الوثائق والعمليات ذات الصلة.\n\nالتطوير والدعم الفني: Yahya alnajjar\ny.alnajjar@outlook.sa',
 }

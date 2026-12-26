@@ -1,2 +1,1 @@
-This module was written to manage audits and verifications lists of your
-management system.
+تنظيم مهام التدقيق وقوائم التحقق وتوثيق نتائج الفحص.

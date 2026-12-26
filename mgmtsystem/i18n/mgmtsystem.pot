@@ -591,9 +591,7 @@ msgstr ""
 #. module: mgmtsystem
 #. odoo-python
 #: code:addons/mgmtsystem/models/res_config.py:0
-msgid ""
-"The following modules are not available: %(addons)s\n"
-"Learn more on the corresponding Github issue and consider contributing:\n"
+msgid "The following modules are not available: %(addons)s"
 msgstr ""
 
 #. module: mgmtsystem

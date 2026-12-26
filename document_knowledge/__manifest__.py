@@ -2,15 +2,11 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 {
     "name": "Documents Knowledge",
-    "version": "19.0.1.0.1",
-    "author": "OpenERP SA,"
-    "MONK Software, "
-    "Tecnativa, "
-    "ForgeFlow, "
-    "Odoo Community Association (OCA)",
+    "version": '19.0.1.0.2',
+    "author": 'Yahya alnajjar',
     "category": "Knowledge",
     "license": "AGPL-3",
-    "website": "https://github.com/OCA/knowledge",
+    "website": '',
     "depends": ["base"],
     "data": [
         "data/ir_module_category.xml",
@@ -22,4 +18,6 @@
     "demo": ["demo/document_knowledge.xml"],
     "installable": True,
     "application": True,
+    'maintainer': 'Yahya alnajjar <y.alnajjar@outlook.sa>',
+    'description': 'تنظيم المعرفة المؤسسية وتصنيف الوثائق وإدارة الوصول إليها.\n\nالتطوير والدعم الفني: Yahya alnajjar\ny.alnajjar@outlook.sa',
 }

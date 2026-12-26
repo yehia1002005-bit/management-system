@@ -1,1 +1,1 @@
-This module provides Work Instructions Template.
+تنظيم تعليمات العمل وتوثيقها لتوحيد الممارسات التشغيلية.

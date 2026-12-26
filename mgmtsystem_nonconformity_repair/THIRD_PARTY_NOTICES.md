@@ -1,0 +1,21 @@
+# Original authors and license notices
+
+Current distribution maintainer: Yahya alnajjar <y.alnajjar@outlook.sa>
+
+Original manifest authors: Yahya alnajjar, Escodoo,Odoo Community Association (OCA)
+Original license: AGPL-3
+Original upstream website: https://github.com/OCA/management-system
+Original maintainers: 
+
+The original source copyright headers and licensing terms are unchanged. The localized application descriptions and developer/support metadata have been modified on 2026-12-26. This notice does not transfer copyright or claim sole authorship.
+
+AUTHORS
+Authors
+Escodoo
+
+CONTRIBUTORS
+Contributors
+Escodoo:
+Marcel Savegnago <marcel.savegnago@escodoo.com.br>
+[Heliconia Solutions Pvt. Ltd.](https://www.heliconia.io)
+

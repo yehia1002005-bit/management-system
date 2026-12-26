@@ -3,10 +3,10 @@
 
 {
     "name": "Hazard",
-    "version": "19.0.2.0.2",
-    "author": "Yahya alnajjar, Savoir-faire Linux, Gray Matter Logic, Odoo Community Association (OCA)",
-    "maintainer": "Yahya alnajjar <y.alnajjar@outlook.sa>",
-    "website": "https://github.com/OCA/management-system",
+    "version": '19.0.2.0.3',
+    "author": 'Yahya alnajjar',
+    "maintainer": 'Yahya alnajjar <y.alnajjar@outlook.sa>',
+    "website": '',
     "license": "AGPL-3",
     "category": "Management Systems",
     "depends": ["mgmtsystem", "hr", "mgmtsystem_risk"],
@@ -27,4 +27,5 @@
         "demo/mgmtsystem_hazard_usage.xml",
     ],
     "installable": True,
+    'description': 'تعريف الأخطار وتصنيفها وتوثيقها ضمن نظام الإدارة.\n\nالتطوير والدعم الفني: Yahya alnajjar\ny.alnajjar@outlook.sa',
 }

@@ -637,12 +637,8 @@ msgstr "الأنظمة"
 #. module: mgmtsystem
 #. odoo-python
 #: code:addons/mgmtsystem/models/res_config.py:0
-msgid ""
-"The following modules are not available: %(addons)s\n"
-"Learn more on the corresponding Github issue and consider contributing:\n"
-msgstr ""
-"الوحدات التالية غير متاحة: %(addons)s\n"
-"تعرّف على المزيد في المشكلة المقابلة على GitHub وفكّر في المساهمة:\n"
+msgid "The following modules are not available: %(addons)s"
+msgstr "الوحدات التالية غير متاحة: %(addons)s"
 
 #. module: mgmtsystem
 #: model_terms:ir.ui.view,arch_db:mgmtsystem.res_config_settings_view_form

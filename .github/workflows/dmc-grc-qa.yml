@@ -2,7 +2,7 @@ name: DMC GRC 19 Quality Gate
 
 on:
   push:
-    branches: ["dmc/grc-19.0.1.11.7-qa", "dmc/grc-19.0.1.11.8-ui-qa", "dmc/grc-19.0.1.11.9-staging-qa", "deploy/grc-19.0.1.11.9-standalone"]
+    branches: ["dmc/grc-19.0.1.11.7-qa", "dmc/grc-19.0.1.11.8-ui-qa", "dmc/grc-19.0.1.11.9-staging-qa", "deploy/grc-19.0.1.11.9-standalone", "deploy/grc-19.0.1.11.10-standalone"]
   workflow_dispatch:
 
 permissions:
@@ -30,19 +30,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/grc-deps" "$RUNNER_TEMP/grc-old"
-          git archive d9e0909e9bd4ab042db2db7bff15953ca90cf961 | tar -x -C "$RUNNER_TEMP/grc-old"
-          fetch_dep() {
-            local repo="$1" rev="$2"
-            local dir="$RUNNER_TEMP/grc-deps/$repo"
-            git init -q "$dir"
-            git -C "$dir" fetch --depth=1 "https://github.com/OCA/$repo.git" "$rev"
-            git -C "$dir" checkout --detach -q FETCH_HEAD
-            test "$(git -C "$dir" rev-parse HEAD)" = "$rev"
-          }
-          fetch_dep knowledge ac36841cddcdbdd75955886a1ab2618e8add62b1
-          fetch_dep reporting-engine 8f62a3d52835a88cdb0256660dcd916a7662fe99
-          fetch_dep server-backend e5cfe99559714192a2e5847d4b3c38a5f830a511
-          fetch_dep management-system f99470ad08fc196eab4b0edb567471d638455532
+          git archive d4d3a234e9439f37afaa1d47b6002dd5a0f1ce72 | tar -x -C "$RUNNER_TEMP/grc-old"
           docker network create grcqa
           docker volume create grcqa-data
           docker run -d --name grcqa-db --network grcqa -e POSTGRES_USER=odoo -e POSTGRES_PASSWORD=odoo -e POSTGRES_DB=postgres postgres:16
@@ -56,7 +44,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p qa-logs
-          RPATH=/mnt/extra-addons,/mnt/qa-deps/knowledge,/mnt/qa-deps/reporting-engine,/mnt/qa-deps/server-backend,/usr/lib/python3/dist-packages/odoo/addons
+          RPATH=/mnt/extra-addons,/usr/lib/python3/dist-packages/odoo/addons
           run_odoo() {
             local root="$1"; shift
             local addons="$RPATH"
@@ -66,8 +54,8 @@ jobs:
               odoo:19.0 --addons-path="$addons" -d grcqa_db --without-demo=all --workers=0 --no-http --stop-after-init "$@"
           }
           if test "$SCENARIO" = upgrade; then
-            run_odoo "$RUNNER_TEMP/grc-old" -i dmc_trade_quality --load-language=ar_001 2>&1 | tee qa-logs/baseline.log
-            run_odoo "$GITHUB_WORKSPACE" -u dmc_trade_quality --test-enable --test-tags=/dmc_trade_quality 2>&1 | tee qa-logs/result.log
+            run_odoo "$RUNNER_TEMP/grc-old" -i dmc_trade_quality,document_page_approval,document_page_environment_manual,document_page_environmental_aspect,document_page_health_safety_manual,document_page_work_instruction,mgmtsystem_environment,mgmtsystem_hazard,mgmtsystem_health_safety,mgmtsystem_info_security_manual,mgmtsystem_information_security,mgmtsystem_kpi,mgmtsystem_security_event,mgmtsystem_partner,mgmtsystem_nonconformity_repair,mgmtsystem_survey --load-language=ar_001 2>&1 | tee qa-logs/baseline.log
+            run_odoo "$GITHUB_WORKSPACE" -u base_external_dbsource,dmc_trade_quality,document_knowledge,document_page,document_page_approval,document_page_environment_manual,document_page_environmental_aspect,document_page_health_safety_manual,document_page_procedure,document_page_quality_manual,document_page_work_instruction,kpi,mgmtsystem,mgmtsystem_action,mgmtsystem_audit,mgmtsystem_environment,mgmtsystem_hazard,mgmtsystem_hazard_risk,mgmtsystem_health_safety,mgmtsystem_info_security_manual,mgmtsystem_information_security,mgmtsystem_kpi,mgmtsystem_manual,mgmtsystem_nonconformity,mgmtsystem_nonconformity_hr,mgmtsystem_nonconformity_repair,mgmtsystem_partner,mgmtsystem_quality,mgmtsystem_review,mgmtsystem_risk,mgmtsystem_security_event,mgmtsystem_survey --test-enable --test-tags=/dmc_trade_quality 2>&1 | tee qa-logs/result.log
           elif test "$SCENARIO" = full_settings; then
             FULL=dmc_trade_quality,document_page_approval,document_page_environment_manual,document_page_environmental_aspect,document_page_health_safety_manual,document_page_work_instruction,mgmtsystem_environment,mgmtsystem_hazard,mgmtsystem_health_safety,mgmtsystem_info_security_manual,mgmtsystem_information_security,mgmtsystem_kpi,mgmtsystem_security_event,mgmtsystem_partner,mgmtsystem_nonconformity_repair,mgmtsystem_survey
             run_odoo "$GITHUB_WORKSPACE" -i "$FULL" --load-language=ar_001 --test-enable --test-tags=/dmc_trade_quality,/document_page_approval 2>&1 | tee qa-logs/result.log
@@ -85,7 +73,7 @@ jobs:
           print(f"Verified Odoo tests: {ran}, failures: {failed}, errors: {errors}")
           PYCODE
       - name: Verify actual installed configuration modules
-        if: matrix.scenario == 'full_settings'
+        if: matrix.scenario == 'full_settings' || matrix.scenario == 'upgrade'
         shell: bash
         run: |
           set -euo pipefail
@@ -98,7 +86,17 @@ jobs:
           values=env['res.config.settings'].default_get(['module_'+n for n in names])
           assert all(values.get('module_'+n) for n in names), values
           assert 'Yahya alnajjar' in env['ir.module.module'].search([('name','=','mgmtsystem')]).author
-          assert env['ir.module.module'].search([('name','=','document_page_approval')]).latest_version == '19.0.1.0.1'
+          assert env['ir.module.module'].search([('name','=','document_page_approval')]).latest_version == '19.0.1.0.2'
+          env['ir.module.module'].update_list()
+          names_all = ['base_external_dbsource', 'dmc_trade_quality', 'document_knowledge', 'document_page', 'document_page_approval', 'document_page_environment_manual', 'document_page_environmental_aspect', 'document_page_health_safety_manual', 'document_page_procedure', 'document_page_quality_manual', 'document_page_work_instruction', 'kpi', 'mgmtsystem', 'mgmtsystem_action', 'mgmtsystem_audit', 'mgmtsystem_environment', 'mgmtsystem_hazard', 'mgmtsystem_hazard_risk', 'mgmtsystem_health_safety', 'mgmtsystem_info_security_manual', 'mgmtsystem_information_security', 'mgmtsystem_kpi', 'mgmtsystem_manual', 'mgmtsystem_nonconformity', 'mgmtsystem_nonconformity_hr', 'mgmtsystem_nonconformity_repair', 'mgmtsystem_partner', 'mgmtsystem_quality', 'mgmtsystem_review', 'mgmtsystem_risk', 'mgmtsystem_security_event', 'mgmtsystem_survey']
+          modules = env['ir.module.module'].search([('name','in',names_all)])
+          assert len(modules) == 32
+          for module in modules:
+              assert module.author == 'Yahya alnajjar', (module.name, module.author)
+              assert not module.website, (module.name, module.website)
+              if 'description' in module._fields:
+                  assert 'y.alnajjar@outlook.sa' in module.description, module.name
+          print("DEVELOPER METADATA VERIFIED: 32 modules; author name only, website empty, email in description")
           print("SETTINGS MODULES VERIFIED:",len(names), "installed and enabled")
           PYCODE
       - uses: actions/upload-artifact@v4
@@ -113,3 +111,4 @@ jobs:
           docker rm -f grcqa-db || true
           docker network rm grcqa || true
           docker volume rm grcqa-data || true
+

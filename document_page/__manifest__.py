@@ -4,9 +4,9 @@
 
 {
     "name": "Document Page",
-    "version": "19.0.1.0.3",
+    "version": '19.0.1.0.4',
     "category": "Knowledge Management",
-    "author": "OpenERP SA, Odoo Community Association (OCA)",
+    "author": 'Yahya alnajjar',
     "images": [
         "images/category_list.png",
         "images/create_category.png",
@@ -15,7 +15,7 @@
         "images/customer_invoice.jpeg",
         "images/page_history.png",
     ],
-    "website": "https://github.com/OCA/knowledge",
+    "website": '',
     "license": "AGPL-3",
     "depends": ["mail", "document_knowledge", "html_editor"],
     "data": [
@@ -39,4 +39,6 @@
             "document_page/static/src/js/document_page_kanban_view.esm.js",
         ],
     },
+    'maintainer': 'Yahya alnajjar <y.alnajjar@outlook.sa>',
+    'description': 'إنشاء صفحات الوثائق وتنظيمها في هيكل معرفي مع الاحتفاظ بتاريخ التعديلات.\n\nالتطوير والدعم الفني: Yahya alnajjar\ny.alnajjar@outlook.sa',
 }
